@@ -38,15 +38,21 @@
 
 ## Стан
 
-- Останній реліз **v3.9.0** (2026-12-09): Collage, Content in a place —
+- Останній реліз **v3.10.0** (2026-12-16): **Custom CSS** слайдера (сторінка
+  Custom, `{{slider}}`, лише `unfiltered_html`) і класи слайдів
+  `wp-swiper-slide--odd` / `--even`; `docs/decisions.md` «Custom CSS
+  слайдера». Попередні — v3.9.0 (2026-12-09): Collage, Content in a place —
   «Turn with the collage» (`collage_content_turn`); Font size + Padding і
   Vertical alignment + Background у рядках (ключ схеми `group`) у колажі й
-  Art. Попередні — v3.8.1 (2026-12-01, аудит: `docs/decisions.md` «Аудит
+  Art; v3.8.1 (2026-12-01, аудит: `docs/decisions.md` «Аудит
   2026-12-01»), v3.8.0 (ефект **Lanes**, `docs/decisions.md` «Ефект Lanes»).
 - На GitHub є гілка `slide-button` (кнопка в слайді, від 3.8.0) — не злита
   в `main`; що з нею робити — вирішує користувач.
 - `reducedMotion: 'reduce'` у `playwright.config.js` (верхній `use`) не діє;
   у тесті, якому він потрібен, — `test.use( { contextOptions: { reducedMotion } } )`.
+- На WordPress 7.2 (ядро сайту, 2026-12-16) 7 PHPUnit-тестів санітизації
+  описів / підписів падають і на чистому коді (kses 7.2 вирізає вміст
+  `<script>` і міняє порядок атрибутів); CI на 6.0 / 7.1 — зелений.
 - Тести `admin.spec.js` «Slide info: caption» і «Art: Image size» падають і на
   чистій 3.7.1: Chrome пише в консоль «Permissions policy violation: unload is
   not allowed» (сторінка редактора WordPress), а тести ловлять усі помилки
@@ -150,6 +156,8 @@
 - `sanitize_fields()`: масив замість одного значення = відсутнє; `sanitize()`
   відкидає невідомі ключі (для прибраних полів — `legacy_*()`).
 - JSON у `<script>` прев'ю — з `JSON_HEX_TAG | JSON_HEX_AMP`.
+- Custom CSS слайдера: зберігає лише `unfiltered_html` (`save()`), у ньому
+  немає `<` (`sanitize_css()`, і при виведенні). «Custom JS» не додавати.
 - Дії GitHub Actions закріплені за SHA (тег у коментарі); SHA брати через
   `git ls-remote https://github.com/<repo> refs/tags/<tag>` (і `^{}`).
   `tests.yml` — лише читання. Оновлення сайтів ідуть з релізів GitHub: 2FA

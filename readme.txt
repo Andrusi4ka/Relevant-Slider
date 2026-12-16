@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.9.0
+Stable tag: 3.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,7 @@ WP Swiper adds a "WP Swiper" menu (for administrators, and the roles they allow 
 * Video slides from the media library or from a YouTube / Vimeo link, with a poster image: the video of the slide in view plays (muted, looped, with or without controls), the slider can wait for its end, and a file or player loads only when its slide comes up (YouTube in its privacy-enhanced mode). Videos open in the lightbox too, with sound.
 * Preview beside the settings: the slider as the current settings draw it, saved or not, as on a desktop, tablet or phone (refreshed with its Update button).
 * Settings that do not apply in the current setup are greyed out, and keep their values.
+* Custom CSS per slider, scoped to it with {{slider}}; odd / even classes on the slides.
 
 Bundles [Swiper](https://swiperjs.com/) 11 (MIT) and [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) 5 (MIT).
 
@@ -59,6 +60,10 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.10.0 =
+* Custom CSS (Custom page): CSS of the slider's own, for a look the settings do not give. {{slider}} stands for this slider, so its rules touch nothing else. Every effect. Only users who may post any HTML (administrators) can change it.
+* The slides of the effects with slides (not Collage, Lanes, Art) have the class wp-swiper-slide--odd or wp-swiper-slide--even, counted from 1 by their place in the list: in Custom CSS, every other photo can be set apart (moved up or down, for one).
 
 = 3.9.0 =
 * Collage, Content in a place: "Turn with the collage" — with Rotation, the content can tilt with the collage and fill its place, instead of standing upright and smaller inside it (off by default). Shown only while the collage is turned on some device.
