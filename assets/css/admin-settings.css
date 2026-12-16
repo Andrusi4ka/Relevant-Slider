@@ -508,6 +508,19 @@
 	max-width: 100%;
 }
 
+/* Custom CSS: code, as typed. */
+.wp-swiper-field textarea.wp-swiper-code {
+	width: 100%;
+	max-width: 100%;
+	min-height: 160px;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	line-height: 1.5;
+	tab-size: 4;
+	white-space: pre;
+	resize: vertical;
+}
+
 .wp-swiper-field .description {
 	margin-top: 4px;
 }

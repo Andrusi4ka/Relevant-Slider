@@ -36,6 +36,11 @@ class WP_Swiper_Settings {
 	const META_SETTINGS = '_wp_swiper_settings';
 
 	/**
+	 * The longest Custom CSS kept, in characters (sanitize_css()).
+	 */
+	const CUSTOM_CSS_MAX = 20000;
+
+	/**
 	 * Effects that always show exactly one slide.
 	 */
 	const SINGLE_SLIDE_EFFECTS = array( 'fade', 'cube', 'flip', 'cards', 'creative', 'thumbs', 'collage' );
@@ -915,6 +920,10 @@ class WP_Swiper_Settings {
 				'attributes' => array(
 					'title'  => __( 'HTML attributes', 'wp-swiper' ),
 					'fields' => array( 'css_class', 'css_id' ),
+				),
+				'custom_css' => array(
+					'title'  => __( 'Code', 'wp-swiper' ),
+					'fields' => array( 'custom_css' ),
 				),
 			),
 		);

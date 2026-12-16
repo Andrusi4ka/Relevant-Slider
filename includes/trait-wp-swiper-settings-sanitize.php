@@ -154,6 +154,10 @@ trait WP_Swiper_Settings_Sanitize {
 					$clean[ $key ] = self::sanitize_id( (string) $value );
 					break;
 
+				case 'css': // The slider's Custom CSS (who may save it: WP_Swiper_Admin::save()).
+					$clean[ $key ] = self::sanitize_css( null === $value ? '' : (string) $value );
+					break;
+
 				case 'seed': // The Collage's shuffle: a whole number from 1.
 					$clean[ $key ] = null === $value ? $field['default'] : max( 1, min( 999999, absint( $value ) ) );
 					break;
@@ -637,5 +641,21 @@ trait WP_Swiper_Settings_Sanitize {
 	 */
 	public static function sanitize_id( $id ) {
 		return preg_replace( '/[^A-Za-z0-9_-]/', '', preg_replace( '/\s+/', '-', trim( $id ) ) );
+	}
+
+	/**
+	 * The slider's Custom CSS as typed, safe to print inside a <style> element:
+	 * no "<" at all (nothing can close the element or open a tag; CSS needs
+	 * it only inside strings), no control characters but tabs and line
+	 * breaks, at most CUSTOM_CSS_MAX characters. Not a CSS parser: what the
+	 * rules do is up to the one who may write them (unfiltered_html).
+	 *
+	 * @param string $css Raw input.
+	 * @return string
+	 */
+	public static function sanitize_css( $css ) {
+		$css = wp_check_invalid_utf8( str_replace( array( "\r\n", "\r" ), "\n", $css ) );
+		$css = preg_replace( '/[\x00-\x08\x0B-\x1F\x7F<]/', '', $css );
+		return trim( mb_substr( $css, 0, self::CUSTOM_CSS_MAX ) );
 	}
 }

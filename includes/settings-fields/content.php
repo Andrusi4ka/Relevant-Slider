@@ -231,6 +231,19 @@ return array(
 		'placeholder' => 'my-slider',
 		'help'        => __( 'The id of the slider’s outer block: letters, digits, - and _. An id must be unique on a page, so do not place this slider twice on one page.', 'wp-swiper' ),
 	),
+	// CSS of this slider's own, for a one-off look the settings do not give
+	// (WP_Swiper_Render::custom_css()): printed before its block, {{slider}}
+	// standing for that block. Saved only by those who may post any HTML
+	// (unfiltered_html, WP_Swiper_Admin::save()), as WordPress's Additional CSS.
+	'custom_css'            => array(
+		'section'     => 'advanced',
+		'panel'       => 'attributes',
+		'label'       => __( 'Custom CSS', 'wp-swiper' ),
+		'type'        => 'css',
+		'default'     => '',
+		'placeholder' => "{{slider}} .wp-swiper-slide--even img {\n\ttransform: translateY(30px);\n}",
+		'help'        => __( '{{slider}} stands for this slider’s outer block, so the rules touch this slider only. In the effects with slides (not Collage, Lanes, Art) each slide has the class wp-swiper-slide--odd or wp-swiper-slide--even, counted from 1 by its place in the list of slides; the loop keeps it. Rules without {{slider}} apply to the whole page. Only users who may post any HTML (administrators) can change it.', 'wp-swiper' ),
+	),
 
 	// The slider as the background of a block it is in (a row, a column),
 	// found by a class given to that block (frontend.js background()).

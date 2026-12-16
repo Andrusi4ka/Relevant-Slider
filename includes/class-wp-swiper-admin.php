@@ -376,6 +376,12 @@ class WP_Swiper_Admin {
 
 		// Settings.
 		$settings = isset( $_POST['wp_swiper_settings'] ) ? (array) wp_unslash( $_POST['wp_swiper_settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized against the schema.
+		// Custom CSS: changed only by those who may post any HTML (as WordPress's
+		// Additional CSS); anyone else's save keeps the slider's own.
+		if ( ! current_user_can( 'unfiltered_html' ) ) {
+			$saved                  = WP_Swiper_Settings::get( $post_id );
+			$settings['custom_css'] = $saved['custom_css'];
+		}
 		update_post_meta( $post_id, WP_Swiper_Settings::META_SETTINGS, wp_slash( WP_Swiper_Settings::sanitize( $settings ) ) );
 	}
 

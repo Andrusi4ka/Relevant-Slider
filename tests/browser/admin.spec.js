@@ -452,3 +452,36 @@ test( 'Collage: "Turn with the collage" only while Content is on and the collage
 	// Chrome on the WordPress editor page, not ours (CLAUDE.md).
 	expect( errors.filter( ( text ) => ! /Permissions policy violation: unload/.test( text ) ) ).toEqual( [] );
 } );
+
+test( 'Custom CSS: on the Custom page, scoped to the slider in the preview, saved', async ( { page } ) => {
+	const errors = await edit( page, 'slide' );
+	await openPage( page, 'attributes' );
+	const css = '{{slider}} .wp-swiper-slide--even .wp-swiper__media { transform: translateY(30px); }';
+	const field = page.locator( '#wp-swiper-custom_css' );
+	await expect( field ).toBeEditable();
+	await field.fill( css );
+	// The preview with Update: the rule there, for the even slides only.
+	await page.click( '.wp-swiper-preview__update' );
+	const slider = frame( page ).locator( '.wp-swiper' ).first();
+	await expect( frame( page ).locator( 'style[data-wp-swiper-css]' ) ).toHaveCount( 1 );
+	await expect( slider.locator( '.wp-swiper-slide--even .wp-swiper__media' ).first() ).toHaveCSS( 'transform', 'matrix(1, 0, 0, 1, 0, 30)' );
+	await expect( slider.locator( '.wp-swiper-slide--odd .wp-swiper__media' ).first() ).toHaveCSS( 'transform', 'none' );
+	// Saved and read back as typed.
+	await Promise.all( [ page.waitForNavigation(), page.click( '#publish' ) ] );
+	await page.waitForSelector( '#wp-swiper-settings' );
+	await expect( page.locator( '#wp-swiper-custom_css' ) ).toHaveValue( css );
+	expect( errors ).toEqual( [] );
+} );
+
+test( 'Custom CSS: on the Custom page for every effect', async ( { page } ) => {
+	const errors = await edit( page, 'slide' );
+	const effects = await page.locator( '#wp-swiper-effect option' ).evaluateAll( ( options ) => options.map( ( o ) => o.value ) );
+	expect( effects.length ).toBeGreaterThan( 10 );
+	for ( const effect of effects ) {
+		await page.selectOption( '#wp-swiper-effect', effect );
+		await openPage( page, 'attributes' );
+		await expect( page.locator( '[data-field="custom_css"]' ), effect ).toBeVisible();
+		await expect( page.locator( '#wp-swiper-custom_css' ), effect ).toBeEditable();
+	}
+	expect( errors ).toEqual( [] );
+} );

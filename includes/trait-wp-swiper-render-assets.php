@@ -263,4 +263,27 @@ trait WP_Swiper_Render_Assets {
 		self::style( 'wp-swiper-collage' );
 		wp_enqueue_script( 'wp-swiper-collage' );
 	}
+
+	/**
+	 * The slider's Custom CSS (Custom page) as a <style> element to print
+	 * before its block, {{slider}} replaced by that block's selector: two of its
+	 * classes, so a rule of it outweighs the plugin's own (its stylesheets may
+	 * come later in the page, wp_swiper_late_styles). '' when it has none.
+	 *
+	 * @param int   $post_id  Slider ID.
+	 * @param array $settings Its settings.
+	 * @return string
+	 */
+	public static function custom_css( $post_id, $settings ) {
+		// Sanitized again: a value saved by other means than the edit screen.
+		$css = WP_Swiper_Settings::sanitize_css( isset( $settings['custom_css'] ) ? (string) $settings['custom_css'] : '' );
+		if ( '' === $css ) {
+			return '';
+		}
+		$selector = WP_Swiper_Art::is_art( $settings )
+			? '.wp-swiper-art.wp-swiper-art--' . (int) $post_id
+			: '.wp-swiper.wp-swiper--' . (int) $post_id;
+		// No "<" in it (sanitize_css()), so nothing can close the element.
+		return '<style data-wp-swiper-css="' . (int) $post_id . '">' . str_replace( '{{slider}}', $selector, $css ) . '</style>';
+	}
 }

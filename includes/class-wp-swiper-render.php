@@ -149,7 +149,7 @@ class WP_Swiper_Render {
 
 		// Art: drawn by its own class, with its own settings and assets only.
 		if ( WP_Swiper_Art::is_art( $settings ) ) {
-			return WP_Swiper_Art::render( $post_id, $slides, $settings, $class );
+			return self::custom_css( $post_id, $settings ) . WP_Swiper_Art::render( $post_id, $slides, $settings, $class );
 		}
 
 		// Lanes: photos only (a video would have to play in every copy of it
@@ -243,7 +243,8 @@ class WP_Swiper_Render {
 			$settings['lightbox'] = false;
 		}
 
-		$html = self::markup( $post_id, array_values( $slides ), $settings, $class );
+		// Its Custom CSS (if any) right before it.
+		$html = self::custom_css( $post_id, $settings ) . self::markup( $post_id, array_values( $slides ), $settings, $class );
 
 		// No block with the class around it: frontend.js leaves it a slider as
 		// usual and shows this to those who can fix it.
@@ -875,8 +876,10 @@ class WP_Swiper_Render {
 			}
 			$image = wp_get_attachment_image( $slide['id'], 'full', false, $attrs );
 		}
+		// The slide's class odd / even, by its place in the list from 1 (the
+		// same in every loop copy): for Custom CSS.
 		?>
-		<div class="swiper-slide<?php echo $slide['video'] ? ' wp-swiper-slide--video' : ''; ?>" data-wp-swiper-index="<?php echo (int) $index; ?>" style="<?php echo esc_attr( $style ); ?>"
+		<div class="swiper-slide <?php echo $index % 2 ? 'wp-swiper-slide--even' : 'wp-swiper-slide--odd'; ?><?php echo $slide['video'] ? ' wp-swiper-slide--video' : ''; ?>" data-wp-swiper-index="<?php echo (int) $index; ?>" style="<?php echo esc_attr( $style ); ?>"
 			<?php self::lightbox_attrs( $slide, $settings, $ratio ); ?>
 		>
 			<?php // Box of the visible image: the whole slide with "Cover", the letterboxed image with "Contain"; caption and corners follow it. ?>

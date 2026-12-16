@@ -289,6 +289,16 @@ trait WP_Swiper_Admin_Fields {
 						placeholder="<?php echo esc_attr( isset( $field['placeholder'] ) ? $field['placeholder'] : '' ); ?>"
 						<?php echo isset( $field['maxlength'] ) ? ' maxlength="' . (int) $field['maxlength'] . '"' : ''; ?>
 						spellcheck="false">
+				<?php elseif ( 'css' === $field['type'] ) : ?>
+					<?php // Custom CSS: read-only for those who may not save it (WP_Swiper_Admin::save()). ?>
+					<?php $can_css = current_user_can( 'unfiltered_html' ); ?>
+					<textarea class="wp-swiper-code" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="10"
+						placeholder="<?php echo esc_attr( isset( $field['placeholder'] ) ? $field['placeholder'] : '' ); ?>"
+						maxlength="<?php echo (int) WP_Swiper_Settings::CUSTOM_CSS_MAX; ?>"
+						spellcheck="false" autocomplete="off" autocapitalize="off"<?php echo $can_css ? '' : ' readonly'; ?>><?php echo esc_textarea( $value ); ?></textarea>
+					<?php if ( ! $can_css ) : ?>
+						<p class="description"><?php esc_html_e( 'Only users who may post any HTML can change it.', 'wp-swiper' ); ?></p>
+					<?php endif; ?>
 				<?php elseif ( 'font' === $field['type'] ) : ?>
 					<?php // A font name: typed, or picked from those the site names, in groups (WP_Swiper_Fonts; font-picker.js draws the list). ?>
 					<div class="wp-swiper-font" data-fonts="<?php echo esc_attr( wp_json_encode( WP_Swiper_Fonts::suggestions() ) ); ?>">

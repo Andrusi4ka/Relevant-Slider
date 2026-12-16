@@ -910,7 +910,7 @@
 			// lightbox's (images only, no strip), and the Caption and Description
 			// pages (all as the toggles above left them; vertical captions
 			// excepted). Last, over the toggles above: none of the others applies to it.
-			var ART_SHARED = [ 'effect', 'css_class', 'css_id', 'lightbox', 'lightbox_border_rounded', 'lightbox_radius', 'description_lightbox', 'description_lightbox_place', 'description_lightbox_width', 'description_lightbox_max' ];
+			var ART_SHARED = [ 'effect', 'css_class', 'css_id', 'custom_css', 'lightbox', 'lightbox_border_rounded', 'lightbox_radius', 'description_lightbox', 'description_lightbox_place', 'description_lightbox_width', 'description_lightbox_max' ];
 			// Text mask is drawn by Art too, as its Style "text" (WP_Swiper_Art::style_of()):
 			// the same here, its own fields (data-effects) and no captions (its
 			// letters would cut them up), the descriptions kept.
