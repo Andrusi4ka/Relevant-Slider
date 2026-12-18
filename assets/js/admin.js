@@ -524,95 +524,131 @@
 			}
 		} );
 
+		/*
+		 * Which fields the editor shows, greys or locks for the values chosen now.
+		 * The steps run in this order: each may change what the ones before it
+		 * did, and reads what they found (`s`).
+		 */
 		function syncFields() {
-			var effect = $( '#wp-swiper-effect' ).val();
+			var s = {};
+			syncModes( s );
+			syncSlides( s );
+			syncMarquee( s );
+			syncEffect( s );
+			syncLook( s );
+			syncVideo( s );
+			syncImage( s );
+			syncTexts( s );
+			syncPagination( s );
+			syncCollageStyle( s );
+			syncRatios( s );
+			syncCollageContent( s );
+			syncArt( s );
+			syncPlaces( s );
+			// Last: the locks above may have changed the values and states shown.
+			syncWidgets();
+		}
+
+		// The effect and the modes that make other settings unused: locked
+		// first, so the values read after are the ones that apply.
+		function syncModes( s ) {
+			s.effect = $( '#wp-swiper-effect' ).val();
 			// The fields Art hid (below) back first: another effect has its say on them.
 			$( '.wp-swiper-field.is-art-hidden' ).removeClass( 'is-art-hidden' ).show();
-			var single = SINGLE_SLIDE_EFFECTS.indexOf( effect ) !== -1;
+			s.single = SINGLE_SLIDE_EFFECTS.indexOf( s.effect ) !== -1;
 
 			// Slide effect modes (Layout) that make other settings unused: locked
 			// first, so the values read below are the ones that apply.
-			var slide = effect === 'slide';
-			var autoWidth = slide && $( '#wp-swiper-auto_width' ).is( ':checked' );
-			var marquee = slide && $( '#wp-swiper-marquee' ).is( ':checked' );
+			s.slide = s.effect === 'slide';
+			s.autoWidth = s.slide && $( '#wp-swiper-auto_width' ).is( ':checked' );
+			s.marquee = s.slide && $( '#wp-swiper-marquee' ).is( ':checked' );
 			// Collage: not a slider; its places crop their photos (render.php does the same).
-			var collage = effect === 'collage';
+			s.collage = s.effect === 'collage';
 			// Lanes: not a slider either; photos cropped to the lanes' proportions,
 			// moving on their own (render.php does the same).
-			var lanes = effect === 'lanes';
+			s.lanes = s.effect === 'lanes';
 			// The block's background: behind its content, it plays on its own.
-			var background = BACKGROUND_EFFECTS.indexOf( effect ) !== -1 && $( '#wp-swiper-background' ).is( ':checked' );
-			var still = marquee || background;
-			lockSpeed( marquee );
-			lockDelay( marquee );
+			s.background = BACKGROUND_EFFECTS.indexOf( s.effect ) !== -1 && $( '#wp-swiper-background' ).is( ':checked' );
+			var still = s.marquee || s.background;
+			lockSpeed( s.marquee );
+			lockDelay( s.marquee );
 			lockLoop( still );
 			// The marquee has its own (off); a background the slider's (on).
-			lockAutoplay( still, background && ! marquee );
+			lockAutoplay( still, s.background && ! s.marquee );
 			lockNavigation( still );
 			lockPagination( still );
 			lockKeyboard( still );
 			lockMouseDrag( still );
-			lockPause( background );
-			lockCollagePause( background );
-			lockHeight( background );
-			lockLightbox( hasLinks() || background );
+			lockPause( s.background );
+			lockCollagePause( s.background );
+			lockHeight( s.background );
+			lockLightbox( hasLinks() || s.background );
 			// A background crops its images to fill the block.
-			lockFit( autoWidth || collage || lanes || background );
+			lockFit( s.autoWidth || s.collage || s.lanes || s.background );
 			// After the locks on the Controls fields (see syncControls).
-			syncControls( effect );
+			syncControls( s.effect );
 
-			var autoplay = $( '#wp-swiper-autoplay' ).is( ':checked' );
+			s.autoplay = $( '#wp-swiper-autoplay' ).is( ':checked' );
 
 			// Before reading Direction: locked, it shows the fixed value.
 			// Fading slides: the Fade effect, or Thumbnails with the Fade transition.
-			var fixedDirection = effect === 'fade' || collage || lanes || effect === 'art' || effect === 'text-mask' || ( effect === 'thumbs' && $( '#wp-swiper-thumbs_transition' ).val() === 'fade' );
-			lockDirection( fixedDirection );
-			var vertical = $( '#wp-swiper-direction' ).val() === 'vertical';
-			var cover = $( '#wp-swiper-image_fit' ).val() === 'cover';
+			s.fixedDirection = s.effect === 'fade' || s.collage || s.lanes || s.effect === 'art' || s.effect === 'text-mask' || ( s.effect === 'thumbs' && $( '#wp-swiper-thumbs_transition' ).val() === 'fade' );
+			lockDirection( s.fixedDirection );
+			s.vertical = $( '#wp-swiper-direction' ).val() === 'vertical';
+			s.cover = $( '#wp-swiper-image_fit' ).val() === 'cover';
 
 			// Height says what it measures: the slides, or the whole vertical slider.
 			if ( i18n.heightLabels ) {
 				field( 'height' ).find( '.wp-swiper-field__head label' ).text(
-					collage ? i18n.heightLabels.collage : lanes ? i18n.heightLabels.lanes : ( vertical ? i18n.heightLabels.vertical : ( effect === 'thumbs' ? i18n.heightLabels.thumbs : i18n.heightLabels.horizontal ) )
+					s.collage ? i18n.heightLabels.collage : s.lanes ? i18n.heightLabels.lanes : ( s.vertical ? i18n.heightLabels.vertical : ( s.effect === 'thumbs' ? i18n.heightLabels.thumbs : i18n.heightLabels.horizontal ) )
 				);
 			}
-			lockThumbsPerView( effect === 'thumbs' && thumbsHeightEverywhere() );
+			lockThumbsPerView( s.effect === 'thumbs' && thumbsHeightEverywhere() );
+		}
 
+		// The chosen effect's fields; Background, Wider active slide, slides
+		// in view.
+		function syncSlides( s ) {
 			// Layout shows the chosen effect's fields only.
 			$( '.wp-swiper-field[data-effects]' ).each( function () {
-				$( this ).toggle( $( this ).data( 'effects' ).split( ' ' ).indexOf( effect ) !== -1 );
+				$( this ).toggle( $( this ).data( 'effects' ).split( ' ' ).indexOf( s.effect ) !== -1 );
 			} );
 			// Direction: not where the slides only fade (Thumbnails with the Fade
 			// transition; its other effects are left out above).
-			if ( fixedDirection ) {
+			if ( s.fixedDirection ) {
 				field( 'direction' ).hide();
 			}
 
 			// Background: its settings once it is on (data-effects above: the effects that can be one).
 			[ 'background_class', 'art_bg_size', 'art_bg_position', 'background_overlay_color' ].forEach( function ( name ) {
-				field( name ).toggle( background );
+				field( name ).toggle( s.background );
 			} );
 
 			// Slide effect options (data-effects above) that depend on each other.
 			// Wider active slide: it always crops, so only with Image fit "Cover";
 			// not with slides sized by their images or a moving strip. Its size once on.
-			var canExpand = slide && cover && ! autoWidth && ! marquee;
-			var expand = canExpand && $( '#wp-swiper-expand_active' ).is( ':checked' );
+			var canExpand = s.slide && s.cover && ! s.autoWidth && ! s.marquee;
+			s.expand = canExpand && $( '#wp-swiper-expand_active' ).is( ':checked' );
 			field( 'expand_active' ).toggle( canExpand );
-			field( 'active_width' ).toggle( expand );
+			field( 'active_width' ).toggle( s.expand );
 			// Centring one slide that fills the slider changes nothing (the wider
 			// active slide and slides sized by their images do use it).
-			lockCentered( slide && ! autoWidth && ! expand && maxPerView() <= 1 );
+			lockCentered( s.slide && ! s.autoWidth && ! s.expand && maxPerView() <= 1 );
 			// "Width from image" replaces the count, and effects that always show one
 			// slide have none (render.php ignores it there); it is also the visible
 			// slides count of the wider active slide layout. Groups only where steps are slides.
-			field( 'slides_per_view' ).toggle( ! autoWidth && ! single && ! lanes );
-			field( 'slides_per_group' ).toggle( slide && ! marquee && ! expand );
-			field( 'marquee_speed' ).toggle( marquee );
-			field( 'marquee_direction' ).toggle( marquee );
+			field( 'slides_per_view' ).toggle( ! s.autoWidth && ! s.single && ! s.lanes );
+			field( 'slides_per_group' ).toggle( s.slide && ! s.marquee && ! s.expand );
+		}
+
+		// Continuous scroll and Lanes: their direction's names, the
+		// separator.
+		function syncMarquee( s ) {
+			field( 'marquee_speed' ).toggle( s.marquee );
+			field( 'marquee_direction' ).toggle( s.marquee );
 			// Its choices named for the Direction: a vertical strip moves up or down.
 			if ( i18n.marqueeDirections ) {
-				var directionNames = i18n.marqueeDirections[ vertical ? 'vertical' : 'horizontal' ];
+				var directionNames = i18n.marqueeDirections[ s.vertical ? 'vertical' : 'horizontal' ];
 				$( '#wp-swiper-marquee_direction option' ).each( function () {
 					if ( directionNames[ this.value ] ) {
 						this.textContent = directionNames[ this.value ];
@@ -629,22 +665,26 @@
 					}
 				} );
 			}
-			if ( background ) {
+			if ( s.background ) {
 				field( 'lanes_pause' ).hide();
 			}
 			// Its separator: the image to pick, the size, an image's rotation and the dot's color once chosen.
-			var separator = marquee ? $( '#wp-swiper-marquee_separator' ).val() : 'none';
-			field( 'marquee_separator' ).toggle( marquee );
+			var separator = s.marquee ? $( '#wp-swiper-marquee_separator' ).val() : 'none';
+			field( 'marquee_separator' ).toggle( s.marquee );
 			field( 'marquee_separator_image' ).toggle( separator === 'image' );
 			field( 'marquee_separator_size' ).toggle( separator !== 'none' );
 			field( 'marquee_separator_spin' ).toggle( separator === 'image' );
 			field( 'marquee_separator_color' ).toggle( separator === 'dot' );
+		}
 
+		// Zoom, effect shadows and the settings of Cards, Creative,
+		// Thumbnails and Cube.
+		function syncEffect( s ) {
 			// Zoom the main image (data-effects above: the effects that have one).
 			// Slide: one slide in view on every device, or the wider active slide
 			// (render.php checks the same); otherwise greyed. Its settings once on.
-			var zoomEffect = ZOOM_EFFECTS.indexOf( effect ) !== -1;
-			var canZoom = zoomEffect && ( ! slide || ( ! marquee && ! autoWidth && ( expand || maxPerView() <= 1 ) ) );
+			var zoomEffect = ZOOM_EFFECTS.indexOf( s.effect ) !== -1;
+			var canZoom = zoomEffect && ( ! s.slide || ( ! s.marquee && ! s.autoWidth && ( s.expand || maxPerView() <= 1 ) ) );
 			lockZoom( zoomEffect && ! canZoom );
 			var zooming = canZoom && $( '#wp-swiper-zoom' ).is( ':checked' );
 			[ 'zoom_direction', 'zoom_amount', 'zoom_origin', 'zoom_duration' ].forEach( function ( name ) {
@@ -653,35 +693,40 @@
 
 			// Effect shadows (Layout, data-effects): not with "Contain", where they
 			// would shade the empty band around the image too.
-			lockShadows( ! cover );
+			lockShadows( ! s.cover );
 			// Their color, while they are on.
-			field( 'effect_shadow_color' ).toggle( [ 'coverflow', 'cards', 'creative' ].indexOf( effect ) >= 0 && cover && $( '#wp-swiper-effect_shadows' ).is( ':checked' ) );
+			field( 'effect_shadow_color' ).toggle( [ 'coverflow', 'cards', 'creative' ].indexOf( s.effect ) >= 0 && s.cover && $( '#wp-swiper-effect_shadows' ).is( ':checked' ) );
 			// A color's Default of the effect's own (Coverflow's shadow): data-effect-default.
 			$( '.wp-swiper-color-pick[data-effect-default]' ).each( function () {
 				var own = {};
 				try {
 					own = JSON.parse( $( this ).attr( 'data-effect-default' ) ) || {};
 				} catch ( e ) {}
-				$( this ).attr( 'data-default', own[ effect ] || $( this ).attr( 'data-base-default' ) );
+				$( this ).attr( 'data-default', own[ s.effect ] || $( this ).attr( 'data-base-default' ) );
 			} );
-			lockStackRotation( effect === 'cards' && ! $( '#wp-swiper-cards_tilt' ).is( ':checked' ) );
+			lockStackRotation( s.effect === 'cards' && ! $( '#wp-swiper-cards_tilt' ).is( ':checked' ) );
 			// Creative: the neighbour settings belong to the Carousel style.
-			var carousel = effect === 'creative' && $( '#wp-swiper-creative_style' ).val() === 'carousel';
+			s.carousel = s.effect === 'creative' && $( '#wp-swiper-creative_style' ).val() === 'carousel';
 			[ 'creative_neighbours', 'creative_offset', 'creative_scale', 'creative_opacity' ].forEach( function ( name ) {
-				field( name ).toggle( carousel );
+				field( name ).toggle( s.carousel );
 			} );
 			// Thumbnails: the numbers of "Custom" proportions, while any device has it.
-			var customRatio = effect === 'thumbs' && field( 'thumbs_ratio' ).find( 'select' ).filter( function () {
+			var customRatio = s.effect === 'thumbs' && field( 'thumbs_ratio' ).find( 'select' ).filter( function () {
 				return $( this ).val() === 'custom';
 			} ).length > 0;
 			field( 'thumbs_ratio_custom' ).toggle( customRatio );
 			// Cube: the shadow's size and offset with the shadow; face shading
 			// not with "Contain" (it would shade the empty band too).
 			var cubeShadow = $( '#wp-swiper-cube_shadow' ).is( ':checked' );
-			field( 'cube_shadow_offset' ).toggle( effect === 'cube' && cubeShadow );
-			field( 'cube_shadow_scale' ).toggle( effect === 'cube' && cubeShadow );
-			field( 'cube_shadow_color' ).toggle( effect === 'cube' && cubeShadow );
-			lockCubeFaces( effect === 'cube' && ! cover );
+			field( 'cube_shadow_offset' ).toggle( s.effect === 'cube' && cubeShadow );
+			field( 'cube_shadow_scale' ).toggle( s.effect === 'cube' && cubeShadow );
+			field( 'cube_shadow_color' ).toggle( s.effect === 'cube' && cubeShadow );
+			lockCubeFaces( s.effect === 'cube' && ! s.cover );
+		}
+
+		// Arrows, corners, Gradient, borders, Image shadow: their settings
+		// once on.
+		function syncLook( s ) {
 			// The arrows' color and height, once they are on.
 			field( 'navigation_color' ).toggle( $( '#wp-swiper-navigation' ).is( ':checked' ) );
 			field( 'navigation_size' ).toggle( $( '#wp-swiper-navigation' ).is( ':checked' ) );
@@ -695,8 +740,8 @@
 			field( 'image_border_style' ).toggle( border );
 			field( 'image_border_color' ).toggle( border );
 			// Thumbnails (their effect only): the same, their radius and their frame once on.
-			field( 'thumbs_radius' ).toggle( effect === 'thumbs' && $( '#wp-swiper-thumbs_rounded' ).is( ':checked' ) );
-			var thumbsFrame = effect === 'thumbs' && $( '#wp-swiper-thumbs_border' ).is( ':checked' );
+			field( 'thumbs_radius' ).toggle( s.effect === 'thumbs' && $( '#wp-swiper-thumbs_rounded' ).is( ':checked' ) );
+			var thumbsFrame = s.effect === 'thumbs' && $( '#wp-swiper-thumbs_border' ).is( ':checked' );
 			field( 'thumbs_border_width' ).toggle( thumbsFrame );
 			field( 'thumbs_border_color' ).toggle( thumbsFrame );
 			field( 'thumbs_active_color' ).toggle( thumbsFrame );
@@ -706,35 +751,44 @@
 			// the carousel; Slide: more than one slide in view, of their own
 			// widths or a continuous scroll. Its settings once on; Art has no
 			// spread (drop-shadow).
-			var canShadow = SHADOW_EFFECTS.indexOf( effect ) !== -1 && ( ! background || SHADOW_BACKGROUND_EFFECTS.indexOf( effect ) !== -1 )
-				&& ( effect !== 'creative' || carousel )
-				&& ( ! slide || marquee || autoWidth || expand || maxPerView() > 1 );
+			var canShadow = SHADOW_EFFECTS.indexOf( s.effect ) !== -1 && ( ! s.background || SHADOW_BACKGROUND_EFFECTS.indexOf( s.effect ) !== -1 )
+				&& ( s.effect !== 'creative' || s.carousel )
+				&& ( ! s.slide || s.marquee || s.autoWidth || s.expand || maxPerView() > 1 );
 			var shadowOn = canShadow && $( '#wp-swiper-image_shadow' ).is( ':checked' );
 			field( 'image_shadow' ).toggle( canShadow );
 			[ 'image_shadow_x', 'image_shadow_y', 'image_shadow_blur', 'image_shadow_color' ].forEach( function ( name ) {
 				field( name ).toggle( shadowOn );
 			} );
-			field( 'image_shadow_spread' ).toggle( shadowOn && effect !== 'art' && effect !== 'text-mask' );
+			field( 'image_shadow_spread' ).toggle( shadowOn && s.effect !== 'art' && s.effect !== 'text-mask' );
+		}
+
+		// Autoplay's fields and the Video page.
+		function syncVideo( s ) {
 			// Continuous scroll: the delay shown greyed (locked above), the pause
 			// applies (frontend.js stops the strip where it is).
-			field( 'autoplay_delay' ).toggle( autoplay || marquee );
-			field( 'pause_on_hover' ).toggle( autoplay || marquee );
+			field( 'autoplay_delay' ).toggle( s.autoplay || s.marquee );
+			field( 'pause_on_hover' ).toggle( s.autoplay || s.marquee );
 
 			// Video: its page (menu item) only while some slide is a video.
 			var hasVideo = $list.find( '.wp-swiper-slide--video' ).length > 0;
 			// Not for Lanes, which leave the videos out (photos only).
 			VIDEO_FIELDS.forEach( function ( name ) {
-				field( name ).toggle( hasVideo && ! lanes );
+				field( name ).toggle( hasVideo && ! s.lanes );
 			} );
 			// Lightbox: video slides in it, while there are some.
-			field( 'lightbox_videos' ).toggle( hasVideo && ! lanes && $( '#wp-swiper-lightbox' ).is( ':checked' ) );
-			lockVideoAutoplay( background );
-			lockVideoMuted( background );
+			field( 'lightbox_videos' ).toggle( hasVideo && ! s.lanes && $( '#wp-swiper-lightbox' ).is( ':checked' ) );
+			lockVideoAutoplay( s.background );
+			lockVideoMuted( s.background );
 			var videoAutoplay = $( '#wp-swiper-video_autoplay' ).is( ':checked' );
 			// Shown on without autoplay; a background has none (off).
-			lockVideoControls( ! videoAutoplay || background, ! background );
-			lockVideoWait( ! autoplay || marquee || ! videoAutoplay );
+			lockVideoControls( ! videoAutoplay || s.background, ! s.background );
+			lockVideoWait( ! s.autoplay || s.marquee || ! videoAutoplay );
 			lockVideoLoop( ! $( '#wp-swiper-video_wait' ).prop( 'disabled' ) && $( '#wp-swiper-video_wait' ).is( ':checked' ) );
+		}
+
+		// Height Auto, Image fit's help, the image's place, the caption's
+		// background.
+		function syncImage( s ) {
 			// Height "Auto" on a device (its unit, else the larger screen's): its
 			// number does not apply there (greyed, kept), as Art's Size. Still
 			// read-only everywhere while a background locks it (lockHeight).
@@ -742,20 +796,20 @@
 			[ 'desktop', 'tablet', 'mobile' ].forEach( function ( device ) {
 				var suffix = device === 'desktop' ? '' : '_' + device;
 				heightUnit = $( '#wp-swiper-height_unit' + suffix ).val() || heightUnit;
-				$( '#wp-swiper-height' + suffix ).prop( 'readOnly', heightUnit === 'auto' || background ).toggleClass( 'is-unused', heightUnit === 'auto' && ! background );
+				$( '#wp-swiper-height' + suffix ).prop( 'readOnly', heightUnit === 'auto' || s.background ).toggleClass( 'is-unused', heightUnit === 'auto' && ! s.background );
 			} );
 			// Fields with their own help text for "Contain".
 			$( '.wp-swiper-help-contain' ).each( function () {
-				$( this ).prop( 'hidden', cover ).siblings( '.wp-swiper-help' ).prop( 'hidden', ! cover );
+				$( this ).prop( 'hidden', s.cover ).siblings( '.wp-swiper-help' ).prop( 'hidden', ! s.cover );
 			} );
 			// Alignment of a whole ("Contain") image, across the slider axis.
-			field( 'image_align' ).toggle( ! cover && ! vertical );
-			field( 'image_align_vertical' ).toggle( ! cover && vertical );
+			field( 'image_align' ).toggle( ! s.cover && ! s.vertical );
+			field( 'image_align_vertical' ).toggle( ! s.cover && s.vertical );
 			// The part kept of a cropped ("Cover") image; a background and a collage
 			// always crop (Image fit locked above); slides sized by their images do not.
-			field( 'image_position' ).toggle( cover && ! autoWidth );
+			field( 'image_position' ).toggle( s.cover && ! s.autoWidth );
 			// Each image's own position too (render.php uses it on the same terms).
-			$list.toggleClass( 'wp-swiper-slides--positions', cover && ! autoWidth );
+			$list.toggleClass( 'wp-swiper-slides--positions', s.cover && ! s.autoWidth );
 			// Caption background options, only with a background.
 			var captionBg = $( '#wp-swiper-caption_bg' ).is( ':checked' );
 			field( 'caption_bg_style' ).toggle( captionBg );
@@ -763,21 +817,25 @@
 			var captionCustom = $( '#wp-swiper-caption_bg_style' ).val() === 'custom';
 			field( 'caption_bg_color' ).toggle( captionBg && ! captionCustom );
 			field( 'caption_bg_gradient' ).toggle( captionBg && captionCustom );
+		}
+
+		// Lightbox, captions and descriptions.
+		function syncTexts( s ) {
 			var lightbox = $( '#wp-swiper-lightbox' ).is( ':checked' );
 			// Rounded corners of the image: the radius once on (as the slider's).
 			field( 'lightbox_border_rounded' ).toggle( lightbox );
 			field( 'lightbox_radius' ).toggle( lightbox && $( '#wp-swiper-lightbox_border_rounded' ).is( ':checked' ) );
-			field( 'lightbox_thumbs' ).toggle( lightbox && effect === 'thumbs' );
-			field( 'lightbox_thumbs_radius' ).toggle( lightbox && effect === 'thumbs' && $( '#wp-swiper-lightbox_thumbs' ).is( ':checked' ) );
+			field( 'lightbox_thumbs' ).toggle( lightbox && s.effect === 'thumbs' );
+			field( 'lightbox_thumbs_radius' ).toggle( lightbox && s.effect === 'thumbs' && $( '#wp-swiper-lightbox_thumbs' ).is( ':checked' ) );
 
 			// Descriptions: under a horizontal slider with a current slide, not as a
 			// background (WP_Swiper_Settings::can_describe()); the page is greyed
 			// otherwise, and while no slide has one.
 			// Art: always under it (Direction does not apply).
-			var describable = effect === 'art' || effect === 'text-mask' || ( ! vertical && ! background && ! marquee && ! collage && ! lanes );
+			var describable = s.effect === 'art' || s.effect === 'text-mask' || ( ! s.vertical && ! s.background && ! s.marquee && ! s.collage && ! s.lanes );
 			// Captions: none as a background either (WP_Swiper_Settings::can_caption());
 			// the Caption page is greyed then, as while no slide has one.
-			shared.captionsShown = ! background;
+			shared.captionsShown = ! s.background;
 			if ( shared.$captionBox ) {
 				shared.syncCaptions();
 			}
@@ -791,11 +849,14 @@
 			field( 'description_lightbox_width' ).toggle( textUnder );
 			field( 'description_lightbox_max' ).toggle( textUnder );
 			field( 'description_color' ).toggle( $( '#wp-swiper-description_own_color' ).is( ':checked' ) );
+		}
 
+		// Pagination.
+		function syncPagination( s ) {
 			// Pagination layout: one position field per direction.
 			var paginated = $( '#wp-swiper-pagination' ).val() !== 'none';
-			field( 'pagination_position' ).toggle( paginated && ! vertical );
-			field( 'pagination_position_vertical' ).toggle( paginated && vertical );
+			field( 'pagination_position' ).toggle( paginated && ! s.vertical );
+			field( 'pagination_position_vertical' ).toggle( paginated && s.vertical );
 			field( 'pagination_placement' ).toggle( paginated );
 			field( 'pagination_offset' ).toggle( paginated );
 			// Its look: the bullets' or the fraction's, and its own colours once on
@@ -810,7 +871,11 @@
 			field( 'pagination_color' ).toggle( ownColors );
 			field( 'pagination_inactive_color' ).toggle( ownColors && bullets );
 			field( 'pagination_inactive_opacity' ).toggle( ownColors && bullets );
+		}
 
+		// Collage: the Style of the device being edited and the preview's
+		// hints.
+		function syncCollageStyle( s ) {
 			// Collage: the fields of the Style of the device being edited (the
 			// device switch; an empty tablet / mobile Style inherits), so a
 			// template's page has none of the grid's. The swapping's once it is on.
@@ -821,31 +886,35 @@
 				collageStyle = $( this ).val() || collageStyle;
 				return device !== ( shared.currentDevice || 'desktop' );
 			} );
-			var collageUses = function ( names ) {
-				return collage && names.indexOf( collageStyle ) !== -1;
+			s.collageUses = function ( names ) {
+				return s.collage && names.indexOf( collageStyle ) !== -1;
 			};
 			// Which photo is in which place: every style (its own per device).
-			field( 'collage_order' ).toggle( collage );
+			field( 'collage_order' ).toggle( s.collage );
 			// Lines between the photos resize them: Random mosaic and the templates.
-			$( '.wp-swiper-preview__hint[data-effect="mosaic"]' ).prop( 'hidden', ! collageUses( [ 'random' ].concat( TEMPLATES ) ) );
+			$( '.wp-swiper-preview__hint[data-effect="mosaic"]' ).prop( 'hidden', ! s.collageUses( [ 'random' ].concat( TEMPLATES ) ) );
 			// Scattered: the photos' outer edges.
-			$( '.wp-swiper-preview__hint[data-effect="scatter"]' ).prop( 'hidden', ! collageUses( [ 'scatter' ] ) );
+			$( '.wp-swiper-preview__hint[data-effect="scatter"]' ).prop( 'hidden', ! s.collageUses( [ 'scatter' ] ) );
 			// Freeform: photos moved and resized by hand.
-			$( '.wp-swiper-preview__hint[data-effect="freeform"]' ).prop( 'hidden', ! collageUses( [ 'freeform' ] ) );
+			$( '.wp-swiper-preview__hint[data-effect="freeform"]' ).prop( 'hidden', ! s.collageUses( [ 'freeform' ] ) );
 			// Overlap: the same, over one another, on layers; no Gap (the photos lie over one another).
-			$( '.wp-swiper-preview__hint[data-effect="overlap"]' ).prop( 'hidden', ! collageUses( [ 'overlap' ] ) );
-			if ( collageUses( [ 'overlap' ] ) ) {
+			$( '.wp-swiper-preview__hint[data-effect="overlap"]' ).prop( 'hidden', ! s.collageUses( [ 'overlap' ] ) );
+			if ( s.collageUses( [ 'overlap' ] ) ) {
 				field( 'collage_gap' ).hide();
 			}
 			// The preview says its photos swap by dragging.
 			// Not Overlap's: a photo dropped on another one lies over it there.
-			$( '.wp-swiper-preview__hint[data-effect="collage"]' ).prop( 'hidden', ! collage || collageUses( [ 'overlap' ] ) );
+			$( '.wp-swiper-preview__hint[data-effect="collage"]' ).prop( 'hidden', ! s.collage || s.collageUses( [ 'overlap' ] ) );
 			// The collage's Height: not for the styles as tall as their photos make them.
-			field( 'height' ).toggle( ! collage || ! collageUses( [ 'justified', 'masonry' ] ) );
+			field( 'height' ).toggle( ! s.collage || ! s.collageUses( [ 'justified', 'masonry' ] ) );
+		}
+
+		// Image proportions (Slide) and the collage's counts and rotation.
+		function syncRatios( s ) {
 			// Image proportions (Slide effect, data-effects): a horizontal row of slides
 			// of one width, not as a background (WP_Swiper_Settings::slide_ratios()).
 			// Their custom numbers and Distribution once a device has them.
-			var canRatio = slide && ! vertical && ! background && ! autoWidth && ! expand;
+			var canRatio = s.slide && ! s.vertical && ! s.background && ! s.autoWidth && ! s.expand;
 			var ratioOn = ( canRatio ? slideRatios() : [] ).filter( function ( value ) {
 				return value !== 'off';
 			} );
@@ -855,26 +924,31 @@
 			field( 'slide_ratio_custom' ).toggle( ratioOn.indexOf( 'custom' ) !== -1 );
 			field( 'slide_distribution' ).toggle( ratioOn.length > 0 );
 			// Its places always crop their photos (Cover): no Image fit; nor in Lanes.
-			field( 'image_fit' ).toggle( ! collage && ! lanes );
-			field( 'collage_count' ).toggle( collageUses( [ 'grid', 'justified', 'masonry', 'random', 'scatter', 'freeform', 'overlap' ] ) );
-			field( 'collage_columns' ).toggle( collageUses( [ 'grid', 'masonry' ] ) );
-			field( 'collage_row_height' ).toggle( collageUses( [ 'justified' ] ) );
-			field( 'collage_row_exact' ).toggle( collageUses( [ 'justified' ] ) );
+			field( 'image_fit' ).toggle( ! s.collage && ! s.lanes );
+			field( 'collage_count' ).toggle( s.collageUses( [ 'grid', 'justified', 'masonry', 'random', 'scatter', 'freeform', 'overlap' ] ) );
+			field( 'collage_columns' ).toggle( s.collageUses( [ 'grid', 'masonry' ] ) );
+			field( 'collage_row_height' ).toggle( s.collageUses( [ 'justified' ] ) );
+			field( 'collage_row_exact' ).toggle( s.collageUses( [ 'justified' ] ) );
 			// Rotation: the Styles laid out in the Height (collage.js orient());
 			// Fill or Fit once this device's angle (its own or inherited) is not
 			// 0, not for Scattered and Freeform (always as large as fits).
-			var turnable = collageUses( [ 'grid', 'random', 'scatter', 'freeform', 'overlap' ].concat( TEMPLATES ) );
-			var turnFits = collageUses( [ 'grid', 'random' ].concat( TEMPLATES ) );
+			s.turnable = s.collageUses( [ 'grid', 'random', 'scatter', 'freeform', 'overlap' ].concat( TEMPLATES ) );
+			var turnFits = s.collageUses( [ 'grid', 'random' ].concat( TEMPLATES ) );
 			var collageAngle = '';
 			field( 'collage_rotate' ).find( '.wp-swiper-devices__input' ).each( function () {
 				collageAngle = $( this ).val() !== '' ? $( this ).val() : collageAngle;
 				return $( this ).data( 'device' ) !== ( shared.currentDevice || 'desktop' );
 			} );
-			field( 'collage_rotate' ).toggle( turnable );
+			field( 'collage_rotate' ).toggle( s.turnable );
 			field( 'collage_rotate_fit' ).toggle( turnFits && Number( collageAngle ) !== 0 );
+		}
+
+		// Collage: Content in a place, Photo swapping; Controls not used
+		// there.
+		function syncCollageContent( s ) {
 			// Content in a place: not Justified rows or Masonry, not a background
 			// (render.php collage_content()); its settings while it is on.
-			var contentable = collageUses( [ 'grid', 'random', 'scatter', 'freeform', 'overlap' ].concat( TEMPLATES ) ) && ! $( '#wp-swiper-background' ).is( ':checked' );
+			var contentable = s.collageUses( [ 'grid', 'random', 'scatter', 'freeform', 'overlap' ].concat( TEMPLATES ) ) && ! $( '#wp-swiper-background' ).is( ':checked' );
 			var contentOn = contentable && $( '#wp-swiper-collage_content' ).is( ':checked' );
 			$( '.wp-swiper-block[data-block="collage_content"]' ).toggle( contentable );
 			field( 'collage_content' ).toggle( contentable );
@@ -886,10 +960,10 @@
 			field( 'collage_rotate' ).find( '.wp-swiper-devices__input' ).each( function () {
 				turnedSomewhere = turnedSomewhere || ( $( this ).val() !== '' && Number( $( this ).val() ) !== 0 );
 			} );
-			field( 'collage_content_turn' ).toggle( contentOn && turnable && turnedSomewhere );
+			field( 'collage_content_turn' ).toggle( contentOn && s.turnable && turnedSomewhere );
 			// The preview says the content is dragged as a photo is.
 			$( '.wp-swiper-preview__hint[data-effect="collage-content"]' ).prop( 'hidden', ! contentOn );
-			var swapping = collage && $( '#wp-swiper-collage_swap' ).is( ':checked' );
+			var swapping = s.collage && $( '#wp-swiper-collage_swap' ).is( ':checked' );
 			[ 'collage_swap_delay', 'collage_swap_speed', 'collage_pause' ].forEach( function ( name ) {
 				field( name ).toggle( swapping );
 			} );
@@ -897,14 +971,18 @@
 			// other effects): of the Controls page a Collage uses Photo swapping only,
 			// Lanes none of it (they move on their own, their Pause on hover is theirs).
 			var $controlFields = $( '#wp-swiper-page-controls .wp-swiper-field' ).removeClass( 'is-not-applicable' );
-			if ( collage || lanes ) {
-				$controlFields.not( '[data-effects~="' + effect + '"]' ).addClass( 'is-not-applicable' );
+			if ( s.collage || s.lanes ) {
+				$controlFields.not( '[data-effects~="' + s.effect + '"]' ).addClass( 'is-not-applicable' );
 			}
+		}
 
+		// Art and Text mask: their own fields only. Last, over the toggles
+		// above.
+		function syncArt( s ) {
 			// Art: the preview says its photos swap by dragging.
-			$( '.wp-swiper-preview__hint[data-effect="art"]' ).prop( 'hidden', effect !== 'art' && ! ( effect === 'text-mask' && $( '#wp-swiper-text_mask_photos' ).val() === 'each' ) );
+			$( '.wp-swiper-preview__hint[data-effect="art"]' ).prop( 'hidden', s.effect !== 'art' && ! ( s.effect === 'text-mask' && $( '#wp-swiper-text_mask_photos' ).val() === 'each' ) );
 			// Grid shapes: its shapes are drawn there (preview-art.js).
-			$( '.wp-swiper-preview__hint[data-effect="art-cells"]' ).prop( 'hidden', effect !== 'art' || $( '#wp-swiper-art_style' ).val() !== 'grid-shapes' );
+			$( '.wp-swiper-preview__hint[data-effect="art-cells"]' ).prop( 'hidden', s.effect !== 'art' || $( '#wp-swiper-art_style' ).val() !== 'grid-shapes' );
 			// Art (class-wp-swiper-art.php): its own fields only, those of its Style
 			// (data-styles); of the rest the Effect, the slider's class and id, the
 			// lightbox's (images only, no strip), and the Caption and Description
@@ -914,13 +992,13 @@
 			// Text mask is drawn by Art too, as its Style "text" (WP_Swiper_Art::style_of()):
 			// the same here, its own fields (data-effects) and no captions (its
 			// letters would cut them up), the descriptions kept.
-			var textMask = effect === 'text-mask';
-			if ( effect === 'art' || textMask ) {
-				var artStyle = textMask ? 'text' : $( '#wp-swiper-art_style' ).val();
-				var textSections = textMask ? 'fieldset[data-section="description"]' : 'fieldset[data-section="caption"], fieldset[data-section="description"]';
+			s.textMask = s.effect === 'text-mask';
+			if ( s.effect === 'art' || s.textMask ) {
+				var artStyle = s.textMask ? 'text' : $( '#wp-swiper-art_style' ).val();
+				var textSections = s.textMask ? 'fieldset[data-section="description"]' : 'fieldset[data-section="caption"], fieldset[data-section="description"]';
 				$( '.wp-swiper-field' ).each( function () {
 					var $field = $( this );
-					if ( String( $field.data( 'effects' ) || '' ).split( ' ' ).indexOf( effect ) === -1 ) {
+					if ( String( $field.data( 'effects' ) || '' ).split( ' ' ).indexOf( s.effect ) === -1 ) {
 						var name = $field.data( 'field' );
 						var text = $field.closest( textSections ).length > 0;
 						if ( ( ! text || name === 'caption_orientation' ) && ART_SHARED.indexOf( name ) === -1 ) {
@@ -936,101 +1014,125 @@
 						$field.hide();
 					}
 				} );
-				// Rounded corners: the radius only while it is on (as a slider's).
-				if ( ! $( '#wp-swiper-art_rounded' ).is( ':checked' ) ) {
-					field( 'art_radius' ).hide();
-				}
-				// Text mask's strips too (and which end).
-				if ( ! $( '#wp-swiper-text_mask_rounded' ).is( ':checked' ) ) {
-					field( 'text_mask_radius' ).hide();
-					field( 'text_mask_corners' ).hide();
-				}
-				// Text mask without strips (Strips off): none of their settings
-				// (kept for when they are on).
-				var stripsOff = textMask && ! $( '#wp-swiper-text_mask_strips_on' ).is( ':checked' );
-				if ( stripsOff ) {
-					[ 'text_mask_strip_width', 'text_mask_join', 'text_mask_strips', 'text_mask_strip_min', 'text_mask_strip_max', 'text_mask_rounded', 'text_mask_radius', 'text_mask_corners' ].forEach( function ( name ) {
-						field( name ).hide();
-					} );
-				}
-				// Letter alignment (with strips or without): across a row (Top,
-				// Bottom) or a column (Left, Right).
-				var sideways = [ 'right', 'left' ].indexOf( $( '#wp-swiper-text_mask_direction' ).val() ) !== -1;
-				field( 'text_mask_align_v' ).toggle( textMask && ! sideways );
-				field( 'text_mask_align_h' ).toggle( textMask && sideways );
-				// Image border: its width and color only while it is on (as a slider's).
-				if ( ! $( '#wp-swiper-art_border' ).is( ':checked' ) ) {
-					field( 'art_border_width' ).hide();
-					field( 'art_border_color' ).hide();
-				}
-				// Content in a window: not as a background (render
-				// leaves it out there); its own settings only while it is on.
-				if ( background ) {
-					field( 'art_content' ).hide();
-				}
-				if ( background || ! $( '#wp-swiper-art_content' ).is( ':checked' ) ) {
-					[ 'art_content_window', 'art_content_image', 'art_content_image_size', 'art_content_text', 'art_content_font_size', 'art_content_padding', 'art_content_valign', 'art_content_bg' ].forEach( function ( name ) {
-						field( name ).hide();
-					} );
-				}
-				// Photo swapping's own settings only while it is on (as the Collage's).
-				if ( ! $( '#wp-swiper-art_swap' ).is( ':checked' ) ) {
-					[ 'art_swap_target', 'art_swap_delay', 'art_swap_speed', 'art_pause' ].forEach( function ( name ) {
-						field( name ).hide();
-					} );
-				}
-				// Text mask: the font's name only with Font "By name".
-				if ( textMask && $( '#wp-swiper-text_mask_font' ).val() !== 'name' ) {
-					field( 'text_mask_font_name' ).hide();
-				}
-				// Text mask, strips right or left: the word fills the Height, its
-				// letters as large as that leaves (art.js textLayout()): no Letter size.
-				if ( textMask && [ 'right', 'left' ].indexOf( $( '#wp-swiper-text_mask_direction' ).val() ) !== -1 ) {
-					field( 'text_mask_size' ).hide();
-				}
-				// Text mask: What changes only with a photo in each letter (its "One
-				// photo through all windows" is Photos' to say: not offered there),
-				// and only while photos swap; with one photo, as that choice.
-				var eachLetter = textMask && $( '#wp-swiper-text_mask_photos' ).val() === 'each';
-				var $target = $( '#wp-swiper-art_shape_target' );
-				$target.find( 'option[value="one"]' ).prop( { hidden: textMask, disabled: textMask } );
-				if ( textMask && ( ! eachLetter || ! $( '#wp-swiper-art_swap' ).is( ':checked' ) ) ) {
-					field( 'art_shape_target' ).hide();
-				}
-				var target = textMask ? ( eachLetter ? ( $target.val() === 'one' ? 'any' : $target.val() ) : 'one' ) : $target.val();
-				// SVG shape: the order windows show a new photo in, only where they all
-				// change at once.
-				if ( [ 'one', 'advance' ].indexOf( target ) === -1 ) {
-					field( 'art_shape_appear' ).hide();
-				}
-				// Opening: its size and content (image and text, either or both) only
-				// while it is on (as Content in the middle).
-				if ( ! $( '#wp-swiper-art_opening' ).is( ':checked' ) ) {
-					[ 'art_ring_opening', 'art_opening_image', 'art_opening_image_size', 'art_opening_text', 'art_opening_font_size', 'art_opening_gap' ].forEach( function ( name ) {
-						field( name ).hide();
-					} );
-				}
-				// Height "Auto" on a device (its unit, else the larger screen's): its
-				// number does not apply there (greyed, kept), as a slider's.
-				var artHeightUnit = 'px';
-				[ 'desktop', 'tablet', 'mobile' ].forEach( function ( device ) {
-					var suffix = device === 'desktop' ? '' : '_' + device;
-					artHeightUnit = $( '#wp-swiper-art_height_unit' + suffix ).val() || artHeightUnit;
-					$( '#wp-swiper-art_height' + suffix ).prop( 'readOnly', artHeightUnit === 'auto' ).toggleClass( 'is-unused', artHeightUnit === 'auto' );
-				} );
-				// Text mask, Letter size Auto on a device: its % does not apply there (greyed, kept).
-				var sizeUnit = 'auto';
-				[ 'desktop', 'tablet', 'mobile' ].forEach( function ( device ) {
-					var suffix = device === 'desktop' ? '' : '_' + device;
-					sizeUnit = $( '#wp-swiper-text_mask_size_unit' + suffix ).val() || sizeUnit;
-					$( '#wp-swiper-text_mask_size' + suffix ).prop( 'readOnly', sizeUnit === 'auto' ).toggleClass( 'is-unused', sizeUnit === 'auto' );
+				syncArtLook( s );
+				syncArtContent( s );
+				syncArtChange( s );
+				syncArtUnits( s );
+			}
+		}
+
+		// Art: corners, Text mask's strips and letters, Image border.
+		function syncArtLook( s ) {
+			// Rounded corners: the radius only while it is on (as a slider's).
+			if ( ! $( '#wp-swiper-art_rounded' ).is( ':checked' ) ) {
+				field( 'art_radius' ).hide();
+			}
+			// Text mask's strips too (and which end).
+			if ( ! $( '#wp-swiper-text_mask_rounded' ).is( ':checked' ) ) {
+				field( 'text_mask_radius' ).hide();
+				field( 'text_mask_corners' ).hide();
+			}
+			// Text mask without strips (Strips off): none of their settings
+			// (kept for when they are on).
+			var stripsOff = s.textMask && ! $( '#wp-swiper-text_mask_strips_on' ).is( ':checked' );
+			if ( stripsOff ) {
+				[ 'text_mask_strip_width', 'text_mask_join', 'text_mask_strips', 'text_mask_strip_min', 'text_mask_strip_max', 'text_mask_rounded', 'text_mask_radius', 'text_mask_corners' ].forEach( function ( name ) {
+					field( name ).hide();
 				} );
 			}
+			// Letter alignment (with strips or without): across a row (Top,
+			// Bottom) or a column (Left, Right).
+			var sideways = [ 'right', 'left' ].indexOf( $( '#wp-swiper-text_mask_direction' ).val() ) !== -1;
+			field( 'text_mask_align_v' ).toggle( s.textMask && ! sideways );
+			field( 'text_mask_align_h' ).toggle( s.textMask && sideways );
+			// Image border: its width and color only while it is on (as a slider's).
+			if ( ! $( '#wp-swiper-art_border' ).is( ':checked' ) ) {
+				field( 'art_border_width' ).hide();
+				field( 'art_border_color' ).hide();
+			}
+		}
 
+		// Art: Content in a window, Photo swapping, Text mask's font and
+		// size.
+		function syncArtContent( s ) {
+			// Content in a window: not as a background (render
+			// leaves it out there); its own settings only while it is on.
+			if ( s.background ) {
+				field( 'art_content' ).hide();
+			}
+			if ( s.background || ! $( '#wp-swiper-art_content' ).is( ':checked' ) ) {
+				[ 'art_content_window', 'art_content_image', 'art_content_image_size', 'art_content_text', 'art_content_font_size', 'art_content_padding', 'art_content_valign', 'art_content_bg' ].forEach( function ( name ) {
+					field( name ).hide();
+				} );
+			}
+			// Photo swapping's own settings only while it is on (as the Collage's).
+			if ( ! $( '#wp-swiper-art_swap' ).is( ':checked' ) ) {
+				[ 'art_swap_target', 'art_swap_delay', 'art_swap_speed', 'art_pause' ].forEach( function ( name ) {
+					field( name ).hide();
+				} );
+			}
+			// Text mask: the font's name only with Font "By name".
+			if ( s.textMask && $( '#wp-swiper-text_mask_font' ).val() !== 'name' ) {
+				field( 'text_mask_font_name' ).hide();
+			}
+			// Text mask, strips right or left: the word fills the Height, its
+			// letters as large as that leaves (art.js textLayout()): no Letter size.
+			if ( s.textMask && [ 'right', 'left' ].indexOf( $( '#wp-swiper-text_mask_direction' ).val() ) !== -1 ) {
+				field( 'text_mask_size' ).hide();
+			}
+		}
+
+		// Art: What changes, Appearance, Opening.
+		function syncArtChange( s ) {
+			// Text mask: What changes only with a photo in each letter (its "One
+			// photo through all windows" is Photos' to say: not offered there),
+			// and only while photos swap; with one photo, as that choice.
+			var eachLetter = s.textMask && $( '#wp-swiper-text_mask_photos' ).val() === 'each';
+			var $target = $( '#wp-swiper-art_shape_target' );
+			$target.find( 'option[value="one"]' ).prop( { hidden: s.textMask, disabled: s.textMask } );
+			if ( s.textMask && ( ! eachLetter || ! $( '#wp-swiper-art_swap' ).is( ':checked' ) ) ) {
+				field( 'art_shape_target' ).hide();
+			}
+			var target = s.textMask ? ( eachLetter ? ( $target.val() === 'one' ? 'any' : $target.val() ) : 'one' ) : $target.val();
+			// SVG shape: the order windows show a new photo in, only where they all
+			// change at once.
+			if ( [ 'one', 'advance' ].indexOf( target ) === -1 ) {
+				field( 'art_shape_appear' ).hide();
+			}
+			// Opening: its size and content (image and text, either or both) only
+			// while it is on (as Content in the middle).
+			if ( ! $( '#wp-swiper-art_opening' ).is( ':checked' ) ) {
+				[ 'art_ring_opening', 'art_opening_image', 'art_opening_image_size', 'art_opening_text', 'art_opening_font_size', 'art_opening_gap' ].forEach( function ( name ) {
+					field( name ).hide();
+				} );
+			}
+		}
+
+		// Art: sizes set to Auto on a device.
+		function syncArtUnits( s ) {
+			// Height "Auto" on a device (its unit, else the larger screen's): its
+			// number does not apply there (greyed, kept), as a slider's.
+			var artHeightUnit = 'px';
+			[ 'desktop', 'tablet', 'mobile' ].forEach( function ( device ) {
+				var suffix = device === 'desktop' ? '' : '_' + device;
+				artHeightUnit = $( '#wp-swiper-art_height_unit' + suffix ).val() || artHeightUnit;
+				$( '#wp-swiper-art_height' + suffix ).prop( 'readOnly', artHeightUnit === 'auto' ).toggleClass( 'is-unused', artHeightUnit === 'auto' );
+			} );
+			// Text mask, Letter size Auto on a device: its % does not apply there (greyed, kept).
+			var sizeUnit = 'auto';
+			[ 'desktop', 'tablet', 'mobile' ].forEach( function ( device ) {
+				var suffix = device === 'desktop' ? '' : '_' + device;
+				sizeUnit = $( '#wp-swiper-text_mask_size_unit' + suffix ).val() || sizeUnit;
+				$( '#wp-swiper-text_mask_size' + suffix ).prop( 'readOnly', sizeUnit === 'auto' ).toggleClass( 'is-unused', sizeUnit === 'auto' );
+			} );
+		}
+
+		// Rows, blocks and menu items with nothing left in them go too.
+		function syncPlaces( s ) {
 			// A block titled otherwise for some effects (render_blocks(): Art's for Text mask).
 			$( '.wp-swiper-subheading[data-titles]' ).each( function () {
 				var titles = $( this ).data( 'titles' ) || {};
-				$( this ).text( titles[ effect ] || $( this ).attr( 'data-title' ) );
+				$( this ).text( titles[ s.effect ] || $( this ).attr( 'data-title' ) );
 			} );
 
 			// Shown: not hidden by a toggle, nor as not applicable (above).
@@ -1066,9 +1168,6 @@
 					shared.showPage( ( $shown.filter( '[data-page="layout"]' ).length ? $shown.filter( '[data-page="layout"]' ) : $shown.first() ).data( 'page' ) );
 				}
 			}
-
-			// Last: the locks above may have changed the values and states shown.
-			syncWidgets();
 		}
 
 		/*

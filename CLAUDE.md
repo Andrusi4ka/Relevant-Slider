@@ -224,6 +224,8 @@
   частини — `includes/art-fields/`).
   Ключ двічі — падає тест.
 - **Межі**: PHP-файл ≤ 400 рядків, функція ≤ 60 (`tests/test-code-size.php`).
+  JS сайту й CSS не ділити (рішення користувача 2026-12-18); новий JS —
+  одразу малими функціями.
 - **Класи розбито на трейти** за темами (`trait-wp-swiper-<клас>-<тема>.php`):
   `WP_Swiper_Settings`, `WP_Swiper_Admin`, `WP_Swiper_Render`,
   `WP_Swiper_Art`, `WP_Swiper_Svg_Shape`, `WP_Swiper_Preview`; що в якому —

@@ -127,7 +127,7 @@ class Test_WP_Swiper_Collage_Content extends WP_Swiper_TestCase {
 
 	public function test_turn_with_the_collage_only_while_turned_in_the_editor() {
 		$js = $this->admin_js();
-		$this->assertStringContainsString( "field( 'collage_content_turn' ).toggle( contentOn && turnable && turnedSomewhere );", $js );
+		$this->assertStringContainsString( "field( 'collage_content_turn' ).toggle( contentOn && s.turnable && turnedSomewhere );", $js );
 		$css = file_get_contents( WP_SWIPER_DIR . 'assets/css/collage.css' );
 		$this->assertStringContainsString( '.wp-swiper-collage--turned.wp-swiper-collage--content-turn .wp-swiper-collage__cell--content > .wp-swiper-collage__item', $css );
 	}

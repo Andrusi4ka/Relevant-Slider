@@ -632,8 +632,8 @@ class Test_WP_Swiper_Render extends WP_Swiper_TestCase {
 		// The editor shows their settings once on.
 		$js = $this->admin_js();
 		// Their effect only: elsewhere the page (and its menu item) has nothing left in view.
-		$this->assertStringContainsString( "field( 'thumbs_radius' ).toggle( effect === 'thumbs' && $( '#wp-swiper-thumbs_rounded' ).is( ':checked' ) );", $js );
-		$this->assertStringContainsString( "var thumbsFrame = effect === 'thumbs' && $( '#wp-swiper-thumbs_border' ).is( ':checked' );", $js );
+		$this->assertStringContainsString( "field( 'thumbs_radius' ).toggle( s.effect === 'thumbs' && $( '#wp-swiper-thumbs_rounded' ).is( ':checked' ) );", $js );
+		$this->assertStringContainsString( "var thumbsFrame = s.effect === 'thumbs' && $( '#wp-swiper-thumbs_border' ).is( ':checked' );", $js );
 		$this->assertStringContainsString( "field( 'thumbs_border_width' ).toggle( thumbsFrame );", $js );
 	}
 
@@ -1039,7 +1039,7 @@ class Test_WP_Swiper_Render extends WP_Swiper_TestCase {
 
 		// The editor hides it where the slides only fade (Thumbnails with Fade) and unlocks it for the effect change.
 		$js = $this->admin_js();
-		$this->assertStringContainsString( "var fixedDirection = effect === 'fade' || collage || lanes || effect === 'art' || effect === 'text-mask' || ( effect === 'thumbs' && $( '#wp-swiper-thumbs_transition' ).val() === 'fade' );", $js );
+		$this->assertStringContainsString( "s.fixedDirection = s.effect === 'fade' || s.collage || s.lanes || s.effect === 'art' || s.effect === 'text-mask' || ( s.effect === 'thumbs' && $( '#wp-swiper-thumbs_transition' ).val() === 'fade' );", $js );
 		$this->assertStringContainsString( "field( 'direction' ).hide();", $js );
 		$this->assertMatchesRegularExpression( '#// The own values, not the fixed ones locked Layout fields show\.\s*lockDirection\( false \);#', $js );
 	}
