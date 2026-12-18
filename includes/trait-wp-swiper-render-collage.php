@@ -23,16 +23,63 @@ trait WP_Swiper_Render_Collage {
 	 * @return string
 	 */
 	private static function collage( $slides, $settings, $attrs ) {
-		$per_device = function ( $key ) use ( $settings ) {
-			return array_map( 'intval', WP_Swiper_Settings::responsive( $settings, $key ) );
-		};
-		$config     = array(
+		$config = self::collage_config( $slides, $settings );
+		// Content in a place: its place per device (from 1, as the places are
+		// laid out; collage.js keeps it there) while there is any.
+		$content = self::collage_content( $settings );
+		if ( '' !== $content ) {
+			$config['content'] = array( 'place' => self::ints_per_device( $settings, 'collage_content_place' ) );
+		}
+
+		ob_start();
+		?>
+		<div<?php echo $attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built. ?>>
+			<div class="wp-swiper-collage<?php echo '' !== $content && ! empty( $settings['collage_content_turn'] ) ? ' wp-swiper-collage--content-turn' : ''; ?>" data-wp-swiper-collage="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+				<div class="wp-swiper-collage__grid<?php echo $config['fill'] && $config['fill']['desktop'] ? ' wp-swiper-collage__grid--ratio' : ''; ?>"></div>
+				<template class="wp-swiper-collage__pool">
+					<?php
+					foreach ( $slides as $index => $slide ) {
+						self::render_slide( $slide, $index, $settings, false );
+					}
+					?>
+				</template>
+				<?php if ( '' !== $content ) : ?>
+					<?php // On the page itself, hidden (not a <template>): collage.js moves this very node into its place, so the scripts of a shortcode in it find it, and a form keeps what was typed. ?>
+					<div class="wp-swiper-collage__content-pool" hidden><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built. ?></div>
+				<?php endif; ?>
+			</div>
+		</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * A per-device setting as whole numbers.
+	 *
+	 * @param array  $settings Slider settings.
+	 * @param string $key      The field.
+	 * @return array device => int
+	 */
+	private static function ints_per_device( $settings, $key ) {
+		return array_map( 'intval', WP_Swiper_Settings::responsive( $settings, $key ) );
+	}
+
+	/**
+	 * The collage's config for collage.js (data-wp-swiper-collage), without
+	 * Content in a place's (collage() adds it).
+	 *
+	 * @param array $slides   Slides.
+	 * @param array $settings Slider settings.
+	 * @return array
+	 */
+	private static function collage_config( $slides, $settings ) {
+		return array(
 			'layout'    => WP_Swiper_Settings::responsive( $settings, 'collage_layout' ),
-			'count'     => $per_device( 'collage_count' ),
-			'columns'   => $per_device( 'collage_columns' ),
-			'rowHeight' => $per_device( 'collage_row_height' ),
+			'count'     => self::ints_per_device( $settings, 'collage_count' ),
+			'columns'   => self::ints_per_device( $settings, 'collage_columns' ),
+			'rowHeight' => self::ints_per_device( $settings, 'collage_row_height' ),
 			'rowExact'  => (bool) $settings['collage_row_exact'],
-			'gap'       => $per_device( 'collage_gap' ),
+			'gap'       => self::ints_per_device( $settings, 'collage_gap' ),
 			// Rotation per device (°, -45 to 45; collage.js orient() turns the
 			// Styles laid out in the Height), and whether all of it shows (Fit)
 			// or it fills the block (its edges cut off).
@@ -40,7 +87,7 @@ trait WP_Swiper_Render_Collage {
 				function ( $angle ) {
 					return max( -45, min( 45, $angle ) );
 				},
-				$per_device( 'collage_rotate' )
+				self::ints_per_device( $settings, 'collage_rotate' )
 			),
 			'rotateFit' => array_map(
 				function ( $fit ) {
@@ -72,33 +119,6 @@ trait WP_Swiper_Render_Collage {
 				'radius' => WP_Swiper_Settings::lightbox_image_radius( $settings ),
 			) : false,
 		);
-		// Content in a place: its place per device (from 1, as the places are
-		// laid out; collage.js keeps it there) while there is any.
-		$content = self::collage_content( $settings );
-		if ( '' !== $content ) {
-			$config['content'] = array( 'place' => $per_device( 'collage_content_place' ) );
-		}
-
-		ob_start();
-		?>
-		<div<?php echo $attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built. ?>>
-			<div class="wp-swiper-collage<?php echo '' !== $content && ! empty( $settings['collage_content_turn'] ) ? ' wp-swiper-collage--content-turn' : ''; ?>" data-wp-swiper-collage="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
-				<div class="wp-swiper-collage__grid<?php echo $config['fill'] && $config['fill']['desktop'] ? ' wp-swiper-collage__grid--ratio' : ''; ?>"></div>
-				<template class="wp-swiper-collage__pool">
-					<?php
-					foreach ( $slides as $index => $slide ) {
-						self::render_slide( $slide, $index, $settings, false );
-					}
-					?>
-				</template>
-				<?php if ( '' !== $content ) : ?>
-					<?php // On the page itself, hidden (not a <template>): collage.js moves this very node into its place, so the scripts of a shortcode in it find it, and a form keeps what was typed. ?>
-					<div class="wp-swiper-collage__content-pool" hidden><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built. ?></div>
-				<?php endif; ?>
-			</div>
-		</div>
-		<?php
-		return ob_get_clean();
 	}
 
 	/**

@@ -107,7 +107,27 @@ trait WP_Swiper_Render_Assets {
 		// Art's stylesheet first: enqueued below for a page that has Art (one
 		// not registered yet would be left out).
 		WP_Swiper_Art::register_assets();
+		self::register_styles();
+		self::register_scripts();
 
+		// Load the CSS in <head> when we already know the page uses a slider,
+		// so there is no flash of unstyled images (Swiper's too, unless all of
+		// them are Collages or Art). Otherwise the shortcode enqueues it on demand.
+		$post = get_post();
+		if ( is_singular() && $post && has_shortcode( $post->post_content, self::SHORTCODE ) ) {
+			self::enqueue_head_styles( $post->post_content );
+		}
+		// Those a slider of this page needed after <head> before (remember_late_styles()).
+		foreach ( self::late_styles() as $handle ) {
+			wp_enqueue_style( $handle );
+		}
+	}
+
+	/**
+	 * The site's stylesheets (registered: what is enqueued depends on the
+	 * sliders a page shows).
+	 */
+	private static function register_styles() {
 		// Swiper on its own: only the sliders need it (enqueue()); a Collage or
 		// Art loads it for its lightbox, when that first opens (frontend.js).
 		wp_register_style( 'swiper', WP_SWIPER_URL . 'assets/vendor/swiper/swiper-bundle.min.css', array(), WP_SWIPER_SWIPER_VERSION );
@@ -120,7 +140,12 @@ trait WP_Swiper_Render_Assets {
 		wp_register_style( 'wp-swiper-collage', WP_SWIPER_URL . 'assets/css/collage.css', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/css/collage.css' ) );
 		// The Lanes effect's, after frontend's too (enqueue_lanes()).
 		wp_register_style( 'wp-swiper-lanes', WP_SWIPER_URL . 'assets/css/lanes.css', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/css/lanes.css' ) );
+	}
 
+	/**
+	 * The site's scripts and frontend.js's words.
+	 */
+	private static function register_scripts() {
 		wp_register_script( 'swiper', WP_SWIPER_URL . 'assets/vendor/swiper/swiper-bundle.min.js', array(), WP_SWIPER_SWIPER_VERSION, true );
 		wp_register_script( 'wp-swiper', WP_SWIPER_URL . 'assets/js/frontend.js', array(), wp_swiper_asset_version( 'assets/js/frontend.js' ), true );
 		self::register_content();
@@ -146,36 +171,33 @@ trait WP_Swiper_Render_Assets {
 				),
 			)
 		);
+	}
 
-		// Load the CSS in <head> when we already know the page uses a slider,
-		// so there is no flash of unstyled images (Swiper's too, unless all of
-		// them are Collages or Art). Otherwise the shortcode enqueues it on demand.
-		$post = get_post();
-		if ( is_singular() && $post && has_shortcode( $post->post_content, self::SHORTCODE ) ) {
-			wp_enqueue_style( 'wp-swiper' );
-			if ( self::content_needs_swiper( $post->post_content ) ) {
-				wp_enqueue_style( 'swiper' );
-				wp_enqueue_style( 'wp-swiper-slider' );
-			}
-			// The Thumbnails effect's, the Collage's and Art's own stylesheets
-			// too (Art's registered by WP_Swiper_Art, also on this hook).
-			$effects = self::content_effects( $post->post_content );
-			if ( in_array( 'thumbs', $effects, true ) ) {
-				wp_enqueue_style( 'wp-swiper-thumbs' );
-			}
-			if ( in_array( 'collage', $effects, true ) ) {
-				wp_enqueue_style( 'wp-swiper-collage' );
-			}
-			if ( in_array( 'lanes', $effects, true ) ) {
-				wp_enqueue_style( 'wp-swiper-lanes' );
-			}
-			if ( array_intersect( WP_Swiper_Art::EFFECTS, $effects ) ) {
-				wp_enqueue_style( 'wp-swiper-art' );
-			}
+	/**
+	 * The stylesheets a page's content needs, in <head>.
+	 *
+	 * @param string $content The page's content (it has the shortcode).
+	 */
+	private static function enqueue_head_styles( $content ) {
+		wp_enqueue_style( 'wp-swiper' );
+		if ( self::content_needs_swiper( $content ) ) {
+			wp_enqueue_style( 'swiper' );
+			wp_enqueue_style( 'wp-swiper-slider' );
 		}
-		// Those a slider of this page needed after <head> before (remember_late_styles()).
-		foreach ( self::late_styles() as $handle ) {
-			wp_enqueue_style( $handle );
+		// The Thumbnails effect's, the Collage's and Art's own stylesheets
+		// too (Art's registered by WP_Swiper_Art, also on this hook).
+		$effects = self::content_effects( $content );
+		if ( in_array( 'thumbs', $effects, true ) ) {
+			wp_enqueue_style( 'wp-swiper-thumbs' );
+		}
+		if ( in_array( 'collage', $effects, true ) ) {
+			wp_enqueue_style( 'wp-swiper-collage' );
+		}
+		if ( in_array( 'lanes', $effects, true ) ) {
+			wp_enqueue_style( 'wp-swiper-lanes' );
+		}
+		if ( array_intersect( WP_Swiper_Art::EFFECTS, $effects ) ) {
+			wp_enqueue_style( 'wp-swiper-art' );
 		}
 	}
 
