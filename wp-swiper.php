@@ -3,11 +3,11 @@
  * Plugin Name:       WP Swiper
  * Plugin URI:        https://github.com/Andrusi4ka/wp-swiper
  * Description:       Image sliders powered by Swiper. Build a slider from the media library, pick an effect and insert it with a shortcode or the WPBakery element.
- * Version:           3.10.0
+ * Version:           3.10.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Andrii Boiko
- * Author URI:        https://github.com/Andrusi4ka
+ * Author:            Relevant AS
+ * Author URI:        https://relevant.no/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wp-swiper
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WP_SWIPER_VERSION', '3.10.0' );
+define( 'WP_SWIPER_VERSION', '3.10.1' );
 define( 'WP_SWIPER_REPOSITORY', 'https://github.com/Andrusi4ka/wp-swiper/' );
 define( 'WP_SWIPER_SWIPER_VERSION', '11.2.10' );
 define( 'WP_SWIPER_FILE', __FILE__ );
