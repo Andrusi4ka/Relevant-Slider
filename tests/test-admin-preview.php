@@ -92,7 +92,7 @@ class Test_WP_Swiper_Admin_Preview extends WP_Swiper_TestCase {
 		$this->assertSame( 17.15, $data['tablet']['radius'] );
 
 		// In a device, its thin scroll bar (the frame's own styles, tablet and mobile widths).
-		$source = file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' );
+		$source = $this->preview_php();
 		$this->assertMatchesRegularExpression( '#@media \(max-width: 1024px\) \{\s*html::-webkit-scrollbar \{ width: 4px; height: 4px; \}#', $source );
 		$this->assertStringContainsString( 'scrollbar-width: thin;', $source );
 	}
@@ -104,7 +104,7 @@ class Test_WP_Swiper_Admin_Preview extends WP_Swiper_TestCase {
 		$html = WP_Swiper_Preview::background_block( $slider, $this->settings( array( 'background' => true, 'background_class' => 'hero' ) ) );
 		$this->assertSame( '<div class="wp-swiper-preview-block hero"><span class="wp-swiper-preview-block__mode">Background mode</span>' . $slider . '</div>', $html );
 		// In the top right corner: the left one has Art's Shapes / Photos buttons.
-		$this->assertStringContainsString( '.wp-swiper-preview-block__mode { position: absolute; top: 12px; right: 12px;', file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' ) );
+		$this->assertStringContainsString( '.wp-swiper-preview-block__mode { position: absolute; top: 12px; right: 12px;', $this->preview_php() );
 		$this->assertStringNotContainsString( 'wp-swiper-preview-block__content', $html );
 
 		// Off, or an effect that cannot be one: the slider alone, no label.
@@ -117,7 +117,7 @@ class Test_WP_Swiper_Admin_Preview extends WP_Swiper_TestCase {
 
 	public function test_preview_background_block_fills_the_screen() {
 		// The preview's own styles: no gaps around the block, as tall as the device's screen (no shapes).
-		$source = file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' );
+		$source = $this->preview_php();
 		$this->assertStringContainsString( '.wp-swiper-preview-page--background { padding: 0; }', $source );
 		$this->assertStringContainsString( '.wp-swiper-preview-page--background .wp-swiper-preview-block { height: 100vh; }', $source );
 		$this->assertStringContainsString( 'WP_Swiper_Settings::is_background( $settings ) ? \' wp-swiper-preview-page--background\'', $source );
@@ -202,7 +202,7 @@ class Test_WP_Swiper_Admin_Preview extends WP_Swiper_TestCase {
 
 		// The frame's page: dark by its class, set before it is drawn from the
 		// same key admin.js keeps; admin.js turns it at once.
-		$source = file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' );
+		$source = $this->preview_php();
 		$this->assertStringContainsString( 'html.wp-swiper-preview-dark, html.wp-swiper-preview-dark body { background: #121212; color: #e6e6e6; }', $source );
 		$this->assertStringContainsString( "window.localStorage.getItem( 'wpSwiperDark' ) === '1'", $source );
 		$js = $this->admin_js();
@@ -215,7 +215,7 @@ class Test_WP_Swiper_Admin_Preview extends WP_Swiper_TestCase {
 		$this->assertFileExists( WP_SWIPER_DIR . 'assets/images/no-image.svg' );
 		$this->assertSame( 1, preg_match( '#^<div class="wp-swiper-preview-empty"><img src="[^"]*/assets/images/no-image\.svg\?ver=[^"]+" alt="No images yet" width="256" height="256"></div>$#', $html ), $html );
 		// Its place and size (the frame's styles), and the frame uses it with no slides only.
-		$source = file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' );
+		$source = $this->preview_php();
 		$this->assertStringContainsString( '.wp-swiper-preview-empty { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }', $source );
 		$this->assertStringContainsString( '.wp-swiper-preview-empty img { display: block; width: min(160px, 32vw); height: auto; }', $source );
 		$this->as_role( 'administrator' );
@@ -296,7 +296,7 @@ class Test_WP_Swiper_Admin_Preview extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( 'window.wpSwiperPreviewI18n = {', $before );
 		$this->assertStringContainsString( '"split":"Split into cells"', $before );
 		// No file of the frame printed by hand.
-		$source = file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' );
+		$source = $this->preview_php();
 		$this->assertDoesNotMatchRegularExpression( '#<(?:script|link)[^>]*(?:src|href)=#', $source );
 	}
 }

@@ -162,6 +162,22 @@ abstract class WP_Swiper_TestCase extends WP_UnitTestCase {
 	}
 
 	/**
+	 * WP_Swiper_Preview's source as one text: the class and its traits
+	 * (trait-wp-swiper-preview-*.php), for tests that look for a piece of it.
+	 *
+	 * @return string
+	 */
+	protected function preview_php() {
+		$php   = file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' );
+		$parts = glob( WP_SWIPER_DIR . 'includes/trait-wp-swiper-preview-*.php' );
+		$this->assertNotEmpty( $parts );
+		foreach ( $parts as $file ) {
+			$php .= "\n" . file_get_contents( $file );
+		}
+		return $php;
+	}
+
+	/**
 	 * The inline style (custom properties) of the slider's outer block.
 	 *
 	 * @param string $html Markup.

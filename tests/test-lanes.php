@@ -186,7 +186,7 @@ class Test_WP_Swiper_Lanes extends WP_Swiper_TestCase {
 		$this->assertFalse( wp_style_is( 'swiper', 'enqueued' ) );
 		$this->assertContains( 'wp-swiper', wp_scripts()->query( 'wp-swiper-lanes', 'registered' )->deps );
 		// The editor's preview has them too.
-		$preview = file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' );
+		$preview = $this->preview_php();
 		$this->assertSame( 2, substr_count( $preview, "'wp-swiper-lanes'" ) );
 		// frontend.js sets them up once lanes.js is there, and lanes.js after a late load.
 		$this->assertStringContainsString( "querySelectorAll( '[data-wp-swiper-lanes]' )", file_get_contents( WP_SWIPER_DIR . 'assets/js/frontend.js' ) );

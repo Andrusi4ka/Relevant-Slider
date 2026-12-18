@@ -931,6 +931,6 @@ class Test_WP_Swiper_Settings extends WP_Swiper_TestCase {
 	}
 
 	public function test_preview_words_cannot_close_their_script() {
-		$this->assertStringContainsString( 'wp_json_encode( self::preview_words(), JSON_HEX_TAG | JSON_HEX_AMP )', file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' ) );
+		$this->assertStringContainsString( 'wp_json_encode( self::preview_words(), JSON_HEX_TAG | JSON_HEX_AMP )', $this->preview_php() );
 	}
 }

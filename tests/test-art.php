@@ -443,7 +443,7 @@ class Test_WP_Swiper_Art extends WP_Swiper_TestCase {
 		$this->render( array( 'effect' => 'text-mask' ) );
 		$this->assertTrue( wp_script_is( 'wp-swiper-art-text', 'enqueued' ) );
 		// The preview prints them all.
-		$this->assertStringContainsString( "'wp-swiper-art', 'wp-swiper-art-cells', 'wp-swiper-art-text'", file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' ) );
+		$this->assertStringContainsString( "'wp-swiper-art', 'wp-swiper-art-cells', 'wp-swiper-art-text'", $this->preview_php() );
 	}
 
 	public function test_art_shows_images_only() {
@@ -902,7 +902,7 @@ class Test_WP_Swiper_Art extends WP_Swiper_TestCase {
 		$this->assertSame( 'middle', $config['swap']['target'] );
 		$this->assertSame( array( 'desktop' => 9, 'tablet' => 9, 'mobile' => 9 ), WP_Swiper_Art::counts( $this->settings( $values ) ) );
 		// The preview's hint says a square's edge drags too.
-		$this->assertStringContainsString( "Drag the edge of the middle circle or square to resize it.", file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' ) );
+		$this->assertStringContainsString( "Drag the edge of the middle circle or square to resize it.", $this->preview_php() );
 	}
 
 	/* Grid shapes ------------------------------------------------------ */
@@ -1065,7 +1065,7 @@ class Test_WP_Swiper_Art extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( '<input type="hidden" id="wp-swiper-art_cells" name="wp_swiper_settings[art_cells]" value="2x2:0,0,1,1">', $html );
 		$this->assertStringContainsString( 'data-field="art_cells_columns" data-effects="art" data-styles="grid-shapes"', $html );
 		// The preview's hint and its words.
-		$this->assertStringContainsString( 'data-effect="art-cells"', file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' ) );
+		$this->assertStringContainsString( 'data-effect="art-cells"', $this->preview_php() );
 		$this->assertSame( 'Split into cells', WP_Swiper_Preview::preview_words()['split'] );
 	}
 
