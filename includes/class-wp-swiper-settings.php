@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/trait-wp-swiper-settings-migrations.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-legacy.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-sanitize.php';
+require_once __DIR__ . '/trait-wp-swiper-settings-sanitize-collage.php';
+require_once __DIR__ . '/trait-wp-swiper-settings-sanitize-text.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-text.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-media.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-box.php';
@@ -24,6 +26,8 @@ class WP_Swiper_Settings {
 	use WP_Swiper_Settings_Migrations;
 	use WP_Swiper_Settings_Legacy;
 	use WP_Swiper_Settings_Sanitize;
+	use WP_Swiper_Settings_Sanitize_Collage;
+	use WP_Swiper_Settings_Sanitize_Text;
 	use WP_Swiper_Settings_Text;
 	use WP_Swiper_Settings_Media;
 	use WP_Swiper_Settings_Box;
