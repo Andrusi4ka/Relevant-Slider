@@ -19,7 +19,7 @@ trait WP_Swiper_Render_Prepare {
 	 * @param string $text The notice (translated).
 	 * @return string
 	 */
-	private static function editor_notice( $text ) {
+	public static function editor_notice( $text ) {
 		return current_user_can( WP_Swiper_Roles::EDIT )
 			? '<p class="wp-swiper-notice">' . esc_html( $text ) . '</p>'
 			: '';
@@ -148,13 +148,13 @@ trait WP_Swiper_Render_Prepare {
 	}
 
 	/**
-	 * No block with the class around it: frontend.js leaves it a slider as
-	 * usual and shows this to those who can fix it.
+	 * No block with the class around it: frontend.js (art.js for Art) leaves
+	 * it as it is and shows this to those who can fix it.
 	 *
 	 * @param array $settings Slider settings.
 	 * @return string
 	 */
-	private static function background_notice( $settings ) {
+	public static function background_notice( $settings ) {
 		return '<p class="wp-swiper-notice" data-wp-swiper-bg-missing hidden>' . esc_html(
 			'' === $settings['background_class']
 				? __( 'WP Swiper: this slider is set to be a background, but has no parent block class (Background).', 'wp-swiper' )
