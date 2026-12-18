@@ -220,13 +220,14 @@
 Докладно — `docs/decisions.md`, «Як влаштований код».
 
 - **Схема налаштувань** — `includes/settings-fields.php` (зливає частини з
-  `includes/settings-fields/`), Art додає свої (`includes/art-fields.php`).
+  `includes/settings-fields/`), Art додає свої (`includes/art-fields.php`,
+  частини — `includes/art-fields/`).
   Ключ двічі — падає тест.
+- **Межі**: PHP-файл ≤ 400 рядків, функція ≤ 60 (`tests/test-code-size.php`).
 - **Класи розбито на трейти** за темами (`trait-wp-swiper-<клас>-<тема>.php`):
-  `WP_Swiper_Settings` (migrations, sanitize, text, media, box),
-  `WP_Swiper_Admin` (slides, controls, fields, list), `WP_Swiper_Render`
-  (assets, config, media, collage), `WP_Swiper_Art` (cells, sizes, gradient,
-  parts). Новий метод — у трейт своєї теми; константи — лише в класі (PHP 7.4).
+  `WP_Swiper_Settings`, `WP_Swiper_Admin`, `WP_Swiper_Render`,
+  `WP_Swiper_Art`, `WP_Swiper_Svg_Shape`, `WP_Swiper_Preview`; що в якому —
+  `docs/decisions.md`. Новий метод — у трейт своєї теми; константи — лише в класі (PHP 7.4).
 - **JS адмінки** — частини `window.wpSwiperEditor.parts.<назва>`, `admin.js`
   запускає їх по черзі (`head`, `slides`, …, `box`, `frame`, `preview`,
   `tail`). Спільне — через `shared`: з ранішої частини — аліас на початку, з
@@ -257,7 +258,7 @@
 **PHPUnit** — `tests/README.md`. PHP 7.4+, Composer, окрема база MySQL
 `wp_swiper_tests` лише для тестів (тести стирають її таблиці), `WP_CORE_DIR` —
 копія ядра WordPress (можна скопіювати ядро сайту без `wp-content`,
-`wp-config.php` і `_backups`). 516 тестів (2026-12-09); CI ганяє їх на PHP
+`wp-config.php` і `_backups`). 533 тести (2026-12-18); CI ганяє їх на PHP
 7.4 / 8.3 при push у `main` та на PR.
 
 - **Вдома** (OSPanel): PHP `C:/OSPanel/modules/PHP-8.3/PHP/php.exe` (і

@@ -919,20 +919,28 @@
   responsive, effects, `inline_in`, `tiles`, `styles`, `soon`…). Його
   повертає `WP_Swiper_Settings::fields()` (`require` всередині методу, тож
   `self::` там — цей клас), Art додає свої з `WP_Swiper_Art::fields()`
-  (так само `require` файлу `includes/art-fields.php`). Сам файл лише
+  (так само `require` файлу `includes/art-fields.php`, що зливає
+  `includes/art-fields/`: `style`, `content`, `text-mask`). Сам файл лише
   зливає частини з `includes/settings-fields/` у порядку: `general`,
-  `layout-collage`, `layout-look`, `layout-effects`, `content` (що в
+  `controls`, `layout-collage`, `layout-lanes`, `layout-look`,
+  `layout-image`, `layout-effects`, `layout-thumbs`, `content` (що в
   якій — у doc кожної). Порядок полів той самий, що був; ключ двічі —
   падає тест.
 - `includes/class-wp-swiper-settings.php` — `get()`, `defaults()`,
-  `pages()` / `blocks()` (меню й блоки адмінки), перевірки ефектів
-  (`is_*`), висоти, `layouts`, усі константи. Решта методів класу — у
+  `pages()` / `blocks()` (меню й блоки адмінки; самі блоки — у
+  `settings-blocks.php`), усі константи. Решта методів класу — у
   трейтах (`use` у класі; виклики як і раніше `WP_Swiper_Settings::…`,
   `self::` у трейті — цей клас; констант у трейтах немає, PHP 7.4):
-  - `trait-wp-swiper-settings-migrations.php` — `merge_*()` і `legacy_*()`
+  - `trait-wp-swiper-settings-migrations.php` — перші `merge_*()`
     (перенесення старих збережень), `inherit_old_mobile_defaults()`;
+    `-legacy` — `legacy_*()` і пізніші `merge_*()`; `-upgrade` — кроки
+    `get()` (`upgrade_*()`), їхній порядок не міняти;
+  - `-effects` (перевірки ефектів `is_*`), `-layout` (Thumbnails, пропорції,
+    порядок фото, проміжки), `-values` (лайтбокс, `layouts()`), `-box` (кути й сторони);
   - `trait-wp-swiper-settings-sanitize.php` — `sanitize()`,
-    `sanitize_fields()` і всі `sanitize_*()`;
+    `sanitize_fields()` (тип поля — у `sanitize_plain_value()` або
+    `sanitize_coded_value()`, рівно в одному); `-sanitize-text` — описи й
+    підписи, `-sanitize-collage` — порядок і розміри колажу;
   - `trait-wp-swiper-settings-text.php` — підписи, описи, шрифти, кольори
     фону підпису й Overlay (CSS-змінні, теги, розмітка, перехід описів);
   - `trait-wp-swiper-settings-media.php` — слайди, відео, embed, постери;
@@ -960,19 +968,35 @@
 - Великі класи розбито на трейти так само, як `WP_Swiper_Settings`
   (2026-11-05, лише перенесення методів, без змін коду). Новий метод — у
   трейт своєї теми; `self::` у трейті — клас, константи — у класі:
-  - `WP_Swiper_Admin` (`init`, `enqueue`, вікно налаштувань, `save`) +
-    `trait-wp-swiper-admin-slides.php` (Slides box, рядки слайдів,
-    `posted_slides()`), `-controls` (шрифт, колір Pickr, градієнт, іконки),
-    `-fields` (блоки й усі типи полів, `tiles()`), `-list` (колонки списку,
-    Clone);
-  - `WP_Swiper_Render` (`render_slider()`, `markup()`, описи, слайд) +
+  - `WP_Swiper_Admin` (`init`, шорткод, `save`) +
+    `trait-wp-swiper-admin-assets.php` (`enqueue()`, дані `wpSwiperAdmin`),
+    `-settings` (вікно налаштувань: меню, сторінки), `-slides` (Slides box,
+    рядки слайдів, `posted_slides()`), `-modals` (вікна Slide info й Image
+    position), `-controls` (шрифт, колір Pickr, градієнт, іконки), `-fields`
+    (блоки, `tiles()`, SVG shape), `-field` (поле одне для всіх екранів),
+    `-responsive` (поле для кожного пристрою, кути / сторони), `-list`
+    (колонки списку, Clone);
+  - `WP_Swiper_Render` (`render_slider()`, `markup()` — лише кроки) +
+    `-prepare` (які слайди, повідомлення, файли), `-classes`, `-style`
+    (класи й CSS-змінні зовнішнього блоку), `-slide` (слайд, підпис, описи),
+    `-js` (`js_config()`),
     `trait-wp-swiper-render-assets.php` (реєстрація й підключення файлів,
-    стилі в `<head>`), `-config` (`js_config()` і числа для нього), `-media`
+    стилі в `<head>`), `-config` (числа для `js_config()`), `-media`
     (відео, embed, постери), `-collage` (колаж і Content in a place);
-  - `WP_Swiper_Art` (стилі, `fields()`, `blocks()`, `render()`) +
+  - `WP_Swiper_Art` (стилі, `fields()`, `blocks()`) + `-render`
+    (`render()` і що для нього треба), `-markup` (класи, CSS, розмітка),
     `trait-wp-swiper-art-cells.php` (Grid shapes, `art_cells`), `-sizes`
     (кількості й висоти), `-gradient` (Gradient усіх ефектів), `-parts`
-    (шматки розмітки `render()`).
+    (шматки розмітки `render()`);
+  - `WP_Swiper_Svg_Shape` (`parse()`, `sanitize()`) + `-read` (DOM, стилі,
+    фігури), `-path` (`parse_path()`, дуги), `-measure` (трансформації,
+    виміри), `-windows` (порядок і вікна для сторінки);
+  - `WP_Swiper_Preview` (сторінка в iframe) + `-panel` (колонка прев'ю).
+- **Межі розміру** (вимога користувача до всіх його плагінів, 2026-12-18):
+  PHP-файл ≤ 400 рядків, функція ≤ 60; стежить `tests/test-code-size.php`.
+  Поділ не міняв поведінки: перевірено порівнянням виводу всіх випадків
+  `cases.php` до й після (різниця — лише пробіли між тегами). JS і CSS ще
+  не ділено.
 - `admin.css` розрізано на частини в тому самому порядку
   (`WP_Swiper_Admin::STYLES`, кожна після попередньої): `admin.css` (база,
   Slides box), `admin-settings.css` (меню, сторінки, прев'ю), `-fields`,
