@@ -1,15 +1,15 @@
-# Copyright (C) 2026 Andrii Boiko
+# Copyright (C) 2026 Relevant AS
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Swiper 3.10.0\n"
+"Project-Id-Version: WP Swiper 3.10.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-swiper-main\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T20:37:30+01:00\n"
+"POT-Creation-Date: 2026-12-18T12:43:11+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wp-swiper\n"
@@ -33,1050 +33,781 @@ msgstr ""
 
 #. Author of the plugin
 #: wp-swiper.php
-msgid "Andrii Boiko"
+msgid "Relevant AS"
 msgstr ""
 
 #. Author URI of the plugin
 #: wp-swiper.php
-msgid "https://github.com/Andrusi4ka"
+msgid "https://relevant.no/"
 msgstr ""
 
-#: includes/art-fields.php:21
-#: includes/settings-fields/layout-collage.php:20
-#: includes/settings-fields/layout-collage.php:42
-msgid "Style"
-msgstr ""
-
-#: includes/art-fields.php:29
-msgid "The shape the photos make. The slides fill it in their order (they repeat when there are fewer)."
-msgstr ""
-
-#: includes/art-fields.php:38
-#: includes/settings-fields/layout-collage.php:82
-msgid "Order"
-msgstr ""
-
-#: includes/art-fields.php:51
-msgid "Shape (SVG file)"
-msgstr ""
-
-#: includes/art-fields.php:56
-msgid "Each object of the drawing is a window for a photo: the current photo in the main one, the next ones in the others. Tablet and mobile can have a file of their own (empty: the larger screen’s). The main window is the object or layer named \"main\" in the drawing, else the largest; then those named 2, 3..., then the larger ones. Objects without a fill, hidden ones and text are left out; the later ones lie on top, as in the drawing."
-msgstr ""
-
-#: includes/art-fields.php:64
-msgid "Keep the file's empty margins"
-msgstr ""
-
-#: includes/art-fields.php:67
-msgid "Off: the slider is as large as its shapes. On: the whole drawing, with the space around them."
-msgstr ""
-
-#: includes/art-fields.php:76
-#: includes/class-wp-swiper-preview.php:112
-msgid "Shapes"
-msgstr ""
-
-#: includes/art-fields.php:89
-#: includes/art-fields.php:191
-#: includes/settings-fields/layout-collage.php:147
-#: includes/settings-fields/layout-lanes.php:27
-msgid "Columns"
-msgstr ""
-
-#: includes/art-fields.php:101
-#: includes/settings-fields/layout-lanes.php:26
-msgid "Rows"
-msgstr ""
-
-#: includes/art-fields.php:107
-msgid "The grid the shapes are drawn on. In the preview: drag across cells to join them into one shape, click a shape for its corners. It stretches to the column and the Height."
-msgstr ""
-
-#: includes/art-fields.php:117
-#: includes/class-wp-swiper-admin.php:177
-#: includes/settings-fields/layout-effects.php:17
-msgid "Height"
-msgstr ""
-
-#: includes/art-fields.php:125
-msgid "px: its height (a ring as wide, an SVG shape as its drawing, never wider than the column; a grid as wide as the column). vh: of the screen's height. %: of the parent block's height. Auto: fills the free height of the parent column; where there is none, a ring or shape as wide as the column, a grid 500px."
-msgstr ""
-
-#: includes/art-fields.php:130
-#: includes/settings-fields/layout-effects.php:80
-msgid "Height unit"
-msgstr ""
-
-#: includes/art-fields.php:139
-#: includes/art-fields.php:790
-#: includes/settings-fields/general.php:264
-#: includes/settings-fields/general.php:384
-#: includes/settings-fields/general.php:412
-#: includes/settings-fields/layout-effects.php:89
-#: includes/settings-fields/layout-effects.php:377
-#: includes/settings-fields/layout-look.php:552
-msgid "Auto"
-msgstr ""
-
-#: includes/art-fields.php:147
-msgid "Alignment"
-msgstr ""
-
-#: includes/art-fields.php:152
-#: includes/art-fields.php:686
-#: includes/art-fields.php:719
-#: includes/settings-fields/layout-look.php:20
-#: includes/settings-fields/layout-look.php:493
-#: includes/trait-wp-swiper-admin-controls.php:138
-msgid "Left"
-msgstr ""
-
-#: includes/art-fields.php:153
-#: includes/art-fields.php:410
-#: includes/art-fields.php:705
-#: includes/art-fields.php:720
-#: includes/settings-fields/layout-collage.php:310
-#: includes/settings-fields/layout-effects.php:332
-#: includes/settings-fields/layout-look.php:16
-#: includes/settings-fields/layout-look.php:483
-#: includes/settings-fields/layout-look.php:494
-#: includes/trait-wp-swiper-admin-controls.php:158
-#: includes/trait-wp-swiper-admin-controls.php:163
-msgid "Center"
-msgstr ""
-
-#: includes/art-fields.php:154
-#: includes/art-fields.php:687
-#: includes/art-fields.php:721
-#: includes/settings-fields/layout-look.php:21
-#: includes/settings-fields/layout-look.php:495
-#: includes/trait-wp-swiper-admin-controls.php:139
-msgid "Right"
-msgstr ""
-
-#: includes/art-fields.php:156
-msgid "Where it sits in its column when it is narrower than the column."
-msgstr ""
-
-#: includes/art-fields.php:162
-msgid "Photos around"
-msgstr ""
-
-#: includes/art-fields.php:169
-msgid "The pieces of the ring. Ring: one more photo is in the middle."
-msgstr ""
-
-#: includes/art-fields.php:178
-msgid "Photos in the grid"
-msgstr ""
-
-#: includes/art-fields.php:185
-msgid "One more is in the circle. A photo the circle covers waits to be swapped in."
-msgstr ""
-
-#: includes/art-fields.php:198
-msgid "As many rows as the photos make; the last one's photos in the middle."
-msgstr ""
-
-#: includes/art-fields.php:207
-msgid "Middle circle (%)"
-msgstr ""
-
-#: includes/art-fields.php:225
-#: includes/class-wp-swiper-art.php:275
-msgid "Opening"
-msgstr ""
-
-#: includes/art-fields.php:228
-msgid "A gap at the bottom of the ring, for an image or text. Off: the photos evenly all around the circle."
-msgstr ""
-
-#: includes/art-fields.php:234
-msgid "Opening (degrees)"
-msgstr ""
-
-#: includes/art-fields.php:241
-msgid "How wide the gap at the bottom is; 0 on a device: none there."
-msgstr ""
-
-#: includes/art-fields.php:248
-#: includes/art-fields.php:807
-#: includes/settings-fields/layout-collage.php:181
-#: includes/settings-fields/layout-lanes.php:108
-#: includes/settings-fields/layout-look.php:79
-msgid "Gap (px)"
-msgstr ""
-
-#: includes/art-fields.php:264
-#: includes/art-fields.php:902
-#: includes/settings-fields/general.php:140
-#: includes/settings-fields/layout-effects.php:431
-#: includes/settings-fields/layout-look.php:92
-msgid "Rounded corners"
-msgstr ""
-
-#: includes/art-fields.php:272
-#: includes/art-fields.php:909
-#: includes/settings-fields/general.php:147
-#: includes/settings-fields/layout-effects.php:443
-#: includes/settings-fields/layout-look.php:103
-msgid "Radius (px)"
-msgstr ""
-
-#: includes/art-fields.php:286
-#: includes/settings-fields/layout-look.php:159
-msgid "Image border"
-msgstr ""
-
-#: includes/art-fields.php:294
-#: includes/settings-fields/layout-effects.php:518
-#: includes/settings-fields/layout-look.php:168
-msgid "Width (px)"
-msgstr ""
-
-#: includes/art-fields.php:306
-#: includes/class-wp-swiper-admin.php:146
-#: includes/settings-fields/content.php:39
-#: includes/settings-fields/content.php:145
-#: includes/settings-fields/layout-effects.php:255
-#: includes/settings-fields/layout-effects.php:530
-#: includes/settings-fields/layout-look.php:236
-#: includes/settings-fields/layout-look.php:330
-#: includes/trait-wp-swiper-admin-controls.php:177
-#: includes/trait-wp-swiper-admin-controls.php:226
-msgid "Color"
-msgstr ""
-
-#: includes/art-fields.php:322
-#: includes/class-wp-swiper-art.php:281
+#: includes/art-fields/content.php:26
+#: includes/class-wp-swiper-art.php:285
 msgid "Content in a window"
 msgstr ""
 
-#: includes/art-fields.php:325
+#: includes/art-fields/content.php:29
 msgid "An image and/or text in one window instead of a photo; it stays there while the photos change."
 msgstr ""
 
-#: includes/art-fields.php:331
+#: includes/art-fields/content.php:35
 msgid "Window"
 msgstr ""
 
-#: includes/art-fields.php:338
+#: includes/art-fields/content.php:42
 msgid "Which window has it: 1 is the one in the middle (Grid shapes: the first shape; SVG shape: the drawing's main one), then the others in order. Or drag it onto a window in the preview."
 msgstr ""
 
-#: includes/art-fields.php:344
+#: includes/art-fields/content.php:48
 #: includes/settings-fields/layout-collage.php:250
 msgid "Image"
 msgstr ""
 
-#: includes/art-fields.php:352
-#: includes/art-fields.php:440
+#: includes/art-fields/content.php:56
+#: includes/art-fields/content.php:144
 #: includes/settings-fields/layout-collage.php:257
 msgid "Image size (%)"
 msgstr ""
 
-#: includes/art-fields.php:360
+#: includes/art-fields/content.php:64
 msgid "Of the width inside the window's box; the image keeps its proportions. With text under it: at most half the height."
 msgstr ""
 
-#: includes/art-fields.php:366
-#: includes/class-wp-swiper-settings.php:890
-#: includes/class-wp-swiper-settings.php:900
+#: includes/art-fields/content.php:70
+#: includes/settings-blocks.php:154
+#: includes/settings-blocks.php:164
 #: includes/settings-fields/layout-collage.php:269
 msgid "Text"
 msgstr ""
 
-#: includes/art-fields.php:369
+#: includes/art-fields/content.php:73
 msgid "Shortcodes work here too: a form, a theme's HTML block with buttons… With one, nothing is cut: the window scrolls where it is too tall."
 msgstr ""
 
-#: includes/art-fields.php:377
-#: includes/art-fields.php:462
+#: includes/art-fields/content.php:81
+#: includes/art-fields/content.php:166
 #: includes/settings-fields/content.php:23
 #: includes/settings-fields/layout-collage.php:277
 msgid "Font size (px)"
 msgstr ""
 
-#: includes/art-fields.php:384
+#: includes/art-fields/content.php:88
 msgid "Text that does not fit in the window's box is cut at a word, with \"…\". A round window keeps it in the square inside it; another shape cuts it off at its edge: keep a Padding."
 msgstr ""
 
-#: includes/art-fields.php:391
+#: includes/art-fields/content.php:95
 #: includes/settings-fields/layout-collage.php:291
 msgid "Padding (px)"
 msgstr ""
 
-#: includes/art-fields.php:398
+#: includes/art-fields/content.php:102
 msgid "Between the window's box and the image and text."
 msgstr ""
 
-#: includes/art-fields.php:405
+#: includes/art-fields/content.php:109
 #: includes/settings-fields/layout-collage.php:304
 msgid "Vertical alignment"
 msgstr ""
 
-#: includes/art-fields.php:409
-#: includes/art-fields.php:684
-#: includes/art-fields.php:704
+#: includes/art-fields/content.php:113
+#: includes/art-fields/text-mask.php:59
+#: includes/art-fields/text-mask.php:79
 #: includes/settings-fields/layout-collage.php:309
-#: includes/settings-fields/layout-look.php:18
-#: includes/settings-fields/layout-look.php:482
+#: includes/settings-fields/layout-image.php:17
+#: includes/settings-fields/layout-image.php:175
 #: includes/trait-wp-swiper-admin-controls.php:140
 msgid "Top"
 msgstr ""
 
-#: includes/art-fields.php:411
-#: includes/art-fields.php:685
+#: includes/art-fields/content.php:114
+#: includes/art-fields/style.php:148
+#: includes/art-fields/text-mask.php:80
+#: includes/art-fields/text-mask.php:95
+#: includes/settings-fields/layout-collage.php:310
+#: includes/settings-fields/layout-image.php:15
+#: includes/settings-fields/layout-image.php:176
+#: includes/settings-fields/layout-image.php:187
+#: includes/settings-fields/layout-thumbs.php:42
+#: includes/trait-wp-swiper-admin-controls.php:158
+#: includes/trait-wp-swiper-admin-controls.php:163
+msgid "Center"
+msgstr ""
+
+#: includes/art-fields/content.php:115
+#: includes/art-fields/text-mask.php:60
 #: includes/settings-fields/layout-collage.php:311
-#: includes/settings-fields/layout-look.php:23
-#: includes/settings-fields/layout-look.php:484
+#: includes/settings-fields/layout-image.php:22
+#: includes/settings-fields/layout-image.php:177
 #: includes/trait-wp-swiper-admin-controls.php:141
 msgid "Bottom"
 msgstr ""
 
-#: includes/art-fields.php:419
-#: includes/class-wp-swiper-settings.php:854
-#: includes/class-wp-swiper-settings.php:894
+#: includes/art-fields/content.php:123
+#: includes/settings-blocks.php:118
+#: includes/settings-blocks.php:158
 #: includes/settings-fields/content.php:57
 #: includes/settings-fields/layout-collage.php:317
 msgid "Background"
 msgstr ""
 
-#: includes/art-fields.php:422
+#: includes/art-fields/content.php:126
 msgid "The window's color under the image and text, along its shape; at Opacity 0 (as by default) there is none."
 msgstr ""
 
-#: includes/art-fields.php:432
+#: includes/art-fields/content.php:136
 msgid "Image in the opening"
 msgstr ""
 
-#: includes/art-fields.php:448
+#: includes/art-fields/content.php:152
 msgid "Of the free space in the opening; the image keeps its proportions. With text under it: at most half the height."
 msgstr ""
 
-#: includes/art-fields.php:454
+#: includes/art-fields/content.php:158
 msgid "Text in the opening"
 msgstr ""
 
-#: includes/art-fields.php:474
+#: includes/art-fields/content.php:178
 msgid "Gap from the photos (px)"
 msgstr ""
 
-#: includes/art-fields.php:492
+#: includes/art-fields/content.php:196
 msgid "Background size"
 msgstr ""
 
-#: includes/art-fields.php:497
-#: includes/settings-fields/layout-look.php:436
+#: includes/art-fields/content.php:201
+#: includes/settings-fields/layout-image.php:129
 msgid "Contain"
 msgstr ""
 
-#: includes/art-fields.php:498
-#: includes/settings-fields/layout-look.php:435
+#: includes/art-fields/content.php:202
+#: includes/settings-fields/layout-image.php:128
 msgid "Cover"
 msgstr ""
 
-#: includes/art-fields.php:500
+#: includes/art-fields/content.php:204
 msgid "Contain: the whole shape, as large as fits in the block. Cover: it fills the block, what does not fit cut off at its edges."
 msgstr ""
 
-#: includes/art-fields.php:507
+#: includes/art-fields/content.php:211
 msgid "Background position"
 msgstr ""
 
-#: includes/art-fields.php:512
-#: includes/settings-fields/general.php:302
+#: includes/art-fields/content.php:216
+#: includes/settings-fields/controls.php:82
 msgid "Left top"
 msgstr ""
 
-#: includes/art-fields.php:513
-#: includes/settings-fields/general.php:303
+#: includes/art-fields/content.php:217
+#: includes/settings-fields/controls.php:83
 msgid "Left center"
 msgstr ""
 
-#: includes/art-fields.php:514
-#: includes/settings-fields/general.php:304
+#: includes/art-fields/content.php:218
+#: includes/settings-fields/controls.php:84
 msgid "Left bottom"
 msgstr ""
 
-#: includes/art-fields.php:515
-#: includes/settings-fields/general.php:305
+#: includes/art-fields/content.php:219
+#: includes/settings-fields/controls.php:85
 msgid "Right top"
 msgstr ""
 
-#: includes/art-fields.php:516
-#: includes/settings-fields/general.php:306
+#: includes/art-fields/content.php:220
+#: includes/settings-fields/controls.php:86
 msgid "Right center"
 msgstr ""
 
-#: includes/art-fields.php:517
-#: includes/settings-fields/general.php:307
+#: includes/art-fields/content.php:221
+#: includes/settings-fields/controls.php:87
 msgid "Right bottom"
 msgstr ""
 
-#: includes/art-fields.php:518
+#: includes/art-fields/content.php:222
 msgid "Center top"
 msgstr ""
 
-#: includes/art-fields.php:519
+#: includes/art-fields/content.php:223
 msgid "Center center"
 msgstr ""
 
-#: includes/art-fields.php:520
+#: includes/art-fields/content.php:224
 msgid "Center bottom"
 msgstr ""
 
-#: includes/art-fields.php:522
+#: includes/art-fields/content.php:226
 msgid "Contain: where the shape sits in the block. Cover: which part of it stays in view."
 msgstr ""
 
-#: includes/art-fields.php:530
+#: includes/art-fields/content.php:234
 msgid "Only on the middle photo"
 msgstr ""
 
-#: includes/art-fields.php:533
+#: includes/art-fields/content.php:237
 msgid "Art: the photos around it show none."
 msgstr ""
 
-#: includes/art-fields.php:542
+#: includes/art-fields/content.php:246
 #: includes/settings-fields/layout-collage.php:339
 msgid "Swap in the other photos"
 msgstr ""
 
-#: includes/art-fields.php:545
+#: includes/art-fields/content.php:249
 msgid "Every so often a photo fades to another one (What changes). The shape does not change."
 msgstr ""
 
-#: includes/art-fields.php:555
-#: includes/art-fields.php:572
+#: includes/art-fields/content.php:259
+#: includes/art-fields/content.php:276
 msgid "What changes"
 msgstr ""
 
-#: includes/art-fields.php:559
+#: includes/art-fields/content.php:263
 msgid "Any piece at random"
 msgstr ""
 
-#: includes/art-fields.php:560
+#: includes/art-fields/content.php:264
 msgid "The middle photo"
 msgstr ""
 
-#: includes/art-fields.php:562
+#: includes/art-fields/content.php:266
 msgid "Any piece at random: only with more photos than pieces, those not shown come in. The middle photo: it goes through all the photos in turn, the ring stays as it is."
 msgstr ""
 
-#: includes/art-fields.php:576
+#: includes/art-fields/content.php:280
 msgid "One window at random"
 msgstr ""
 
-#: includes/art-fields.php:577
+#: includes/art-fields/content.php:281
 msgid "The windows in turn"
 msgstr ""
 
-#: includes/art-fields.php:578
+#: includes/art-fields/content.php:282
 msgid "All windows at once"
 msgstr ""
 
-#: includes/art-fields.php:579
+#: includes/art-fields/content.php:283
 msgid "One photo through all windows"
 msgstr ""
 
-#: includes/art-fields.php:581
+#: includes/art-fields/content.php:285
 msgid "One window at random, or in turn (the main one, then the next): only with more photos than windows, those not shown come in. All windows at once: as a slider, each takes the photo of the next one, the main one the next photo. One photo through all windows: the shape is a stencil over one photo, its caption in the middle of the shape; the next photo comes into all windows at once (with Photo swapping on)."
 msgstr ""
 
-#: includes/art-fields.php:592
+#: includes/art-fields/content.php:296
 msgid "Appearance"
 msgstr ""
 
-#: includes/art-fields.php:596
+#: includes/art-fields/content.php:300
 msgid "All together"
 msgstr ""
 
-#: includes/art-fields.php:597
+#: includes/art-fields/content.php:301
 msgid "At random"
 msgstr ""
 
-#: includes/art-fields.php:598
-#: includes/class-wp-swiper-admin.php:193
+#: includes/art-fields/content.php:302
+#: includes/settings-fields/layout-image.php:65
 #: includes/settings-fields/layout-lanes.php:67
-#: includes/settings-fields/layout-look.php:372
+#: includes/trait-wp-swiper-admin-assets.php:163
 msgid "Left to right"
 msgstr ""
 
-#: includes/art-fields.php:599
-#: includes/class-wp-swiper-admin.php:197
+#: includes/art-fields/content.php:303
+#: includes/trait-wp-swiper-admin-assets.php:167
 msgid "Top to bottom"
 msgstr ""
 
-#: includes/art-fields.php:600
+#: includes/art-fields/content.php:304
 msgid "Diagonally"
 msgstr ""
 
-#: includes/art-fields.php:601
+#: includes/art-fields/content.php:305
 msgid "From the middle out"
 msgstr ""
 
-#: includes/art-fields.php:603
+#: includes/art-fields/content.php:307
 msgid "The order the windows show a new photo in, one after another over the Fade speed; also when the shape first shows. With One photo through all windows or All windows at once."
 msgstr ""
 
-#: includes/art-fields.php:609
+#: includes/art-fields/content.php:313
 #: includes/settings-fields/layout-collage.php:348
 msgid "A new photo every (ms)"
 msgstr ""
 
-#: includes/art-fields.php:621
+#: includes/art-fields/content.php:325
 #: includes/settings-fields/layout-collage.php:360
 msgid "Fade (ms)"
 msgstr ""
 
-#: includes/art-fields.php:633
-#: includes/settings-fields/general.php:113
+#: includes/art-fields/content.php:337
+#: includes/settings-fields/general.php:112
 #: includes/settings-fields/layout-collage.php:372
 #: includes/settings-fields/layout-lanes.php:98
 msgid "Pause on hover"
 msgstr ""
 
-#: includes/art-fields.php:646
+#: includes/art-fields/style.php:16
+#: includes/settings-fields/layout-collage.php:20
+#: includes/settings-fields/layout-collage.php:42
+msgid "Style"
+msgstr ""
+
+#: includes/art-fields/style.php:24
+msgid "The shape the photos make. The slides fill it in their order (they repeat when there are fewer)."
+msgstr ""
+
+#: includes/art-fields/style.php:33
+#: includes/settings-fields/layout-collage.php:82
+msgid "Order"
+msgstr ""
+
+#: includes/art-fields/style.php:46
+msgid "Shape (SVG file)"
+msgstr ""
+
+#: includes/art-fields/style.php:51
+msgid "Each object of the drawing is a window for a photo: the current photo in the main one, the next ones in the others. Tablet and mobile can have a file of their own (empty: the larger screen’s). The main window is the object or layer named \"main\" in the drawing, else the largest; then those named 2, 3..., then the larger ones. Objects without a fill, hidden ones and text are left out; the later ones lie on top, as in the drawing."
+msgstr ""
+
+#: includes/art-fields/style.php:59
+msgid "Keep the file's empty margins"
+msgstr ""
+
+#: includes/art-fields/style.php:62
+msgid "Off: the slider is as large as its shapes. On: the whole drawing, with the space around them."
+msgstr ""
+
+#: includes/art-fields/style.php:71
+#: includes/class-wp-swiper-preview.php:116
+msgid "Shapes"
+msgstr ""
+
+#: includes/art-fields/style.php:84
+#: includes/art-fields/style.php:186
+#: includes/settings-fields/layout-collage.php:147
+#: includes/settings-fields/layout-lanes.php:27
+msgid "Columns"
+msgstr ""
+
+#: includes/art-fields/style.php:96
+#: includes/settings-fields/layout-lanes.php:26
+msgid "Rows"
+msgstr ""
+
+#: includes/art-fields/style.php:102
+msgid "The grid the shapes are drawn on. In the preview: drag across cells to join them into one shape, click a shape for its corners. It stretches to the column and the Height."
+msgstr ""
+
+#: includes/art-fields/style.php:112
+#: includes/settings-fields/layout-effects.php:17
+#: includes/trait-wp-swiper-admin-assets.php:147
+msgid "Height"
+msgstr ""
+
+#: includes/art-fields/style.php:120
+msgid "px: its height (a ring as wide, an SVG shape as its drawing, never wider than the column; a grid as wide as the column). vh: of the screen's height. %: of the parent block's height. Auto: fills the free height of the parent column; where there is none, a ring or shape as wide as the column, a grid 500px."
+msgstr ""
+
+#: includes/art-fields/style.php:125
+#: includes/settings-fields/layout-effects.php:80
+msgid "Height unit"
+msgstr ""
+
+#: includes/art-fields/style.php:134
+#: includes/art-fields/text-mask.php:165
+#: includes/settings-fields/controls.php:44
+#: includes/settings-fields/controls.php:164
+#: includes/settings-fields/controls.php:192
+#: includes/settings-fields/layout-effects.php:89
+#: includes/settings-fields/layout-image.php:245
+#: includes/settings-fields/layout-thumbs.php:87
+msgid "Auto"
+msgstr ""
+
+#: includes/art-fields/style.php:142
+msgid "Alignment"
+msgstr ""
+
+#: includes/art-fields/style.php:147
+#: includes/art-fields/text-mask.php:61
+#: includes/art-fields/text-mask.php:94
+#: includes/settings-fields/layout-image.php:19
+#: includes/settings-fields/layout-image.php:186
+#: includes/trait-wp-swiper-admin-controls.php:138
+msgid "Left"
+msgstr ""
+
+#: includes/art-fields/style.php:149
+#: includes/art-fields/text-mask.php:62
+#: includes/art-fields/text-mask.php:96
+#: includes/settings-fields/layout-image.php:20
+#: includes/settings-fields/layout-image.php:188
+#: includes/trait-wp-swiper-admin-controls.php:139
+msgid "Right"
+msgstr ""
+
+#: includes/art-fields/style.php:151
+msgid "Where it sits in its column when it is narrower than the column."
+msgstr ""
+
+#: includes/art-fields/style.php:157
+msgid "Photos around"
+msgstr ""
+
+#: includes/art-fields/style.php:164
+msgid "The pieces of the ring. Ring: one more photo is in the middle."
+msgstr ""
+
+#: includes/art-fields/style.php:173
+msgid "Photos in the grid"
+msgstr ""
+
+#: includes/art-fields/style.php:180
+msgid "One more is in the circle. A photo the circle covers waits to be swapped in."
+msgstr ""
+
+#: includes/art-fields/style.php:193
+msgid "As many rows as the photos make; the last one's photos in the middle."
+msgstr ""
+
+#: includes/art-fields/style.php:202
+msgid "Middle circle (%)"
+msgstr ""
+
+#: includes/art-fields/style.php:220
+#: includes/class-wp-swiper-art.php:279
+msgid "Opening"
+msgstr ""
+
+#: includes/art-fields/style.php:223
+msgid "A gap at the bottom of the ring, for an image or text. Off: the photos evenly all around the circle."
+msgstr ""
+
+#: includes/art-fields/style.php:229
+msgid "Opening (degrees)"
+msgstr ""
+
+#: includes/art-fields/style.php:236
+msgid "How wide the gap at the bottom is; 0 on a device: none there."
+msgstr ""
+
+#: includes/art-fields/style.php:243
+#: includes/art-fields/text-mask.php:182
+#: includes/settings-fields/layout-collage.php:181
+#: includes/settings-fields/layout-lanes.php:108
+#: includes/settings-fields/layout-look.php:66
+msgid "Gap (px)"
+msgstr ""
+
+#: includes/art-fields/style.php:259
+#: includes/art-fields/text-mask.php:277
+#: includes/settings-fields/general.php:139
+#: includes/settings-fields/layout-look.php:79
+#: includes/settings-fields/layout-thumbs.php:141
+msgid "Rounded corners"
+msgstr ""
+
+#: includes/art-fields/style.php:267
+#: includes/art-fields/text-mask.php:284
+#: includes/settings-fields/general.php:146
+#: includes/settings-fields/layout-look.php:90
+#: includes/settings-fields/layout-thumbs.php:153
+msgid "Radius (px)"
+msgstr ""
+
+#: includes/art-fields/style.php:281
+#: includes/settings-fields/layout-look.php:146
+msgid "Image border"
+msgstr ""
+
+#: includes/art-fields/style.php:289
+#: includes/settings-fields/layout-look.php:155
+#: includes/settings-fields/layout-thumbs.php:228
+msgid "Width (px)"
+msgstr ""
+
+#: includes/art-fields/style.php:301
+#: includes/settings-fields/content.php:39
+#: includes/settings-fields/content.php:145
+#: includes/settings-fields/layout-effects.php:255
+#: includes/settings-fields/layout-look.php:223
+#: includes/settings-fields/layout-look.php:317
+#: includes/settings-fields/layout-thumbs.php:240
+#: includes/trait-wp-swiper-admin-assets.php:105
+#: includes/trait-wp-swiper-admin-controls.php:177
+#: includes/trait-wp-swiper-admin-controls.php:226
+msgid "Color"
+msgstr ""
+
+#: includes/art-fields/text-mask.php:21
 msgid "Word"
 msgstr ""
 
-#: includes/art-fields.php:650
+#: includes/art-fields/text-mask.php:25
 msgid "Each letter is a window onto the photo, with a strip under it. Spaces leave a wider gap."
 msgstr ""
 
-#: includes/art-fields.php:658
-#: includes/class-wp-swiper-preview.php:113
+#: includes/art-fields/text-mask.php:33
+#: includes/class-wp-swiper-preview.php:117
 msgid "Photos"
 msgstr ""
 
-#: includes/art-fields.php:662
+#: includes/art-fields/text-mask.php:37
 msgid "One photo through all letters"
 msgstr ""
 
-#: includes/art-fields.php:663
+#: includes/art-fields/text-mask.php:38
 msgid "A photo in each letter"
 msgstr ""
 
-#: includes/art-fields.php:665
+#: includes/art-fields/text-mask.php:40
 msgid "A photo in each letter: in the slides' order, repeated when there are fewer; drag a photo onto another letter in the preview to swap them."
 msgstr ""
 
-#: includes/art-fields.php:679
+#: includes/art-fields/text-mask.php:54
 msgid "Text position"
 msgstr ""
 
-#: includes/art-fields.php:689
+#: includes/art-fields/text-mask.php:64
 msgid "Where the word is. Top or Bottom: across, the strips going down or up from it. Left or Right: the letters one under another (read from the top), the strips going out to the other side."
 msgstr ""
 
-#: includes/art-fields.php:699
-#: includes/art-fields.php:713
+#: includes/art-fields/text-mask.php:74
+#: includes/art-fields/text-mask.php:88
 msgid "Letter alignment"
 msgstr ""
 
-#: includes/art-fields.php:706
+#: includes/art-fields/text-mask.php:81
 msgid "Bottom (baseline)"
 msgstr ""
 
-#: includes/art-fields.php:708
+#: includes/art-fields/text-mask.php:83
 msgid "The letters against one another: their tops, middles or bottoms on one line."
 msgstr ""
 
-#: includes/art-fields.php:718
+#: includes/art-fields/text-mask.php:93
 msgid "As Text position"
 msgstr ""
 
-#: includes/art-fields.php:723
+#: includes/art-fields/text-mask.php:98
 msgid "The letters one under another: their left edges, middles or right edges on one line. As Text position: the edge the word stands at."
 msgstr ""
 
-#: includes/art-fields.php:729
+#: includes/art-fields/text-mask.php:104
 msgid "Font"
 msgstr ""
 
-#: includes/art-fields.php:734
+#: includes/art-fields/text-mask.php:109
 msgid "The theme's headings"
 msgstr ""
 
-#: includes/art-fields.php:735
+#: includes/art-fields/text-mask.php:110
 msgid "Serif"
 msgstr ""
 
-#: includes/art-fields.php:736
+#: includes/art-fields/text-mask.php:111
 msgid "Sans-serif"
 msgstr ""
 
-#: includes/art-fields.php:737
+#: includes/art-fields/text-mask.php:112
 msgid "By name"
 msgstr ""
 
-#: includes/art-fields.php:743
+#: includes/art-fields/text-mask.php:118
 msgid "Weight"
 msgstr ""
 
-#: includes/art-fields.php:748
+#: includes/art-fields/text-mask.php:123
 msgid "Normal"
 msgstr ""
 
-#: includes/art-fields.php:749
+#: includes/art-fields/text-mask.php:124
 msgid "Bold"
 msgstr ""
 
-#: includes/art-fields.php:750
+#: includes/art-fields/text-mask.php:125
 #: includes/class-wp-swiper-palette.php:94
 msgid "Black"
 msgstr ""
 
-#: includes/art-fields.php:752
+#: includes/art-fields/text-mask.php:127
 msgid "Bold letters make wider windows: thin ones show little of the photo."
 msgstr ""
 
-#: includes/art-fields.php:760
+#: includes/art-fields/text-mask.php:135
 msgid "Font name"
 msgstr ""
 
-#: includes/art-fields.php:764
+#: includes/art-fields/text-mask.php:139
 msgid "A font the site already loads (the theme's are in the list), or any on every computer. One the page does not load shows in a plain font instead: nothing is fetched for it. Another font: have the theme load it first (WoodMart: Theme settings > Typography > Advanced typography, a rule with that font; Local Google fonts keeps it on your server). It is then in the list."
 msgstr ""
 
-#: includes/art-fields.php:770
+#: includes/art-fields/text-mask.php:145
 msgid "Letter size"
 msgstr ""
 
-#: includes/art-fields.php:778
+#: includes/art-fields/text-mask.php:153
 msgid "Auto: the word as wide as it can be (the letters at most 70% of the Height). %: of the Height, the letters no taller than this. With strips right or left there is no Letter size: the word fills the Height."
 msgstr ""
 
-#: includes/art-fields.php:784
+#: includes/art-fields/text-mask.php:159
 msgid "Letter size unit"
 msgstr ""
 
-#: includes/art-fields.php:799
+#: includes/art-fields/text-mask.php:174
 msgid "Stretch letters"
 msgstr ""
 
-#: includes/art-fields.php:802
+#: includes/art-fields/text-mask.php:177
 msgid "Each letter wider (up to twice), to fill its strip, or with strips as the letter the word the width; their height stays. Good with narrow fonts; it changes the font's look."
 msgstr ""
 
-#: includes/art-fields.php:824
-#: includes/class-wp-swiper-art.php:292
+#: includes/art-fields/text-mask.php:199
+#: includes/class-wp-swiper-art.php:296
 msgid "Strips"
 msgstr ""
 
-#: includes/art-fields.php:827
+#: includes/art-fields/text-mask.php:202
 msgid "Off: the letters alone, as large as the block allows, at their Text position."
 msgstr ""
 
-#: includes/art-fields.php:834
+#: includes/art-fields/text-mask.php:209
 msgid "Strip width"
 msgstr ""
 
-#: includes/art-fields.php:838
+#: includes/art-fields/text-mask.php:213
 msgid "Same for all"
 msgstr ""
 
-#: includes/art-fields.php:839
+#: includes/art-fields/text-mask.php:214
 msgid "As the letter"
 msgstr ""
 
-#: includes/art-fields.php:841
+#: includes/art-fields/text-mask.php:216
 msgid "Same for all: the strips as wide as each other, Gap apart, each letter in the middle of its strip (the widest letter sets the size). As the letter: each strip as wide as its letter, the letters and their strips Gap apart."
 msgstr ""
 
-#: includes/art-fields.php:848
+#: includes/art-fields/text-mask.php:223
 msgid "Lengths"
 msgstr ""
 
-#: includes/art-fields.php:852
+#: includes/art-fields/text-mask.php:227
 msgid "Different lengths"
 msgstr ""
 
-#: includes/art-fields.php:853
+#: includes/art-fields/text-mask.php:228
 msgid "All the same"
 msgstr ""
 
-#: includes/art-fields.php:854
+#: includes/art-fields/text-mask.php:229
 msgid "Longer in the middle"
 msgstr ""
 
-#: includes/art-fields.php:855
+#: includes/art-fields/text-mask.php:230
 msgid "Longer at the sides"
 msgstr ""
 
-#: includes/art-fields.php:864
+#: includes/art-fields/text-mask.php:239
 msgid "Strips into letters (%)"
 msgstr ""
 
-#: includes/art-fields.php:871
+#: includes/art-fields/text-mask.php:246
 msgid "How far each strip goes into its letter, of the letter's size: the letter's end merges into the strip. 0: the letters whole."
 msgstr ""
 
-#: includes/art-fields.php:876
+#: includes/art-fields/text-mask.php:251
 msgid "Shortest (%)"
 msgstr ""
 
-#: includes/art-fields.php:887
+#: includes/art-fields/text-mask.php:262
 msgid "Longest (%)"
 msgstr ""
 
-#: includes/art-fields.php:894
+#: includes/art-fields/text-mask.php:269
 msgid "Of the height under the letters. All the same: Longest."
 msgstr ""
 
-#: includes/art-fields.php:917
+#: includes/art-fields/text-mask.php:292
 msgid "At most half the strip's width: a larger one rounds its end in a half circle."
 msgstr ""
 
-#: includes/art-fields.php:922
-#: includes/class-wp-swiper-preview.php:114
+#: includes/art-fields/text-mask.php:297
+#: includes/class-wp-swiper-preview.php:118
 msgid "Corners"
 msgstr ""
 
-#: includes/art-fields.php:926
+#: includes/art-fields/text-mask.php:301
 msgid "At the strip's end"
 msgstr ""
 
-#: includes/art-fields.php:927
+#: includes/art-fields/text-mask.php:302
 msgid "At both ends"
 msgstr ""
 
-#: includes/art-fields.php:929
+#: includes/art-fields/text-mask.php:304
 msgid "At both ends: by the letter too (where the strip is wider than the letter's foot)."
 msgstr ""
 
-#: includes/class-wp-swiper-admin.php:67
-#: includes/class-wp-swiper-settings.php:831
+#: includes/class-wp-swiper-admin.php:77
+#: includes/settings-blocks.php:95
 #: includes/trait-wp-swiper-admin-list.php:161
 msgid "Slides"
 msgstr ""
 
-#: includes/class-wp-swiper-admin.php:68
-#: includes/class-wp-swiper-admin.php:262
+#: includes/class-wp-swiper-admin.php:78
+#: includes/trait-wp-swiper-admin-settings.php:65
 msgid "Slider settings"
 msgstr ""
 
-#: includes/class-wp-swiper-admin.php:69
+#: includes/class-wp-swiper-admin.php:79
 #: includes/trait-wp-swiper-admin-list.php:163
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-wp-swiper-admin.php:102
-msgid "Select slide images or videos"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:103
-msgid "Add to slider"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:105
-msgid "Choose the poster image"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:106
-msgid "Use as poster"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:107
-#: includes/class-wp-swiper-settings.php:736
-#: includes/trait-wp-swiper-admin-slides.php:210
-msgid "Video"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:108
-#: includes/trait-wp-swiper-admin-fields.php:321
-msgid "Choose"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:109
-#: includes/trait-wp-swiper-admin-fields.php:321
-msgid "Change"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:111
-msgid "Replace the slide's image or video"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:112
-msgid "Replace"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:113
-#: includes/trait-wp-swiper-admin-fields.php:242
-#: includes/trait-wp-swiper-admin-fields.php:322
-msgid "Remove"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:115
-msgid "Choose an image"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:116
-msgid "Use this image"
-msgstr ""
-
-#. translators: %d: slide number.
-#: includes/class-wp-swiper-admin.php:118
-msgid "Slide %d"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:119
-msgid "Copied!"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:120
-msgid "The changes you made will be lost if you leave this page."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:122
-msgid "The photos were arranged by hand on this device: Reset first to shuffle them."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:123
-msgid "Nothing to reset: this device has no order or sizes of its own."
-msgstr ""
-
-#. translators: 1: percent across the image, 2: percent down it.
-#: includes/class-wp-swiper-admin.php:125
-msgid "Kept in view: %1$s%% across, %2$s%% down."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:126
-msgid "Not set: the slider's Image position applies."
-msgstr ""
-
-#. translators: %s: file name.
-#: includes/class-wp-swiper-admin.php:129
-msgid "%s: read when the preview updates or the slider is saved."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:130
-#: includes/class-wp-swiper-svg-shape.php:364
-msgid "No shape yet: upload an SVG file."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:131
-#: includes/trait-wp-swiper-admin-fields.php:230
-msgid "As on the larger screen: upload a file for this one to change it."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:132
-msgid "This file is too large (1 MB at most)."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:133
-msgid "This is no SVG file."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:134
-#: includes/trait-wp-swiper-admin-fields.php:239
-msgid "Upload SVG"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:135
-#: includes/trait-wp-swiper-admin-fields.php:239
-msgid "Replace SVG"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:144
-msgid "Color picker"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:145
-#: includes/trait-wp-swiper-admin-controls.php:111
-msgid "Choose a color"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:147
-#: includes/trait-wp-swiper-admin-slides.php:126
-#: includes/trait-wp-swiper-admin-slides.php:160
-msgid "Cancel"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:148
-msgid "Back to the color it had when opened"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:149
-msgid "Color value"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:150
-msgid "Color and brightness"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:151
-msgid "Hue"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:152
-msgid "Opacity"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:153
-#: includes/trait-wp-swiper-admin-controls.php:47
-#: includes/trait-wp-swiper-admin-controls.php:230
-msgid "Default"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:154
-msgid "Back to the default color"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:156
-msgid "Pick a color from the screen"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:171
-msgid "Image height"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:172
-msgid "Main image height"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:173
-msgid "Slider height"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:175
-msgid "Collage height"
-msgstr ""
-
-#. translators: 1: screen width in px, 2: a device's name (Tablet, Desktop).
-#: includes/class-wp-swiper-admin.php:182
-msgid "The screen is %1$spx wide: the slider takes the %2$s settings, as it does on the site."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:192
-#: includes/settings-fields/layout-lanes.php:66
-#: includes/settings-fields/layout-look.php:371
-msgid "Right to left"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:196
-msgid "Bottom to top"
-msgstr ""
-
-#. translators: %s: effect name, as in the Effect list (Slide, Collage…).
-#: includes/class-wp-swiper-admin.php:224
-msgid "What %s can do"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:258
-msgid "Advanced"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:279
-msgid "Want to see more effects?"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:280
-msgid "Swiper demos"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:281
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:300
-msgid "With the Thumbnails effect the thumbnails switch the slides: pagination and keyboard control are not used, and the arrows sit on the strip of thumbnails."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:305
-msgid "Add a caption to a slide to use these settings."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:306
-msgid "Captions are not shown when the slider is used as a background."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:311
-msgid "Add a description to a slide (“Edit”) to use these settings."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:312
-msgid "Descriptions are not shown with a vertical slider, Continuous scroll, the Collage effect or when the slider is used as a background."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:318
-msgid "Posters"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:319
-msgid "Poster images"
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:320
-msgid "Shown before a video plays and as its thumbnail. Without one: the video’s featured image in the media library, else its first frame."
-msgstr ""
-
-#: includes/class-wp-swiper-admin.php:347
+#: includes/class-wp-swiper-admin.php:84
 msgid "Save the slider to get its shortcode."
 msgstr ""
 
-#: includes/class-wp-swiper-admin.php:351
+#: includes/class-wp-swiper-admin.php:88
 msgid "Paste it into any page, or use the “WP Swiper” element in WPBakery."
 msgstr ""
 
-#: includes/class-wp-swiper-art.php:111
+#: includes/class-wp-swiper-art.php:115
 msgid "Ring"
 msgstr ""
 
-#: includes/class-wp-swiper-art.php:114
+#: includes/class-wp-swiper-art.php:118
 msgid "Grid + circle"
 msgstr ""
 
-#: includes/class-wp-swiper-art.php:117
+#: includes/class-wp-swiper-art.php:121
 msgid "Grid + square"
 msgstr ""
 
-#: includes/class-wp-swiper-art.php:122
+#: includes/class-wp-swiper-art.php:126
 msgid "Grid shapes"
 msgstr ""
 
-#: includes/class-wp-swiper-art.php:126
+#: includes/class-wp-swiper-art.php:130
 msgid "SVG shape"
 msgstr ""
 
-#: includes/class-wp-swiper-art.php:269
-#: includes/settings-fields/general.php:36
+#: includes/class-wp-swiper-art.php:273
+#: includes/settings-fields/general.php:35
 msgid "Art"
 msgstr ""
 
-#: includes/class-wp-swiper-art.php:270
-#: includes/settings-fields/general.php:39
+#: includes/class-wp-swiper-art.php:274
+#: includes/settings-fields/general.php:38
 msgid "Text mask"
 msgstr ""
 
-#: includes/class-wp-swiper-art.php:288
+#: includes/class-wp-swiper-art.php:292
 msgid "Letters"
 msgstr ""
 
-#: includes/class-wp-swiper-art.php:299
-#: includes/class-wp-swiper-settings.php:754
+#: includes/class-wp-swiper-art.php:303
+#: includes/settings-blocks.php:18
 msgid "Photo swapping"
-msgstr ""
-
-#: includes/class-wp-swiper-art.php:329
-msgid "WP Swiper: the Art effect shows images only; this slider has none."
-msgstr ""
-
-#: includes/class-wp-swiper-art.php:387
-msgid "WP Swiper: upload an SVG file for the SVG shape style (Layout, Art)."
-msgstr ""
-
-#: includes/class-wp-swiper-art.php:656
-#: includes/class-wp-swiper-render.php:254
-msgid "WP Swiper: this slider is set to be a background, but has no parent block class (Background)."
-msgstr ""
-
-#. translators: %s: CSS class name(s).
-#: includes/class-wp-swiper-art.php:658
-#: includes/class-wp-swiper-render.php:256
-msgid "WP Swiper: no block with the class “%s” around this slider, so it is not a background. Give that class to its row or column."
 msgstr ""
 
 #: includes/class-wp-swiper-fonts.php:33
@@ -1115,190 +846,79 @@ msgstr ""
 msgid "White"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:110
+#: includes/class-wp-swiper-preview.php:114
 msgid "Remove this place from the collage (the slide stays)"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:111
+#: includes/class-wp-swiper-preview.php:115
 msgid "Send this photo to the back"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:115
+#: includes/class-wp-swiper-preview.php:119
 msgid "Corner"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:116
+#: includes/class-wp-swiper-preview.php:120
 msgid "As the shape"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:117
+#: includes/class-wp-swiper-preview.php:121
 msgid "Radius"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:118
+#: includes/class-wp-swiper-preview.php:122
 msgid "As Radius"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:119
+#: includes/class-wp-swiper-preview.php:123
 msgid "Split into cells"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:120
+#: includes/class-wp-swiper-preview.php:124
 msgid "Empty"
 msgstr ""
 
 #. translators: 1: screen width in px, 2: a device's name (Tablet, Desktop).
-#: includes/class-wp-swiper-preview.php:140
+#: includes/class-wp-swiper-preview.php:144
 msgid "Turned sideways the screen is %1$dpx wide: the slider takes the %2$s settings, as it does on the site."
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:184
-msgid "Preview"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:186
-msgid "Turn the tablet or phone sideways"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:190
-msgid "Dark screen"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:195
-msgid "Screen"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:196
-msgid "Screen width (px)"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:198
-msgid "Screen height (px)"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:203
-msgid "Developer mode: the boxes of the slides and images and the empty space around them, with their sizes"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:203
-msgid "Developer mode"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:207
-msgid "Undo and redo changes"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:208
-msgid "Undo (Ctrl+Z)"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:208
-msgid "Undo"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:211
-msgid "Redo (Ctrl+Shift+Z)"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:211
-msgid "Redo"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:219
-msgid "Update"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:237
-#: includes/class-wp-swiper-preview.php:247
-msgid "Drag a photo onto another to swap them."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:242
-msgid "Drag the content onto a photo to move it there."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:252
-msgid "Drag the edge of the middle circle or square to resize it."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:257
-msgid "Shapes: drag across cells to join them, click a shape for its corners: drag a dot to round them all, or click a dot (red) and drag it for that corner alone. Photos: drag a photo onto another to swap them."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:262
-msgid "Drag a line between photos to resize them."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:267
-msgid "Drag the outer edge of a photo to resize it."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:272
-msgid "Drop a photo on a dashed frame to move it to the end of that arm."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:277
-#: includes/class-wp-swiper-preview.php:292
-msgid "Click × on a photo to take its place out of the collage on this device; the slide stays."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:282
-msgid "Drag a photo anywhere: it stops a Gap away from the others and snaps to their edges. Drop it on another photo to swap the two."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:287
-#: includes/class-wp-swiper-preview.php:302
-msgid "Drag a corner or an edge of a photo to resize it."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:297
-msgid "Drag a photo anywhere, over the others too: the photo moved goes on top. It snaps to their edges."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:307
-msgid "Click the arrow on a photo to send it under the others, × to take its place out of the collage on this device; the slide stays."
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:310
-msgid "Slider preview"
-msgstr ""
-
-#: includes/class-wp-swiper-preview.php:339
+#: includes/class-wp-swiper-preview.php:189
 msgid "Background mode"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:355
+#: includes/class-wp-swiper-preview.php:205
 msgid "No images yet"
 msgstr ""
 
-#: includes/class-wp-swiper-preview.php:372
+#: includes/class-wp-swiper-preview.php:222
 msgid "The preview is not available any more: reload the page."
 msgstr ""
 
-#: includes/class-wp-swiper-render.php:109
+#: includes/class-wp-swiper-render.php:119
 msgid "WP Swiper: slider not found or not published."
 msgstr ""
 
-#: includes/class-wp-swiper-render.php:146
+#: includes/class-wp-swiper-render.php:142
 msgid "WP Swiper: this slider has no slides yet."
 msgstr ""
 
-#: includes/class-wp-swiper-render.php:166
+#: includes/class-wp-swiper-render.php:154
 msgid "WP Swiper: Lanes show photos only, and this slider has none."
 msgstr ""
 
-#: includes/class-wp-swiper-render.php:648
-#: includes/class-wp-swiper-render.php:701
+#: includes/class-wp-swiper-render.php:277
+#: includes/class-wp-swiper-render.php:326
 msgid "Previous slide"
 msgstr ""
 
-#: includes/class-wp-swiper-render.php:649
-#: includes/class-wp-swiper-render.php:702
+#: includes/class-wp-swiper-render.php:278
+#: includes/class-wp-swiper-render.php:327
 msgid "Next slide"
 msgstr ""
 
 #. translators: %d: slide number.
-#: includes/class-wp-swiper-render.php:670
+#: includes/class-wp-swiper-render.php:320
 msgid "Go to slide %d"
 msgstr ""
 
@@ -1365,146 +985,51 @@ msgstr ""
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: includes/class-wp-swiper-settings.php:727
-#: includes/class-wp-swiper-settings.php:875
+#: includes/class-wp-swiper-settings.php:191
+#: includes/settings-blocks.php:139
 msgid "Lightbox"
 msgstr ""
 
-#: includes/class-wp-swiper-settings.php:728
+#: includes/class-wp-swiper-settings.php:192
 msgid "Controls"
 msgstr ""
 
-#: includes/class-wp-swiper-settings.php:729
+#: includes/class-wp-swiper-settings.php:193
 msgid "Layout"
 msgstr ""
 
-#: includes/class-wp-swiper-settings.php:731
-#: includes/class-wp-swiper-settings.php:880
-#: includes/settings-fields/general.php:28
+#: includes/class-wp-swiper-settings.php:195
+#: includes/settings-blocks.php:144
+#: includes/settings-fields/general.php:27
 msgid "Thumbnails"
 msgstr ""
 
-#: includes/class-wp-swiper-settings.php:732
-#: includes/trait-wp-swiper-admin-slides.php:82
-#: includes/trait-wp-swiper-admin-slides.php:96
-#: includes/trait-wp-swiper-admin-slides.php:278
+#: includes/class-wp-swiper-settings.php:196
+#: includes/trait-wp-swiper-admin-modals.php:42
+#: includes/trait-wp-swiper-admin-modals.php:71
+#: includes/trait-wp-swiper-admin-slides.php:200
 msgid "Caption"
 msgstr ""
 
-#: includes/class-wp-swiper-settings.php:734
-#: includes/trait-wp-swiper-admin-slides.php:83
-#: includes/trait-wp-swiper-admin-slides.php:106
-#: includes/trait-wp-swiper-admin-slides.php:279
+#: includes/class-wp-swiper-settings.php:198
+#: includes/trait-wp-swiper-admin-modals.php:43
+#: includes/trait-wp-swiper-admin-modals.php:81
+#: includes/trait-wp-swiper-admin-slides.php:201
 msgid "Description"
 msgstr ""
 
-#: includes/class-wp-swiper-settings.php:738
+#: includes/class-wp-swiper-settings.php:200
+#: includes/trait-wp-swiper-admin-assets.php:55
+#: includes/trait-wp-swiper-admin-slides.php:144
+msgid "Video"
+msgstr ""
+
+#: includes/class-wp-swiper-settings.php:202
 #: includes/settings-fields/layout-effects.php:47
-#: includes/settings-fields/layout-effects.php:407
+#: includes/settings-fields/layout-thumbs.php:117
 #: includes/trait-wp-swiper-admin-controls.php:231
 msgid "Custom"
 msgstr ""
-
-#: includes/class-wp-swiper-settings.php:758
-msgid "Movement"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:762
-msgid "Arrows and keyboard"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:766
-#: includes/settings-fields/general.php:270
-msgid "Pagination"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:770
-msgid "Pagination style"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:789
-#: includes/settings-fields/general.php:16
-#: includes/trait-wp-swiper-admin-list.php:162
-msgid "Effect"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:816
-#: includes/settings-fields/general.php:31
-#: includes/settings-fields/layout-lanes.php:20
-msgid "Lanes"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:820
-msgid "Arrangement"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:827
-#: includes/class-wp-swiper-settings.php:864
-msgid "Size"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:836
-#: includes/settings-fields/layout-collage.php:230
-msgid "Content in a place"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:843
-#: includes/class-wp-swiper-settings.php:868
-msgid "Look"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:847
-msgid "Zoom"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:860
-msgid "Placement"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:884
-msgid "Descriptions"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:904
-msgid "Placement and transition"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:911
-msgid "Playback"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:915
-msgid "Player"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:921
-msgid "HTML attributes"
-msgstr ""
-
-#: includes/class-wp-swiper-settings.php:925
-msgid "Code"
-msgstr ""
-
-#. translators: %d: number of shapes.
-#: includes/class-wp-swiper-svg-shape.php:368
-msgid "%d shape"
-msgid_plural "%d shapes"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: number of objects left out.
-#: includes/class-wp-swiper-svg-shape.php:371
-msgid "%d object left out (no fill, hidden or text)"
-msgid_plural "%d objects left out (no fill, hidden or text)"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: 1: number of shapes left out, 2: the most shapes kept.
-#: includes/class-wp-swiper-svg-shape.php:375
-msgid "%1$d more left out: at most %2$d shapes"
-msgid_plural "%1$d more left out: at most %2$d shapes"
-msgstr[0] ""
-msgstr[1] ""
 
 #. translators: %s: plugin version.
 #: includes/class-wp-swiper-whats-new.php:198
@@ -1521,9 +1046,9 @@ msgid "What's new in WP Swiper %s"
 msgstr ""
 
 #: includes/class-wp-swiper-whats-new.php:219
-#: includes/trait-wp-swiper-admin-slides.php:76
-#: includes/trait-wp-swiper-admin-slides.php:140
-#: includes/trait-wp-swiper-render-assets.php:139
+#: includes/trait-wp-swiper-admin-modals.php:36
+#: includes/trait-wp-swiper-admin-modals.php:114
+#: includes/trait-wp-swiper-render-assets.php:164
 msgid "Close"
 msgstr ""
 
@@ -1765,6 +1290,86 @@ msgstr ""
 msgid "Every effect: lightbox, captions, descriptions and links per slide; settings per device (desktop, tablet, mobile); placed with a shortcode or the WPBakery element."
 msgstr ""
 
+#: includes/settings-blocks.php:22
+msgid "Movement"
+msgstr ""
+
+#: includes/settings-blocks.php:26
+msgid "Arrows and keyboard"
+msgstr ""
+
+#: includes/settings-blocks.php:30
+#: includes/settings-fields/controls.php:50
+msgid "Pagination"
+msgstr ""
+
+#: includes/settings-blocks.php:34
+msgid "Pagination style"
+msgstr ""
+
+#: includes/settings-blocks.php:53
+#: includes/settings-fields/general.php:15
+#: includes/trait-wp-swiper-admin-list.php:162
+msgid "Effect"
+msgstr ""
+
+#: includes/settings-blocks.php:80
+#: includes/settings-fields/general.php:30
+#: includes/settings-fields/layout-lanes.php:20
+msgid "Lanes"
+msgstr ""
+
+#: includes/settings-blocks.php:84
+msgid "Arrangement"
+msgstr ""
+
+#: includes/settings-blocks.php:91
+#: includes/settings-blocks.php:128
+msgid "Size"
+msgstr ""
+
+#: includes/settings-blocks.php:100
+#: includes/settings-fields/layout-collage.php:230
+msgid "Content in a place"
+msgstr ""
+
+#: includes/settings-blocks.php:107
+#: includes/settings-blocks.php:132
+msgid "Look"
+msgstr ""
+
+#: includes/settings-blocks.php:111
+msgid "Zoom"
+msgstr ""
+
+#: includes/settings-blocks.php:124
+msgid "Placement"
+msgstr ""
+
+#: includes/settings-blocks.php:148
+msgid "Descriptions"
+msgstr ""
+
+#: includes/settings-blocks.php:168
+msgid "Placement and transition"
+msgstr ""
+
+#: includes/settings-blocks.php:175
+msgid "Playback"
+msgstr ""
+
+#: includes/settings-blocks.php:179
+msgid "Player"
+msgstr ""
+
+#: includes/settings-blocks.php:185
+msgid "HTML attributes"
+msgstr ""
+
+#: includes/settings-blocks.php:189
+msgid "Code"
+msgstr ""
+
 #: includes/settings-fields/content.php:32
 msgid "For the captions of all slides. A slide with a font size of its own (its Edit window) keeps that one. Empty: 16px."
 msgstr ""
@@ -1774,7 +1379,7 @@ msgid "Text direction"
 msgstr ""
 
 #: includes/settings-fields/content.php:49
-#: includes/settings-fields/general.php:55
+#: includes/settings-fields/general.php:54
 msgid "Horizontal"
 msgstr ""
 
@@ -1799,7 +1404,7 @@ msgid "Gradient (fades out)"
 msgstr ""
 
 #: includes/settings-fields/content.php:71
-#: includes/settings-fields/layout-look.php:227
+#: includes/settings-fields/layout-look.php:214
 msgid "Solid"
 msgstr ""
 
@@ -1816,13 +1421,13 @@ msgid "Background color"
 msgstr ""
 
 #: includes/settings-fields/content.php:89
-#: includes/settings-fields/layout-look.php:258
+#: includes/settings-fields/layout-look.php:245
 #: includes/trait-wp-swiper-admin-controls.php:170
 msgid "Gradient colors"
 msgstr ""
 
 #: includes/settings-fields/content.php:92
-#: includes/settings-fields/layout-look.php:261
+#: includes/settings-fields/layout-look.php:248
 msgid "Click the bar to add a color, drag a color along it, pick one to change or delete it."
 msgstr ""
 
@@ -1843,20 +1448,20 @@ msgid "As the slider"
 msgstr ""
 
 #: includes/settings-fields/content.php:117
-#: includes/settings-fields/general.php:21
-#: includes/settings-fields/layout-look.php:41
+#: includes/settings-fields/general.php:20
+#: includes/settings-fields/layout-look.php:28
 msgid "Fade"
 msgstr ""
 
 #: includes/settings-fields/content.php:118
-#: includes/settings-fields/general.php:20
-#: includes/settings-fields/layout-look.php:40
+#: includes/settings-fields/general.php:19
+#: includes/settings-fields/layout-look.php:27
 msgid "Slide"
 msgstr ""
 
 #: includes/settings-fields/content.php:119
-#: includes/settings-fields/general.php:274
-#: includes/settings-fields/layout-look.php:383
+#: includes/settings-fields/controls.php:54
+#: includes/settings-fields/layout-image.php:76
 msgid "None"
 msgstr ""
 
@@ -1865,7 +1470,7 @@ msgid "As the slider: the text moves the way the slides do (slides, turns with a
 msgstr ""
 
 #: includes/settings-fields/content.php:126
-#: includes/settings-fields/layout-effects.php:341
+#: includes/settings-fields/layout-thumbs.php:51
 msgid "Gap to the slider (px)"
 msgstr ""
 
@@ -1997,273 +1602,273 @@ msgstr ""
 msgid "A color over the slides, so that the content on them reads well. Its opacity says how much; at Opacity 0 there is none."
 msgstr ""
 
-#: includes/settings-fields/general.php:22
-msgid "Cube"
-msgstr ""
-
-#: includes/settings-fields/general.php:23
-msgid "Coverflow"
-msgstr ""
-
-#: includes/settings-fields/general.php:24
-msgid "Flip"
-msgstr ""
-
-#: includes/settings-fields/general.php:25
-msgid "Cards"
-msgstr ""
-
-#: includes/settings-fields/general.php:26
-msgid "Creative"
-msgstr ""
-
-#: includes/settings-fields/general.php:33
-msgid "Collage"
-msgstr ""
-
-#: includes/settings-fields/general.php:49
-msgid "Direction"
-msgstr ""
-
-#: includes/settings-fields/general.php:56
-msgid "Vertical"
-msgstr ""
-
-#: includes/settings-fields/general.php:64
-msgid "Transition speed (ms)"
-msgstr ""
-
-#: includes/settings-fields/general.php:76
-msgid "Infinite loop"
-msgstr ""
-
-#: includes/settings-fields/general.php:85
-msgid "Drag with the mouse"
-msgstr ""
-
-#: includes/settings-fields/general.php:88
-msgid "Off: on a computer the slides move only with the arrows, the pagination, the keyboard or autoplay. On phones and tablets a finger still swipes them."
-msgstr ""
-
-#: includes/settings-fields/general.php:94
-msgid "Autoplay"
-msgstr ""
-
-#: includes/settings-fields/general.php:102
-msgid "Delay between slides (ms)"
-msgstr ""
-
-#: includes/settings-fields/general.php:120
-msgid "Open images in a lightbox"
-msgstr ""
-
-#: includes/settings-fields/general.php:123
-msgid "Available only when the images have no links."
-msgstr ""
-
-#: includes/settings-fields/general.php:129
-msgid "Videos in the lightbox"
-msgstr ""
-
-#: includes/settings-fields/general.php:132
-msgid "A click on a video slide opens it in the lightbox, with sound and controls. Off: the lightbox shows the images only."
-msgstr ""
-
-#: includes/settings-fields/general.php:162
-msgid "Thumbnails in the lightbox"
-msgstr ""
-
-#: includes/settings-fields/general.php:165
-msgid "Under the image, as many in view as in the slider."
-msgstr ""
-
-#: includes/settings-fields/general.php:172
-msgid "Thumbnail border radius (px)"
-msgstr ""
-
-#: includes/settings-fields/general.php:181
-msgid "As the slider’s"
-msgstr ""
-
-#: includes/settings-fields/general.php:182
-msgid "Empty: the thumbnail border radius (Layout)."
-msgstr ""
-
-#: includes/settings-fields/general.php:188
-msgid "Descriptions in the lightbox"
-msgstr ""
-
-#: includes/settings-fields/general.php:191
-msgid "The slide’s description under its image, with the caption."
-msgstr ""
-
-#: includes/settings-fields/general.php:198
-msgid "Description place"
-msgstr ""
-
-#: includes/settings-fields/general.php:203
-msgid "Over the image"
-msgstr ""
-
-#: includes/settings-fields/general.php:204
-msgid "Under the image"
-msgstr ""
-
-#: includes/settings-fields/general.php:206
-msgid "Under the image: the image gets smaller to leave room for the text (at most 40% of the window; longer text scrolls)."
-msgstr ""
-
-#: includes/settings-fields/general.php:212
-msgid "Text width (% of the window)"
-msgstr ""
-
-#: includes/settings-fields/general.php:220
-msgid "As wide as the image above it, within this width and the maximum; not narrower than 500px where the window allows."
-msgstr ""
-
-#: includes/settings-fields/general.php:225
-msgid "At most (px)"
-msgstr ""
-
-#: includes/settings-fields/general.php:237
+#: includes/settings-fields/controls.php:17
 msgid "Arrows"
 msgstr ""
 
-#: includes/settings-fields/general.php:247
+#: includes/settings-fields/controls.php:27
 msgid "Arrow color"
 msgstr ""
 
-#: includes/settings-fields/general.php:256
+#: includes/settings-fields/controls.php:36
 msgid "Arrow height (px)"
 msgstr ""
 
-#: includes/settings-fields/general.php:265
+#: includes/settings-fields/controls.php:45
 msgid "Auto (empty): 32px on the slider, 20px on the strip of thumbnails (Thumbnails effect). Their width follows."
 msgstr ""
 
-#: includes/settings-fields/general.php:275
+#: includes/settings-fields/controls.php:55
 msgid "Bullets"
 msgstr ""
 
-#: includes/settings-fields/general.php:276
+#: includes/settings-fields/controls.php:56
 msgid "Fraction (1 / 5)"
 msgstr ""
 
-#: includes/settings-fields/general.php:282
-#: includes/settings-fields/general.php:298
+#: includes/settings-fields/controls.php:62
+#: includes/settings-fields/controls.php:78
 msgid "Pagination position"
 msgstr ""
 
-#: includes/settings-fields/general.php:286
-#: includes/settings-fields/layout-look.php:22
+#: includes/settings-fields/controls.php:66
+#: includes/settings-fields/layout-image.php:21
 msgid "Bottom left"
 msgstr ""
 
-#: includes/settings-fields/general.php:287
+#: includes/settings-fields/controls.php:67
 msgid "Bottom center"
 msgstr ""
 
-#: includes/settings-fields/general.php:288
-#: includes/settings-fields/layout-look.php:24
+#: includes/settings-fields/controls.php:68
+#: includes/settings-fields/layout-image.php:23
 msgid "Bottom right"
 msgstr ""
 
-#: includes/settings-fields/general.php:289
-#: includes/settings-fields/layout-look.php:17
+#: includes/settings-fields/controls.php:69
+#: includes/settings-fields/layout-image.php:16
 msgid "Top left"
 msgstr ""
 
-#: includes/settings-fields/general.php:290
+#: includes/settings-fields/controls.php:70
 msgid "Top center"
 msgstr ""
 
-#: includes/settings-fields/general.php:291
-#: includes/settings-fields/layout-look.php:19
+#: includes/settings-fields/controls.php:71
+#: includes/settings-fields/layout-image.php:18
 msgid "Top right"
 msgstr ""
 
-#: includes/settings-fields/general.php:313
+#: includes/settings-fields/controls.php:93
 msgid "Pagination placement"
 msgstr ""
 
-#: includes/settings-fields/general.php:317
+#: includes/settings-fields/controls.php:97
 msgid "Over the slider"
 msgstr ""
 
-#: includes/settings-fields/general.php:318
+#: includes/settings-fields/controls.php:98
 msgid "Outside the slider"
 msgstr ""
 
-#: includes/settings-fields/general.php:324
+#: includes/settings-fields/controls.php:104
 msgid "Pagination offset (px)"
 msgstr ""
 
-#: includes/settings-fields/general.php:330
+#: includes/settings-fields/controls.php:110
 msgid "Distance from the slider edge (over the slider) or gap to the slider (outside)."
 msgstr ""
 
-#: includes/settings-fields/general.php:338
+#: includes/settings-fields/controls.php:118
 msgid "Bullet width (px)"
 msgstr ""
 
-#: includes/settings-fields/general.php:349
+#: includes/settings-fields/controls.php:129
 msgid "Bullet height (px)"
 msgstr ""
 
-#: includes/settings-fields/general.php:361
+#: includes/settings-fields/controls.php:141
 msgid "Bullet border radius (px)"
 msgstr ""
 
-#: includes/settings-fields/general.php:369
+#: includes/settings-fields/controls.php:149
 msgid "Round"
 msgstr ""
 
-#: includes/settings-fields/general.php:370
+#: includes/settings-fields/controls.php:150
 msgid "Empty: fully rounded, a circle or, when wider than tall, a pill. 0 = square corners."
 msgstr ""
 
-#: includes/settings-fields/general.php:376
+#: includes/settings-fields/controls.php:156
 msgid "Space between bullets (px)"
 msgstr ""
 
-#: includes/settings-fields/general.php:390
+#: includes/settings-fields/controls.php:170
 msgid "Current bullet length (px)"
 msgstr ""
 
-#: includes/settings-fields/general.php:398
+#: includes/settings-fields/controls.php:178
 msgid "As the others"
 msgstr ""
 
-#: includes/settings-fields/general.php:399
+#: includes/settings-fields/controls.php:179
 msgid "Makes the current bullet longer than the others, e.g. 24 for a pill: wider in a row, taller in a column (vertical sliders). It grows and shrinks smoothly. Empty: as the others."
 msgstr ""
 
-#: includes/settings-fields/general.php:404
+#: includes/settings-fields/controls.php:184
 msgid "Fraction font size (px)"
 msgstr ""
 
-#: includes/settings-fields/general.php:418
+#: includes/settings-fields/controls.php:198
 msgid "Own pagination colors"
 msgstr ""
 
-#: includes/settings-fields/general.php:421
+#: includes/settings-fields/controls.php:201
 msgid "Off: white over the slider; outside it, the colour of the page’s text."
 msgstr ""
 
-#: includes/settings-fields/general.php:428
+#: includes/settings-fields/controls.php:208
 msgid "Current"
 msgstr ""
 
-#: includes/settings-fields/general.php:436
+#: includes/settings-fields/controls.php:216
 msgid "Others"
 msgstr ""
 
-#: includes/settings-fields/general.php:444
+#: includes/settings-fields/controls.php:224
 msgid "Others’ opacity (%)"
 msgstr ""
 
-#: includes/settings-fields/general.php:454
+#: includes/settings-fields/controls.php:234
 msgid "Keyboard control"
+msgstr ""
+
+#: includes/settings-fields/general.php:21
+msgid "Cube"
+msgstr ""
+
+#: includes/settings-fields/general.php:22
+msgid "Coverflow"
+msgstr ""
+
+#: includes/settings-fields/general.php:23
+msgid "Flip"
+msgstr ""
+
+#: includes/settings-fields/general.php:24
+msgid "Cards"
+msgstr ""
+
+#: includes/settings-fields/general.php:25
+msgid "Creative"
+msgstr ""
+
+#: includes/settings-fields/general.php:32
+msgid "Collage"
+msgstr ""
+
+#: includes/settings-fields/general.php:48
+msgid "Direction"
+msgstr ""
+
+#: includes/settings-fields/general.php:55
+msgid "Vertical"
+msgstr ""
+
+#: includes/settings-fields/general.php:63
+msgid "Transition speed (ms)"
+msgstr ""
+
+#: includes/settings-fields/general.php:75
+msgid "Infinite loop"
+msgstr ""
+
+#: includes/settings-fields/general.php:84
+msgid "Drag with the mouse"
+msgstr ""
+
+#: includes/settings-fields/general.php:87
+msgid "Off: on a computer the slides move only with the arrows, the pagination, the keyboard or autoplay. On phones and tablets a finger still swipes them."
+msgstr ""
+
+#: includes/settings-fields/general.php:93
+msgid "Autoplay"
+msgstr ""
+
+#: includes/settings-fields/general.php:101
+msgid "Delay between slides (ms)"
+msgstr ""
+
+#: includes/settings-fields/general.php:119
+msgid "Open images in a lightbox"
+msgstr ""
+
+#: includes/settings-fields/general.php:122
+msgid "Available only when the images have no links."
+msgstr ""
+
+#: includes/settings-fields/general.php:128
+msgid "Videos in the lightbox"
+msgstr ""
+
+#: includes/settings-fields/general.php:131
+msgid "A click on a video slide opens it in the lightbox, with sound and controls. Off: the lightbox shows the images only."
+msgstr ""
+
+#: includes/settings-fields/general.php:161
+msgid "Thumbnails in the lightbox"
+msgstr ""
+
+#: includes/settings-fields/general.php:164
+msgid "Under the image, as many in view as in the slider."
+msgstr ""
+
+#: includes/settings-fields/general.php:171
+msgid "Thumbnail border radius (px)"
+msgstr ""
+
+#: includes/settings-fields/general.php:180
+msgid "As the slider’s"
+msgstr ""
+
+#: includes/settings-fields/general.php:181
+msgid "Empty: the thumbnail border radius (Layout)."
+msgstr ""
+
+#: includes/settings-fields/general.php:187
+msgid "Descriptions in the lightbox"
+msgstr ""
+
+#: includes/settings-fields/general.php:190
+msgid "The slide’s description under its image, with the caption."
+msgstr ""
+
+#: includes/settings-fields/general.php:197
+msgid "Description place"
+msgstr ""
+
+#: includes/settings-fields/general.php:202
+msgid "Over the image"
+msgstr ""
+
+#: includes/settings-fields/general.php:203
+msgid "Under the image"
+msgstr ""
+
+#: includes/settings-fields/general.php:205
+msgid "Under the image: the image gets smaller to leave room for the text (at most 40% of the window; longer text scrolls)."
+msgstr ""
+
+#: includes/settings-fields/general.php:211
+msgid "Text width (% of the window)"
+msgstr ""
+
+#: includes/settings-fields/general.php:219
+msgid "As wide as the image above it, within this width and the maximum; not narrower than 500px where the window allows."
+msgstr ""
+
+#: includes/settings-fields/general.php:224
+msgid "At most (px)"
 msgstr ""
 
 #: includes/settings-fields/layout-collage.php:26
@@ -2343,8 +1948,8 @@ msgid "Templates, Grid and Random mosaic fill the Height; Random mosaic cuts it 
 msgstr ""
 
 #: includes/settings-fields/layout-collage.php:70
-#: includes/trait-wp-swiper-admin-fields.php:338
-#: includes/trait-wp-swiper-admin-fields.php:530
+#: includes/trait-wp-swiper-admin-field.php:133
+#: includes/trait-wp-swiper-admin-responsive.php:166
 msgid "Shuffle"
 msgstr ""
 
@@ -2478,12 +2083,12 @@ msgid "Every image is as tall as the Height and as wide as these proportions mak
 msgstr ""
 
 #: includes/settings-fields/layout-effects.php:55
-#: includes/settings-fields/layout-effects.php:417
+#: includes/settings-fields/layout-thumbs.php:127
 msgid "Custom proportions"
 msgstr ""
 
 #: includes/settings-fields/layout-effects.php:60
-#: includes/settings-fields/layout-effects.php:422
+#: includes/settings-fields/layout-thumbs.php:132
 msgid "Width x height, for example 4x3 or 2.35x1."
 msgstr ""
 
@@ -2635,104 +2240,158 @@ msgstr ""
 msgid "Tilt of each card of the stack. 0 = straight."
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:312
-msgid "Thumbnails position"
+#: includes/settings-fields/layout-image.php:31
+msgid "Center active slide"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:317
-msgid "Below the slider"
+#: includes/settings-fields/layout-image.php:39
+msgid "Continuous scroll"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:318
-msgid "Above the slider"
+#: includes/settings-fields/layout-image.php:42
+msgid "The slides move on their own without stopping, in a loop. Pause on hover applies; arrows, pagination, keyboard, dragging, autoplay and transition speed do not."
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:319
-msgid "Left of the slider"
+#: includes/settings-fields/layout-image.php:47
+msgid "Scroll speed (px/s)"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:320
-msgid "Right of the slider"
+#: includes/settings-fields/layout-image.php:60
+#: includes/settings-fields/layout-lanes.php:62
+msgid "Scroll direction"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:322
-msgid "Left or right: a column as tall as the slider; its width follows from the thumbnail size."
+#: includes/settings-fields/layout-image.php:64
+#: includes/settings-fields/layout-lanes.php:66
+#: includes/trait-wp-swiper-admin-assets.php:162
+msgid "Right to left"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:328
-msgid "Thumbnails alignment"
+#: includes/settings-fields/layout-image.php:72
+msgid "Separator"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:333
-msgid "Start (left; top in a column)"
+#: includes/settings-fields/layout-image.php:77
+msgid "Dot"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:335
-msgid "Where the thumbnails sit while there are too few to fill the strip."
+#: includes/settings-fields/layout-image.php:78
+msgid "Own image"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:354
-msgid "Thumbnails per view"
+#: includes/settings-fields/layout-image.php:80
+msgid "Stands in the middle of the space between the slides and moves with them."
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:361
-msgid "Sets the thumbnail size: this many fill the strip. With more slides the strip scrolls."
+#: includes/settings-fields/layout-image.php:85
+msgid "Separator image"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:369
-msgid "Thumbnail height (px)"
+#: includes/settings-fields/layout-image.php:88
+msgid "From the media library; PNG or SVG with a transparent background suits best."
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:378
-msgid "Auto (empty or 0): the size comes from Thumbnails per view and the proportions. Set: thumbnails this tall, frame included; their width follows from the proportions and as many show as fit, the rest scroll."
+#: includes/settings-fields/layout-image.php:93
+msgid "Separator size (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:384
-msgid "Space between thumbnails (px)"
+#: includes/settings-fields/layout-image.php:100
+msgid "The dot's diameter; an image fits in a square of this size. The space between the slides is at least as wide."
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:397
-msgid "Thumbnail proportions"
+#: includes/settings-fields/layout-image.php:106
+msgid "Separator rotation (°/s)"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:402
-msgid "Square (1:1)"
+#: includes/settings-fields/layout-image.php:113
+msgid "0 = still. 45 = one turn in 8 seconds. It turns the way the strip runs."
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:409
-msgid "The images are cropped or shown whole per “Image fit”."
+#: includes/settings-fields/layout-image.php:118
+msgid "Dot color"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:458
-#: includes/settings-fields/layout-look.php:116
-msgid "Top right radius (px)"
+#: includes/settings-fields/layout-image.php:124
+msgid "Image fit"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:471
-#: includes/settings-fields/layout-look.php:127
-msgid "Bottom right radius (px)"
+#: includes/settings-fields/layout-image.php:131
+msgid "Cover: the image fills the slide, cropped where its proportions differ. Contain: the whole image is shown, with empty space beside it where its proportions differ."
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:484
-#: includes/settings-fields/layout-look.php:138
-msgid "Bottom left radius (px)"
+#: includes/settings-fields/layout-image.php:137
+msgid "Make the active slide wider"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:497
-#: includes/settings-fields/layout-look.php:151
-msgid "Corners set together"
+#: includes/settings-fields/layout-image.php:140
+msgid "The number of slides comes from “Slides per view”, always rounded to a whole number."
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:508
-msgid "Frame"
+#: includes/settings-fields/layout-image.php:145
+msgid "Active slide size (%)"
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:539
-msgid "Active color"
+#: includes/settings-fields/layout-image.php:153
+msgid "% of the slider width (vertical sliders: of its height)."
 msgstr ""
 
-#: includes/settings-fields/layout-effects.php:547
-msgid "Inactive thumbnail opacity (%)"
+#: includes/settings-fields/layout-image.php:160
+#: includes/trait-wp-swiper-admin-modals.php:113
+#: includes/trait-wp-swiper-admin-slides.php:97
+msgid "Image position"
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:165
+msgid "The part of the image kept in view where it is cropped to fill its slide. Not for YouTube / Vimeo videos."
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:171
+#: includes/settings-fields/layout-image.php:182
+msgid "Image alignment"
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:196
+msgid "Zoom the main image"
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:199
+msgid "The image of the slide in view slowly zooms in or out while it is shown. Slide effect: with one slide in view (Slides per view 1 on every device) or the wider active slide. Not for video slides."
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:204
+msgid "Zoom direction"
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:209
+msgid "Zoom in"
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:210
+msgid "Zoom out"
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:216
+msgid "Zoom (%)"
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:223
+msgid "How much larger the image gets: 15 = 115% of its size."
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:228
+msgid "Zoom towards"
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:232
+msgid "The point of the image that stays in place: the rest grows away from it (zoom in) or towards it (zoom out)."
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:238
+msgid "Zoom duration (ms)"
+msgstr ""
+
+#: includes/settings-fields/layout-image.php:246
+msgid "Auto (empty): as long as a slide is shown with Autoplay (its delay plus the transition speed); without Autoplay, 6000."
 msgstr ""
 
 #: includes/settings-fields/layout-lanes.php:36
@@ -2745,11 +2404,6 @@ msgstr ""
 
 #: includes/settings-fields/layout-lanes.php:49
 msgid "Speed (px/s)"
-msgstr ""
-
-#: includes/settings-fields/layout-lanes.php:62
-#: includes/settings-fields/layout-look.php:367
-msgid "Scroll direction"
 msgstr ""
 
 #: includes/settings-fields/layout-lanes.php:69
@@ -2788,243 +2442,385 @@ msgstr ""
 msgid "Width to height of every photo, cropped to fit. Original: each photo as its own proportions make it."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:34
+#: includes/settings-fields/layout-look.php:21
 msgid "Transition"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:46
+#: includes/settings-fields/layout-look.php:33
 msgid "Slides per view"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:59
+#: includes/settings-fields/layout-look.php:46
 msgid "Width from image"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:62
+#: includes/settings-fields/layout-look.php:49
 msgid "All slides share the slider height; each one is as wide as its image’s proportions make it."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:67
+#: includes/settings-fields/layout-look.php:54
 msgid "Slides per group"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:74
+#: includes/settings-fields/layout-look.php:61
 msgid "How many slides one step moves (arrows, swipe, autoplay); the pagination counts the steps."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:181
+#: includes/settings-fields/layout-look.php:103
+#: includes/settings-fields/layout-thumbs.php:168
+msgid "Top right radius (px)"
+msgstr ""
+
+#: includes/settings-fields/layout-look.php:114
+#: includes/settings-fields/layout-thumbs.php:181
+msgid "Bottom right radius (px)"
+msgstr ""
+
+#: includes/settings-fields/layout-look.php:125
+#: includes/settings-fields/layout-thumbs.php:194
+msgid "Bottom left radius (px)"
+msgstr ""
+
+#: includes/settings-fields/layout-look.php:138
+#: includes/settings-fields/layout-thumbs.php:207
+msgid "Corners set together"
+msgstr ""
+
+#: includes/settings-fields/layout-look.php:168
 msgid "Right border width (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:192
+#: includes/settings-fields/layout-look.php:179
 msgid "Bottom border width (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:203
+#: includes/settings-fields/layout-look.php:190
 msgid "Left border width (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:214
+#: includes/settings-fields/layout-look.php:201
 msgid "Sides set together"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:223
+#: includes/settings-fields/layout-look.php:210
 msgid "Line"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:228
+#: includes/settings-fields/layout-look.php:215
 msgid "Dashed"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:229
+#: includes/settings-fields/layout-look.php:216
 msgid "Dotted"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:230
+#: includes/settings-fields/layout-look.php:217
 msgid "Double"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:250
+#: includes/settings-fields/layout-look.php:237
 msgid "Gradient"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:253
+#: includes/settings-fields/layout-look.php:240
 msgid "A gradient over the photos: over each photo of a slider or collage (not over videos); one across the whole shape of Art and Text mask, the gaps staying empty. See-through colors let the photo show."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:269
+#: includes/settings-fields/layout-look.php:256
 msgid "Zoom on hover"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:272
+#: includes/settings-fields/layout-look.php:259
 msgid "The photo under the pointer zooms in a little. Not on touch screens, not for a background, nor with Zoom the main image."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:277
+#: includes/settings-fields/layout-look.php:264
 msgid "Image shadow"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:280
+#: includes/settings-fields/layout-look.php:267
 msgid "A shadow under each photo where they stand apart: several slides in view, Coverflow, Cards, the Creative carousel, Collage and Art (where it follows each shape, with no spread); with Fade, around the photo in view. Not for a background. Room is kept around the photos for it, so they get a little smaller."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:286
+#: includes/settings-fields/layout-look.php:273
 msgid "Horizontal (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:297
+#: includes/settings-fields/layout-look.php:284
 msgid "Vertical (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:308
+#: includes/settings-fields/layout-look.php:295
 msgid "Blur radius (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:319
+#: includes/settings-fields/layout-look.php:306
 msgid "Spread radius (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:338
-msgid "Center active slide"
+#: includes/settings-fields/layout-thumbs.php:22
+msgid "Thumbnails position"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:346
-msgid "Continuous scroll"
+#: includes/settings-fields/layout-thumbs.php:27
+msgid "Below the slider"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:349
-msgid "The slides move on their own without stopping, in a loop. Pause on hover applies; arrows, pagination, keyboard, dragging, autoplay and transition speed do not."
+#: includes/settings-fields/layout-thumbs.php:28
+msgid "Above the slider"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:354
-msgid "Scroll speed (px/s)"
+#: includes/settings-fields/layout-thumbs.php:29
+msgid "Left of the slider"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:379
-msgid "Separator"
+#: includes/settings-fields/layout-thumbs.php:30
+msgid "Right of the slider"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:384
-msgid "Dot"
+#: includes/settings-fields/layout-thumbs.php:32
+msgid "Left or right: a column as tall as the slider; its width follows from the thumbnail size."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:385
-msgid "Own image"
+#: includes/settings-fields/layout-thumbs.php:38
+msgid "Thumbnails alignment"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:387
-msgid "Stands in the middle of the space between the slides and moves with them."
+#: includes/settings-fields/layout-thumbs.php:43
+msgid "Start (left; top in a column)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:392
-msgid "Separator image"
+#: includes/settings-fields/layout-thumbs.php:45
+msgid "Where the thumbnails sit while there are too few to fill the strip."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:395
-msgid "From the media library; PNG or SVG with a transparent background suits best."
+#: includes/settings-fields/layout-thumbs.php:64
+msgid "Thumbnails per view"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:400
-msgid "Separator size (px)"
+#: includes/settings-fields/layout-thumbs.php:71
+msgid "Sets the thumbnail size: this many fill the strip. With more slides the strip scrolls."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:407
-msgid "The dot's diameter; an image fits in a square of this size. The space between the slides is at least as wide."
+#: includes/settings-fields/layout-thumbs.php:79
+msgid "Thumbnail height (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:413
-msgid "Separator rotation (°/s)"
+#: includes/settings-fields/layout-thumbs.php:88
+msgid "Auto (empty or 0): the size comes from Thumbnails per view and the proportions. Set: thumbnails this tall, frame included; their width follows from the proportions and as many show as fit, the rest scroll."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:420
-msgid "0 = still. 45 = one turn in 8 seconds. It turns the way the strip runs."
+#: includes/settings-fields/layout-thumbs.php:94
+msgid "Space between thumbnails (px)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:425
-msgid "Dot color"
+#: includes/settings-fields/layout-thumbs.php:107
+msgid "Thumbnail proportions"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:431
-msgid "Image fit"
+#: includes/settings-fields/layout-thumbs.php:112
+msgid "Square (1:1)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:438
-msgid "Cover: the image fills the slide, cropped where its proportions differ. Contain: the whole image is shown, with empty space beside it where its proportions differ."
+#: includes/settings-fields/layout-thumbs.php:119
+msgid "The images are cropped or shown whole per “Image fit”."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:444
-msgid "Make the active slide wider"
+#: includes/settings-fields/layout-thumbs.php:218
+msgid "Frame"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:447
-msgid "The number of slides comes from “Slides per view”, always rounded to a whole number."
+#: includes/settings-fields/layout-thumbs.php:249
+msgid "Active color"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:452
-msgid "Active slide size (%)"
+#: includes/settings-fields/layout-thumbs.php:257
+msgid "Inactive thumbnail opacity (%)"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:460
-msgid "% of the slider width (vertical sliders: of its height)."
+#: includes/trait-wp-swiper-admin-assets.php:50
+msgid "Select slide images or videos"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:467
-#: includes/trait-wp-swiper-admin-slides.php:139
-#: includes/trait-wp-swiper-admin-slides.php:245
-msgid "Image position"
+#: includes/trait-wp-swiper-admin-assets.php:51
+msgid "Add to slider"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:472
-msgid "The part of the image kept in view where it is cropped to fill its slide. Not for YouTube / Vimeo videos."
+#: includes/trait-wp-swiper-admin-assets.php:53
+msgid "Choose the poster image"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:478
-#: includes/settings-fields/layout-look.php:489
-msgid "Image alignment"
+#: includes/trait-wp-swiper-admin-assets.php:54
+msgid "Use as poster"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:503
-msgid "Zoom the main image"
+#: includes/trait-wp-swiper-admin-assets.php:56
+#: includes/trait-wp-swiper-admin-field.php:104
+msgid "Choose"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:506
-msgid "The image of the slide in view slowly zooms in or out while it is shown. Slide effect: with one slide in view (Slides per view 1 on every device) or the wider active slide. Not for video slides."
+#: includes/trait-wp-swiper-admin-assets.php:57
+#: includes/trait-wp-swiper-admin-field.php:104
+msgid "Change"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:511
-msgid "Zoom direction"
+#: includes/trait-wp-swiper-admin-assets.php:59
+msgid "Replace the slide's image or video"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:516
-msgid "Zoom in"
+#: includes/trait-wp-swiper-admin-assets.php:60
+msgid "Replace"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:517
-msgid "Zoom out"
+#: includes/trait-wp-swiper-admin-assets.php:61
+#: includes/trait-wp-swiper-admin-field.php:105
+#: includes/trait-wp-swiper-admin-fields.php:242
+msgid "Remove"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:523
-msgid "Zoom (%)"
+#: includes/trait-wp-swiper-admin-assets.php:63
+msgid "Choose an image"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:530
-msgid "How much larger the image gets: 15 = 115% of its size."
+#: includes/trait-wp-swiper-admin-assets.php:64
+msgid "Use this image"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:535
-msgid "Zoom towards"
+#. translators: %d: slide number.
+#: includes/trait-wp-swiper-admin-assets.php:66
+msgid "Slide %d"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:539
-msgid "The point of the image that stays in place: the rest grows away from it (zoom in) or towards it (zoom out)."
+#: includes/trait-wp-swiper-admin-assets.php:67
+msgid "Copied!"
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:545
-msgid "Zoom duration (ms)"
+#: includes/trait-wp-swiper-admin-assets.php:68
+msgid "The changes you made will be lost if you leave this page."
 msgstr ""
 
-#: includes/settings-fields/layout-look.php:553
-msgid "Auto (empty): as long as a slide is shown with Autoplay (its delay plus the transition speed); without Autoplay, 6000."
+#: includes/trait-wp-swiper-admin-assets.php:70
+msgid "The photos were arranged by hand on this device: Reset first to shuffle them."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:71
+msgid "Nothing to reset: this device has no order or sizes of its own."
+msgstr ""
+
+#. translators: 1: percent across the image, 2: percent down it.
+#: includes/trait-wp-swiper-admin-assets.php:73
+msgid "Kept in view: %1$s%% across, %2$s%% down."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:74
+msgid "Not set: the slider's Image position applies."
+msgstr ""
+
+#. translators: %s: file name.
+#: includes/trait-wp-swiper-admin-assets.php:77
+msgid "%s: read when the preview updates or the slider is saved."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:78
+#: includes/trait-wp-swiper-svg-shape-windows.php:75
+msgid "No shape yet: upload an SVG file."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:79
+#: includes/trait-wp-swiper-admin-fields.php:230
+msgid "As on the larger screen: upload a file for this one to change it."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:80
+msgid "This file is too large (1 MB at most)."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:81
+msgid "This is no SVG file."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:82
+#: includes/trait-wp-swiper-admin-fields.php:239
+msgid "Upload SVG"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:83
+#: includes/trait-wp-swiper-admin-fields.php:239
+msgid "Replace SVG"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:103
+msgid "Color picker"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:104
+#: includes/trait-wp-swiper-admin-controls.php:111
+msgid "Choose a color"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:106
+#: includes/trait-wp-swiper-admin-modals.php:56
+#: includes/trait-wp-swiper-admin-modals.php:134
+msgid "Cancel"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:107
+msgid "Back to the color it had when opened"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:108
+msgid "Color value"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:109
+msgid "Color and brightness"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:110
+msgid "Hue"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:111
+msgid "Opacity"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:112
+#: includes/trait-wp-swiper-admin-controls.php:47
+#: includes/trait-wp-swiper-admin-controls.php:230
+msgid "Default"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:113
+msgid "Back to the default color"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:115
+msgid "Pick a color from the screen"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:141
+msgid "Image height"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:142
+msgid "Main image height"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:143
+msgid "Slider height"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:145
+msgid "Collage height"
+msgstr ""
+
+#. translators: 1: screen width in px, 2: a device's name (Tablet, Desktop).
+#: includes/trait-wp-swiper-admin-assets.php:152
+msgid "The screen is %1$spx wide: the slider takes the %2$s settings, as it does on the site."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-assets.php:166
+msgid "Bottom to top"
 msgstr ""
 
 #: includes/trait-wp-swiper-admin-controls.php:27
@@ -3075,6 +2871,15 @@ msgstr ""
 msgid "Click to add a color"
 msgstr ""
 
+#: includes/trait-wp-swiper-admin-field.php:83
+msgid "Only users who may post any HTML can change it."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-field.php:93
+#: includes/trait-wp-swiper-admin-field.php:94
+msgid "Fonts"
+msgstr ""
+
 #: includes/trait-wp-swiper-admin-fields.php:22
 msgid "Desktop"
 msgstr ""
@@ -3100,56 +2905,19 @@ msgid "Mobile (below 768px)"
 msgstr ""
 
 #: includes/trait-wp-swiper-admin-fields.php:36
-#: includes/trait-wp-swiper-admin-fields.php:400
+#: includes/trait-wp-swiper-admin-fields.php:269
 msgid "Device"
 msgstr ""
 
 #: includes/trait-wp-swiper-admin-fields.php:162
-#: includes/trait-wp-swiper-admin-fields.php:461
-#: includes/trait-wp-swiper-admin-fields.php:566
+#: includes/trait-wp-swiper-admin-responsive.php:89
+#: includes/trait-wp-swiper-admin-responsive.php:209
 msgid "Inherit"
 msgstr ""
 
 #. translators: %s: a Style's name.
 #: includes/trait-wp-swiper-admin-fields.php:171
 msgid "%s (coming soon)"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-fields.php:300
-msgid "Only users who may post any HTML can change it."
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-fields.php:310
-#: includes/trait-wp-swiper-admin-fields.php:311
-msgid "Fonts"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-fields.php:532
-msgid "Reset"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-fields.php:604
-msgid "The corners are set together: click to set each on its own"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-fields.php:604
-msgid "Each corner on its own: click to set them together"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-fields.php:605
-msgid "The sides are set together: click to set each on its own"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-fields.php:605
-msgid "Each side on its own: click to set them together"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-fields.php:652
-msgid "Top left radius (px)"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-fields.php:652
-msgid "Top border width (px)"
 msgstr ""
 
 #. translators: %s: title of the slider cloned.
@@ -3174,95 +2942,295 @@ msgstr ""
 msgid "Slider cloned as a draft:"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:21
-msgid "Drag slides to reorder. “Edit”: a slide’s caption, description and link, all optional; a video slide has no link, its poster image is set on the Video page of the settings."
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-slides.php:36
-msgid "No slides yet."
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-slides.php:41
-msgid "Add images or videos"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-slides.php:45
-msgid "YouTube or Vimeo link"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-slides.php:46
-msgid "Add video link"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-slides.php:48
-msgid "That is not a YouTube or Vimeo video link."
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-slides.php:69
-#: includes/trait-wp-swiper-admin-slides.php:87
+#: includes/trait-wp-swiper-admin-modals.php:29
+#: includes/trait-wp-swiper-admin-modals.php:47
 msgid "Slide info"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:73
+#: includes/trait-wp-swiper-admin-modals.php:33
 msgid "Replace photo"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:84
-#: includes/trait-wp-swiper-admin-slides.php:116
-#: includes/trait-wp-swiper-admin-slides.php:280
+#: includes/trait-wp-swiper-admin-modals.php:44
+#: includes/trait-wp-swiper-admin-modals.php:91
+#: includes/trait-wp-swiper-admin-slides.php:202
 msgid "Link"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:117
-msgid "A click on the image opens it. A slider with links has no lightbox."
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-slides.php:121
-msgid "Open in a new tab"
-msgstr ""
-
-#: includes/trait-wp-swiper-admin-slides.php:127
-#: includes/trait-wp-swiper-admin-slides.php:161
+#: includes/trait-wp-swiper-admin-modals.php:57
+#: includes/trait-wp-swiper-admin-modals.php:135
 msgid "Apply"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:143
+#: includes/trait-wp-swiper-admin-modals.php:92
+msgid "A click on the image opens it. A slider with links has no lightbox."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-modals.php:96
+msgid "Open in a new tab"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-modals.php:117
 msgid "Click the part of the image to keep in view when the slider crops it (Image fit \"Cover\"). It applies on every device, over the slider's Image position."
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:145
+#: includes/trait-wp-swiper-admin-modals.php:119
 msgid "Point kept in view"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:159
+#: includes/trait-wp-swiper-admin-modals.php:133
 msgid "Use the slider's position"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:249
+#: includes/trait-wp-swiper-admin-responsive.php:168
+msgid "Reset"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-responsive.php:243
+msgid "The corners are set together: click to set each on its own"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-responsive.php:243
+msgid "Each corner on its own: click to set them together"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-responsive.php:244
+msgid "The sides are set together: click to set each on its own"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-responsive.php:244
+msgid "Each side on its own: click to set them together"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-responsive.php:291
+msgid "Top left radius (px)"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-responsive.php:291
+msgid "Top border width (px)"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:61
+msgid "Advanced"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:82
+msgid "Want to see more effects?"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:83
+msgid "Swiper demos"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:84
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:130
+msgid "With the Thumbnails effect the thumbnails switch the slides: pagination and keyboard control are not used, and the arrows sit on the strip of thumbnails."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:135
+msgid "Add a caption to a slide to use these settings."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:136
+msgid "Captions are not shown when the slider is used as a background."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:141
+msgid "Add a description to a slide (“Edit”) to use these settings."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:142
+msgid "Descriptions are not shown with a vertical slider, Continuous scroll, the Collage effect or when the slider is used as a background."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:148
+msgid "Posters"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:149
+msgid "Poster images"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-settings.php:150
+msgid "Shown before a video plays and as its thumbnail. Without one: the video’s featured image in the media library, else its first frame."
+msgstr ""
+
+#. translators: %s: effect name, as in the Effect list (Slide, Collage…).
+#: includes/trait-wp-swiper-admin-settings.php:174
+msgid "What %s can do"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-slides.php:27
+msgid "Drag slides to reorder. “Edit”: a slide’s caption, description and link, all optional; a video slide has no link, its poster image is set on the Video page of the settings."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-slides.php:42
+msgid "No slides yet."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-slides.php:47
+msgid "Add images or videos"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-slides.php:51
+msgid "YouTube or Vimeo link"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-slides.php:52
+msgid "Add video link"
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-slides.php:54
+msgid "That is not a YouTube or Vimeo video link."
+msgstr ""
+
+#: includes/trait-wp-swiper-admin-slides.php:101
 msgid "Clone slide"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:253
+#: includes/trait-wp-swiper-admin-slides.php:105
 msgid "Remove slide"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:275
+#: includes/trait-wp-swiper-admin-slides.php:197
 msgid "Edit"
 msgstr ""
 
-#: includes/trait-wp-swiper-admin-slides.php:281
+#: includes/trait-wp-swiper-admin-slides.php:203
 msgid "Position"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-assets.php:138
+#: includes/trait-wp-swiper-art-render.php:31
+msgid "WP Swiper: the Art effect shows images only; this slider has none."
+msgstr ""
+
+#: includes/trait-wp-swiper-art-render.php:40
+msgid "WP Swiper: upload an SVG file for the SVG shape style (Layout, Art)."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:35
+msgid "Slider preview"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:53
+msgid "Preview"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:55
+msgid "Turn the tablet or phone sideways"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:59
+msgid "Dark screen"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:64
+msgid "Screen"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:65
+msgid "Screen width (px)"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:67
+msgid "Screen height (px)"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:72
+msgid "Developer mode: the boxes of the slides and images and the empty space around them, with their sizes"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:72
+msgid "Developer mode"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:76
+msgid "Undo and redo changes"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:77
+msgid "Undo (Ctrl+Z)"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:77
+msgid "Undo"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:80
+msgid "Redo (Ctrl+Shift+Z)"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:80
+msgid "Redo"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:88
+msgid "Update"
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:123
+#: includes/trait-wp-swiper-preview-panel.php:133
+msgid "Drag a photo onto another to swap them."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:128
+msgid "Drag the content onto a photo to move it there."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:138
+msgid "Drag the edge of the middle circle or square to resize it."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:143
+msgid "Shapes: drag across cells to join them, click a shape for its corners: drag a dot to round them all, or click a dot (red) and drag it for that corner alone. Photos: drag a photo onto another to swap them."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:157
+msgid "Drag a line between photos to resize them."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:162
+msgid "Drag the outer edge of a photo to resize it."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:167
+msgid "Drop a photo on a dashed frame to move it to the end of that arm."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:172
+#: includes/trait-wp-swiper-preview-panel.php:187
+msgid "Click × on a photo to take its place out of the collage on this device; the slide stays."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:177
+msgid "Drag a photo anywhere: it stops a Gap away from the others and snaps to their edges. Drop it on another photo to swap the two."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:182
+#: includes/trait-wp-swiper-preview-panel.php:197
+msgid "Drag a corner or an edge of a photo to resize it."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:192
+msgid "Drag a photo anywhere, over the others too: the photo moved goes on top. It snaps to their edges."
+msgstr ""
+
+#: includes/trait-wp-swiper-preview-panel.php:202
+msgid "Click the arrow on a photo to send it under the others, × to take its place out of the collage on this device; the slide stays."
+msgstr ""
+
+#: includes/trait-wp-swiper-render-assets.php:163
 msgid "Image viewer"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-assets.php:140
+#: includes/trait-wp-swiper-render-assets.php:165
 msgid "Previous image"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-assets.php:141
+#: includes/trait-wp-swiper-render-assets.php:166
 msgid "Next image"
 msgstr ""
 
@@ -3275,6 +3243,36 @@ msgstr ""
 #: includes/trait-wp-swiper-render-media.php:73
 msgid "Play video"
 msgstr ""
+
+#: includes/trait-wp-swiper-render-prepare.php:160
+msgid "WP Swiper: this slider is set to be a background, but has no parent block class (Background)."
+msgstr ""
+
+#. translators: %s: CSS class name(s).
+#: includes/trait-wp-swiper-render-prepare.php:162
+msgid "WP Swiper: no block with the class “%s” around this slider, so it is not a background. Give that class to its row or column."
+msgstr ""
+
+#. translators: %d: number of shapes.
+#: includes/trait-wp-swiper-svg-shape-windows.php:79
+msgid "%d shape"
+msgid_plural "%d shapes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of objects left out.
+#: includes/trait-wp-swiper-svg-shape-windows.php:82
+msgid "%d object left out (no fill, hidden or text)"
+msgid_plural "%d objects left out (no fill, hidden or text)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of shapes left out, 2: the most shapes kept.
+#: includes/trait-wp-swiper-svg-shape-windows.php:86
+msgid "%1$d more left out: at most %2$d shapes"
+msgid_plural "%1$d more left out: at most %2$d shapes"
+msgstr[0] ""
+msgstr[1] ""
 
 #: wp-swiper.php:67
 msgid "Sliders"
