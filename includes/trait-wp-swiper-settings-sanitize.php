@@ -108,7 +108,7 @@ trait WP_Swiper_Settings_Sanitize {
 
 	/**
 	 * A field's value as stored, for the plain types: a box, numbers, a
-	 * choice, colors, a description, proportions, classes, a line of text.
+	 * choice, colors, proportions, classes, a line of text.
 	 * Other types: nothing (sanitize_coded_value()).
 	 *
 	 * @param string     $key   Storage key.
@@ -158,10 +158,6 @@ trait WP_Swiper_Settings_Sanitize {
 				$clean[ $key ] = '' !== $color ? $color : $field['default'];
 				break;
 
-			case 'editor': // Text from WordPress's editor: a description's markup (links too).
-				$clean[ $key ] = self::sanitize_description( (string) $value );
-				break;
-
 			case 'ratio': // Proportions, "4x3".
 				$ratio         = self::normalize_ratio( (string) $value );
 				$clean[ $key ] = '' !== $ratio ? $ratio : $field['default'];
@@ -179,9 +175,10 @@ trait WP_Swiper_Settings_Sanitize {
 	}
 
 	/**
-	 * A field's value as stored, for the types with their own format: a font,
-	 * an id, Custom CSS, the shuffle, orders and sizes of the collage, an
-	 * image, Art's shapes and the gradient. Other types: nothing
+	 * A field's value as stored, for the types with their own format: a
+	 * description, a font, an id, Custom CSS, the shuffle, orders and sizes
+	 * of the collage, an image, Art's shapes and the gradient. Other types:
+	 * nothing
 	 * (sanitize_plain_value()).
 	 *
 	 * @param string     $key   Storage key.
@@ -191,6 +188,10 @@ trait WP_Swiper_Settings_Sanitize {
 	 */
 	private static function sanitize_coded_value( $key, $field, $value, &$clean ) {
 		switch ( $field['type'] ) {
+			case 'editor': // Text from WordPress's editor: a description's markup (links too).
+				$clean[ $key ] = self::sanitize_description( (string) $value );
+				break;
+
 			case 'font': // A font family as typed (it goes into CSS: WP_Swiper_Fonts::sanitize()).
 				$clean[ $key ] = WP_Swiper_Fonts::sanitize( null === $value ? $field['default'] : (string) $value );
 				break;
