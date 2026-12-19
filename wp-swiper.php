@@ -3,7 +3,7 @@
  * Plugin Name:       WP Swiper
  * Plugin URI:        https://github.com/Andrusi4ka/wp-swiper
  * Description:       Image sliders powered by Swiper. Build a slider from the media library, pick an effect and insert it with a shortcode or the WPBakery element.
- * Version:           3.11.0
+ * Version:           3.11.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WP_SWIPER_VERSION', '3.11.0' );
+define( 'WP_SWIPER_VERSION', '3.11.1' );
 define( 'WP_SWIPER_REPOSITORY', 'https://github.com/Andrusi4ka/wp-swiper/' );
 define( 'WP_SWIPER_SWIPER_VERSION', '11.2.10' );
 define( 'WP_SWIPER_FILE', __FILE__ );
@@ -127,6 +127,9 @@ function wp_swiper_is_working_copy() {
  * Updates from GitHub: a new release (tag "vX.Y.Z" with the wp-swiper.zip
  * built by .github/workflows/release.yml) shows up under Plugins like any
  * other update. Not for a git working copy (wp_swiper_is_working_copy()).
+ * The site reads the release's update.json (.github/update-json.php), a plain
+ * file: GitHub's API allows 60 requests an hour from one server, too few for
+ * many sites with many plugins on it ("HTTP status code: 403").
  */
 function wp_swiper_updates() {
 	$library = WP_SWIPER_DIR . 'vendor/plugin-update-checker/plugin-update-checker.php';
@@ -136,9 +139,9 @@ function wp_swiper_updates() {
 	}
 	require_once $library;
 
-	$checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( WP_SWIPER_REPOSITORY, WP_SWIPER_FILE, 'wp-swiper' );
-	// The release's zip, which holds just the plugin (not the repository's dev files).
-	$checker->getVcsApi()->enableReleaseAssets( '/wp-swiper\.zip($|[?&#])/i' );
+	$checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( WP_SWIPER_REPOSITORY . 'releases/latest/download/update.json', WP_SWIPER_FILE, 'wp-swiper' );
+	// A file takes no questions: nothing about the site (its versions, its language) goes with the request.
+	$checker->addQueryArgFilter( '__return_empty_array' );
 }
 add_action( 'plugins_loaded', 'wp_swiper_updates' );
 

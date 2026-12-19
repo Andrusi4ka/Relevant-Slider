@@ -40,7 +40,7 @@ See [beacon/README.md](beacon/README.md).
    git tag v1.2.0
    git push origin main --tags
    ```
-3. The **Release** workflow (`.github/workflows/release.yml`) runs the tests first; once they pass it builds `wp-swiper.zip` and publishes a GitHub release for the tag. If they fail there is no release: fix, commit, then move the tag (`git tag -f v1.2.0`, `git push -f origin v1.2.0`).
+3. The **Release** workflow (`.github/workflows/release.yml`) runs the tests first; once they pass it builds `wp-swiper.zip` and `update.json` (`.github/update-json.php`) and publishes a GitHub release for the tag with both. The sites read `update.json` to see a new version, not GitHub's API, which allows only 60 requests an hour from one server. If they fail there is no release: fix, commit, then move the tag (`git tag -f v1.2.0`, `git push -f origin v1.2.0`).
 4. Sites with the plugin see the update under **Plugins** (WordPress checks every 12 hours; **Dashboard > Updates > Check again** checks at once).
 
 The tag must match the `Version:` header, without the `v`.

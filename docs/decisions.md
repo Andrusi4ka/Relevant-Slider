@@ -764,6 +764,18 @@
   Що надсилається — у `readme.txt` і `README.md`, «Reports to Relevant».
   Тести: `tests/test-beacon.php`.
 
+- **Оновлення через `update.json`, а не API GitHub** (2026-12-19, рішення
+  користувача): API без входу дає 60 запитів на годину з однієї IP, і на
+  сервері з кількома сайтами перевірка падала («HTTP status code: 403»).
+  Тепер кожен реліз має `update.json` поруч із zip, сайт читає
+  `releases/latest/download/update.json` (звичайний файл, без ліміту API);
+  бібліотека та сама (Plugin Update Checker, режим JSON). Файл створює
+  `.github/update-json.php` (парсер readme — з тієї ж бібліотеки), крок
+  «Build update.json» у `release.yml`. Про сайт у запиті нічого не
+  надсилається (`addQueryArgFilter`). Токен у плагін не вставляти:
+  репозиторій публічний. Сайти до 3.11.0 включно ще питають API. Тести:
+  `tests/test-updates.php`.
+
 ## Безпека (огляд 2026-10-30)
 
 - Стилі в текстах (підписи, описи, тексти Art): лише `TEXT_STYLES` —
