@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.12.0
+Stable tag: 3.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,7 +36,7 @@ Bundles [Swiper](https://swiperjs.com/) 11 (MIT) and [Plugin Update Checker](htt
 
 == Installation ==
 
-1. Download `wp-swiper.zip` from the latest release on https://github.com/Andrusi4ka/wp-swiper/releases.
+1. Download `wp-swiper.zip` from the latest release on https://github.com/Andrusi4ka/Relevant-Slider/releases.
 2. In WordPress go to Plugins > Add New > Upload Plugin and upload the zip, then activate it.
 3. Go to Relevant Slider > Add slider, add images, choose the settings and publish.
 4. Paste the shortcode shown in the slider's "Shortcode" box into a page, or add the "Relevant Slider" element in WPBakery.
@@ -66,6 +66,9 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.12.1 =
+* The plugin's page on GitHub has a new address, https://github.com/Andrusi4ka/Relevant-Slider; updates now come from there. Sliders, settings and shortcodes work as before; nothing to do after the update.
 
 = 3.12.0 =
 * WP Swiper is now called Relevant Slider: in the menu, under Plugins and in WPBakery. Only the name and the icon are new. Your sliders, their settings, the pages they are on and the [wp_swiper] shortcode stay as they are; nothing to do after the update.

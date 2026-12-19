@@ -35,7 +35,7 @@ class Test_WP_Swiper_Beacon extends WP_Swiper_TestCase {
 
 	public function test_the_plugin_is_reported_with_its_centre() {
 		$plugin = Relevant_Beacon_Loader::plugins()['wp-swiper'];
-		$this->assertSame( array( 'Relevant Slider', WP_Swiper_Roles::EDIT, 'Andrusi4ka/wp-swiper' ), array( $plugin['name'], $plugin['capability'], $plugin['repository'] ) );
+		$this->assertSame( array( 'Relevant Slider', WP_Swiper_Roles::EDIT, 'Andrusi4ka/Relevant-Slider' ), array( $plugin['name'], $plugin['capability'], $plugin['repository'] ) );
 		$this->assertSame( WP_SWIPER_VERSION, Relevant_Beacon_Hooks::version( $plugin['file'] ) );
 		$config = require WP_SWIPER_DIR . 'beacon/config.php';
 		$this->assertSame( 32, strlen( base64_decode( $config['public_key'], true ) ) );

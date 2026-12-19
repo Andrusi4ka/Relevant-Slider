@@ -2,7 +2,7 @@
 
 # Relevant Slider
 
-Formerly WP Swiper: the folder, the shortcode and the repository keep that name.
+Formerly WP Swiper: the folder, the shortcode and the zip keep that name.
 
 Image sliders for WordPress powered by [Swiper](https://swiperjs.com/): build a slider from the media library, pick an effect and insert it with a shortcode or the WPBakery element.
 
@@ -24,7 +24,7 @@ Requires WordPress 6.0+ and PHP 7.4+.
 
 ## Install
 
-Download `wp-swiper.zip` from the [latest release](https://github.com/Andrusi4ka/wp-swiper/releases/latest) and upload it under **Plugins > Add New > Upload Plugin**. Newer releases then show up as regular plugin updates.
+Download `wp-swiper.zip` from the [latest release](https://github.com/Andrusi4ka/Relevant-Slider/releases/latest) and upload it under **Plugins > Add New > Upload Plugin**. Newer releases then show up as regular plugin updates.
 
 Use it with `[wp_swiper id="123"]` (the id is shown on the slider's edit screen) or the **Relevant Slider** element in WPBakery.
 
