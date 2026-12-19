@@ -195,7 +195,7 @@ class WP_Swiper_Whats_New {
 		printf(
 			'<div class="notice notice-info is-dismissible wp-swiper-news-notice"><p>%s <button type="button" class="button-link wp-swiper-news-open">%s</button></p></div>',
 			/* translators: %s: plugin version. */
-			esc_html( sprintf( __( 'WP Swiper has been updated to %s.', 'wp-swiper' ), WP_SWIPER_VERSION ) ),
+			esc_html( sprintf( __( 'Relevant Slider has been updated to %s.', 'wp-swiper' ), WP_SWIPER_VERSION ) ),
 			esc_html__( 'See what\'s new', 'wp-swiper' )
 		);
 	}
@@ -213,7 +213,7 @@ class WP_Swiper_Whats_New {
 					<h2 class="wp-swiper-news__title" id="wp-swiper-news-title">
 						<?php
 						/* translators: %s: plugin version. */
-						echo esc_html( sprintf( __( 'What\'s new in WP Swiper %s', 'wp-swiper' ), WP_SWIPER_VERSION ) );
+						echo esc_html( sprintf( __( 'What\'s new in Relevant Slider %s', 'wp-swiper' ), WP_SWIPER_VERSION ) );
 						?>
 					</h2>
 					<button type="button" class="wp-swiper-news__close" aria-label="<?php esc_attr_e( 'Close', 'wp-swiper' ); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>

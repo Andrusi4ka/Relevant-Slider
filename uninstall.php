@@ -38,7 +38,7 @@ require_once __DIR__ . '/beacon/load.php';
 		// The stylesheets remembered for <head> per page (WP_Swiper_Render::remember_late_styles()).
 		delete_option( 'wp_swiper_late_styles' );
 
-		// What each role may do (WP Swiper → Settings); the roles themselves were never changed.
+		// What each role may do (Relevant Slider → Settings); the roles themselves were never changed.
 		delete_option( 'wp_swiper_roles' );
 
 		// YouTube / Vimeo videos' size, thumbnail and title (WP_Swiper_Settings::embed_meta()),

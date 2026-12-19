@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       WP Swiper
+ * Plugin Name:       Relevant Slider
  * Plugin URI:        https://github.com/Andrusi4ka/wp-swiper
  * Description:       Image sliders powered by Swiper. Build a slider from the media library, pick an effect and insert it with a shortcode or the WPBakery element.
- * Version:           3.11.1
+ * Version:           3.12.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -17,6 +17,10 @@
  * @package WP_Swiper
  */
 
+// Until 3.12.0 its name was WP Swiper. Only the name people see changed: the
+// folder, the shortcode, the post type, the options and the CSS classes keep
+// "wp-swiper", or sites would lose their updates and sliders.
+
 // "Update URI": wordpress.org has another plugin in a "wp-swiper" folder;
 // without it WordPress would offer that one as an update. Updates come from
 // this plugin's GitHub releases instead (wp_swiper_updates()).
@@ -25,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WP_SWIPER_VERSION', '3.11.1' );
+define( 'WP_SWIPER_VERSION', '3.12.0' );
 define( 'WP_SWIPER_REPOSITORY', 'https://github.com/Andrusi4ka/wp-swiper/' );
 define( 'WP_SWIPER_SWIPER_VERSION', '11.2.10' );
 define( 'WP_SWIPER_FILE', __FILE__ );
@@ -67,7 +71,7 @@ function wp_swiper_register_post_type() {
 			'labels'          => array(
 				'name'               => __( 'Sliders', 'wp-swiper' ),
 				'singular_name'      => __( 'Slider', 'wp-swiper' ),
-				'menu_name'          => __( 'WP Swiper', 'wp-swiper' ),
+				'menu_name'          => __( 'Relevant Slider', 'wp-swiper' ),
 				'add_new'            => __( 'Add slider', 'wp-swiper' ),
 				'add_new_item'       => __( 'Add new slider', 'wp-swiper' ),
 				'edit_item'          => __( 'Edit slider', 'wp-swiper' ),
@@ -85,7 +89,7 @@ function wp_swiper_register_post_type() {
 			'menu_icon'       => 'data:image/svg+xml;base64,' . base64_encode( file_get_contents( WP_SWIPER_DIR . 'assets/images/menu-icon.svg' ) ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
 			'supports'        => array( 'title' ),
 			'capability_type' => 'post',
-			// The plugin's own capabilities (WP Swiper → Settings, per role;
+			// The plugin's own capabilities (Relevant Slider → Settings, per role;
 			// Administrators always): editing one, deleting it… mapped to these
 			// by WordPress. Any slider, whoever made it.
 			'capabilities'    => array_merge(
@@ -154,4 +158,4 @@ WP_Swiper_Art::init();
 WP_Swiper_Roles::init();
 
 // Reports to Relevant (beacon/README.md): never on the site's own pages.
-Relevant_Beacon_Loader::plugin( 'wp-swiper', __FILE__, 'WP Swiper', WP_Swiper_Roles::EDIT, 'Andrusi4ka/wp-swiper' );
+Relevant_Beacon_Loader::plugin( 'wp-swiper', __FILE__, 'Relevant Slider', WP_Swiper_Roles::EDIT, 'Andrusi4ka/wp-swiper' );

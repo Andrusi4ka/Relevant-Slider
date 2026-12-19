@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Swiper 3.11.1\n"
+"Project-Id-Version: Relevant Slider 3.12.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-swiper-main\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,8 +17,8 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wp-swiper.php
 #: includes/class-wp-swiper-wpbakery.php:59
-#: wp-swiper.php:70
-msgid "WP Swiper"
+#: wp-swiper.php:74
+msgid "Relevant Slider"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -768,7 +768,7 @@ msgid "Save the slider to get its shortcode."
 msgstr ""
 
 #: includes/class-wp-swiper-admin.php:88
-msgid "Paste it into any page, or use the “WP Swiper” element in WPBakery."
+msgid "Paste it into any page, or use the “Relevant Slider” element in WPBakery."
 msgstr ""
 
 #: includes/class-wp-swiper-art.php:115
@@ -896,15 +896,15 @@ msgid "The preview is not available any more: reload the page."
 msgstr ""
 
 #: includes/class-wp-swiper-render.php:119
-msgid "WP Swiper: slider not found or not published."
+msgid "Relevant Slider: slider not found or not published."
 msgstr ""
 
 #: includes/class-wp-swiper-render.php:142
-msgid "WP Swiper: this slider has no slides yet."
+msgid "Relevant Slider: this slider has no slides yet."
 msgstr ""
 
 #: includes/class-wp-swiper-render.php:154
-msgid "WP Swiper: Lanes show photos only, and this slider has none."
+msgid "Relevant Slider: Lanes show photos only, and this slider has none."
 msgstr ""
 
 #: includes/class-wp-swiper-render.php:277
@@ -927,7 +927,7 @@ msgid "Edit sliders"
 msgstr ""
 
 #: includes/class-wp-swiper-roles.php:52
-msgid "WP Swiper in the menu: open any slider, change it and its preview."
+msgid "Relevant Slider in the menu: open any slider, change it and its preview."
 msgstr ""
 
 #: includes/class-wp-swiper-roles.php:53
@@ -957,7 +957,7 @@ msgstr ""
 
 #: includes/class-wp-swiper-roles.php:181
 #: includes/class-wp-swiper-roles.php:216
-msgid "WP Swiper settings"
+msgid "Relevant Slider settings"
 msgstr ""
 
 #: includes/class-wp-swiper-roles.php:182
@@ -1033,7 +1033,7 @@ msgstr ""
 
 #. translators: %s: plugin version.
 #: includes/class-wp-swiper-whats-new.php:198
-msgid "WP Swiper has been updated to %s."
+msgid "Relevant Slider has been updated to %s."
 msgstr ""
 
 #: includes/class-wp-swiper-whats-new.php:199
@@ -1042,7 +1042,7 @@ msgstr ""
 
 #. translators: %s: plugin version.
 #: includes/class-wp-swiper-whats-new.php:216
-msgid "What's new in WP Swiper %s"
+msgid "What's new in Relevant Slider %s"
 msgstr ""
 
 #: includes/class-wp-swiper-whats-new.php:219
@@ -1065,11 +1065,11 @@ msgid "Content"
 msgstr ""
 
 #: includes/class-wp-swiper-wpbakery.php:66
-msgid "Image slider created in WP Swiper"
+msgid "Image slider created in Relevant Slider"
 msgstr ""
 
 #: includes/class-wp-swiper-wpbakery.php:70
-#: wp-swiper.php:69
+#: wp-swiper.php:73
 msgid "Slider"
 msgstr ""
 
@@ -1079,12 +1079,12 @@ msgid "Create and edit sliders under %s."
 msgstr ""
 
 #: includes/class-wp-swiper-wpbakery.php:112
-#: wp-swiper.php:71
+#: wp-swiper.php:75
 msgid "Add slider"
 msgstr ""
 
 #: includes/class-wp-swiper-wpbakery.php:125
-#: wp-swiper.php:73
+#: wp-swiper.php:77
 msgid "Edit slider"
 msgstr ""
 
@@ -3104,11 +3104,11 @@ msgid "Position"
 msgstr ""
 
 #: includes/trait-wp-swiper-art-render.php:31
-msgid "WP Swiper: the Art effect shows images only; this slider has none."
+msgid "Relevant Slider: the Art effect shows images only; this slider has none."
 msgstr ""
 
 #: includes/trait-wp-swiper-art-render.php:40
-msgid "WP Swiper: upload an SVG file for the SVG shape style (Layout, Art)."
+msgid "Relevant Slider: upload an SVG file for the SVG shape style (Layout, Art)."
 msgstr ""
 
 #: includes/trait-wp-swiper-preview-panel.php:35
@@ -3245,12 +3245,12 @@ msgid "Play video"
 msgstr ""
 
 #: includes/trait-wp-swiper-render-prepare.php:160
-msgid "WP Swiper: this slider is set to be a background, but has no parent block class (Background)."
+msgid "Relevant Slider: this slider is set to be a background, but has no parent block class (Background)."
 msgstr ""
 
 #. translators: %s: CSS class name(s).
 #: includes/trait-wp-swiper-render-prepare.php:162
-msgid "WP Swiper: no block with the class “%s” around this slider, so it is not a background. Give that class to its row or column."
+msgid "Relevant Slider: no block with the class “%s” around this slider, so it is not a background. Give that class to its row or column."
 msgstr ""
 
 #. translators: %d: number of shapes.
@@ -3274,30 +3274,30 @@ msgid_plural "%1$d more left out: at most %2$d shapes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-swiper.php:68
+#: wp-swiper.php:72
 msgid "Sliders"
 msgstr ""
 
-#: wp-swiper.php:72
+#: wp-swiper.php:76
 msgid "Add new slider"
 msgstr ""
 
-#: wp-swiper.php:74
+#: wp-swiper.php:78
 msgid "New slider"
 msgstr ""
 
-#: wp-swiper.php:75
+#: wp-swiper.php:79
 msgid "All sliders"
 msgstr ""
 
-#: wp-swiper.php:76
+#: wp-swiper.php:80
 msgid "Search sliders"
 msgstr ""
 
-#: wp-swiper.php:77
+#: wp-swiper.php:81
 msgid "No sliders found."
 msgstr ""
 
-#: wp-swiper.php:78
+#: wp-swiper.php:82
 msgid "No sliders found in Trash."
 msgstr ""

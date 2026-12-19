@@ -34,7 +34,7 @@ class Test_WP_Swiper_Palette extends WP_Swiper_TestCase {
 	}
 
 	public function test_no_settings_page_for_the_palette() {
-		// WP Swiper → Settings is the roles' page now (WP_Swiper_Roles,
+		// Relevant Slider → Settings is the roles' page now (WP_Swiper_Roles,
 		// 2026-11-10): no palette of its own there.
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		ob_start();

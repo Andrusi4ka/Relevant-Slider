@@ -58,7 +58,7 @@ class Test_WP_Swiper_Updates extends WP_Swiper_TestCase {
 		$this->assertTrue( class_exists( self::FACTORY, false ) );
 		$info = apply_filters( 'plugins_api', false, 'plugin_information', (object) array( 'slug' => 'wp-swiper' ) );
 		$this->assertSame( array( 'https://github.com/Andrusi4ka/wp-swiper/releases/latest/download/update.json' ), $asked, 'not the API, and nothing about the site' );
-		$this->assertSame( array( 'WP Swiper', '99.0.0', $file['download_url'] ), array( $info->name, $info->version, $info->download_link ) );
+		$this->assertSame( array( 'Relevant Slider', '99.0.0', $file['download_url'] ), array( $info->name, $info->version, $info->download_link ) );
 	}
 
 	/**
@@ -72,7 +72,7 @@ class Test_WP_Swiper_Updates extends WP_Swiper_TestCase {
 
 	public function test_the_file_tells_what_wordpress_needs() {
 		$file = $this->update_json();
-		$this->assertSame( array( 'WP Swiper', WP_SWIPER_VERSION, 'Relevant AS' ), array( $file['name'], $file['version'], $file['author'] ) );
+		$this->assertSame( array( 'Relevant Slider', WP_SWIPER_VERSION, 'Relevant AS' ), array( $file['name'], $file['version'], $file['author'] ) );
 		$this->assertSame( 'https://github.com/Andrusi4ka/wp-swiper/releases/download/v' . WP_SWIPER_VERSION . '/wp-swiper.zip', $file['download_url'] );
 		$readme = get_file_data( WP_SWIPER_DIR . 'readme.txt', array( 'requires' => 'Requires at least', 'tested' => 'Tested up to', 'requires_php' => 'Requires PHP' ) );
 		$this->assertSame( $readme, array_intersect_key( $file, $readme ) );

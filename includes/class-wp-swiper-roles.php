@@ -1,6 +1,6 @@
 <?php
 /**
- * WP Swiper → Settings (under "Add slider"): what each role may do with the
+ * Relevant Slider → Settings (under "Add slider"): what each role may do with the
  * sliders, as checkboxes per action (the user's choice, 2026-11-10). Roles
  * that manage the site (manage_options: Administrators) always may do all of
  * it, and only they open this page. Unset, WP Swiper is theirs only, as it
@@ -49,7 +49,7 @@ class WP_Swiper_Roles {
 	 */
 	public static function actions() {
 		return array(
-			'edit'     => array( self::EDIT, __( 'Edit sliders', 'wp-swiper' ), __( 'WP Swiper in the menu: open any slider, change it and its preview.', 'wp-swiper' ) ),
+			'edit'     => array( self::EDIT, __( 'Edit sliders', 'wp-swiper' ), __( 'Relevant Slider in the menu: open any slider, change it and its preview.', 'wp-swiper' ) ),
 			'create'   => array( self::CREATE, __( 'Add and clone', 'wp-swiper' ), __( 'New sliders and copies of them. With Edit sliders only.', 'wp-swiper' ) ),
 			'delete'   => array( self::DELETE, __( 'Delete', 'wp-swiper' ), __( 'Sliders to the Trash and for good. With Edit sliders only.', 'wp-swiper' ) ),
 			'wpbakery' => array( self::WPBAKERY, __( 'WPBakery element', 'wp-swiper' ), __( 'Put a slider on a page with the WPBakery element (the sliders to choose from). With Edit sliders only. Pages show the sliders to everyone anyway.', 'wp-swiper' ) ),
@@ -173,12 +173,12 @@ class WP_Swiper_Roles {
 	}
 
 	/**
-	 * WP Swiper → Settings, right under "Add slider"; site managers only.
+	 * Relevant Slider → Settings, right under "Add slider"; site managers only.
 	 */
 	public static function menu() {
 		add_submenu_page(
 			'edit.php?post_type=' . WP_Swiper_Settings::POST_TYPE,
-			__( 'WP Swiper settings', 'wp-swiper' ),
+			__( 'Relevant Slider settings', 'wp-swiper' ),
 			__( 'Settings', 'wp-swiper' ),
 			WP_Swiper_Settings::CAPABILITY,
 			self::PAGE,
@@ -213,7 +213,7 @@ class WP_Swiper_Roles {
 		$rights  = self::rights();
 		?>
 		<div class="wrap wp-swiper-roles">
-			<h1><?php esc_html_e( 'WP Swiper settings', 'wp-swiper' ); ?></h1>
+			<h1><?php esc_html_e( 'Relevant Slider settings', 'wp-swiper' ); ?></h1>
 			<?php settings_errors(); ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( self::GROUP ); ?>

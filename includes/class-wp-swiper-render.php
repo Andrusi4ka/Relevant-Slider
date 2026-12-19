@@ -116,7 +116,7 @@ class WP_Swiper_Render {
 
 		if ( ! $post || WP_Swiper_Settings::POST_TYPE !== $post->post_type || 'publish' !== $post->post_status ) {
 			return current_user_can( WP_Swiper_Roles::EDIT )
-				? '<p class="wp-swiper-notice">' . esc_html__( 'WP Swiper: slider not found or not published.', 'wp-swiper' ) . '</p>'
+				? '<p class="wp-swiper-notice">' . esc_html__( 'Relevant Slider: slider not found or not published.', 'wp-swiper' ) . '</p>'
 				: '';
 		}
 
@@ -139,7 +139,7 @@ class WP_Swiper_Render {
 		$slides   = self::shown_slides( $slides );
 
 		if ( ! $slides ) {
-			return self::editor_notice( __( 'WP Swiper: this slider has no slides yet.', 'wp-swiper' ) );
+			return self::editor_notice( __( 'Relevant Slider: this slider has no slides yet.', 'wp-swiper' ) );
 		}
 
 		// Art: drawn by its own class, with its own settings and assets only.
@@ -151,7 +151,7 @@ class WP_Swiper_Render {
 		if ( WP_Swiper_Settings::is_lanes( $settings ) ) {
 			$slides = self::photos_only( $slides );
 			if ( ! $slides ) {
-				return self::editor_notice( __( 'WP Swiper: Lanes show photos only, and this slider has none.', 'wp-swiper' ) );
+				return self::editor_notice( __( 'Relevant Slider: Lanes show photos only, and this slider has none.', 'wp-swiper' ) );
 			}
 		}
 

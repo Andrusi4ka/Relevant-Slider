@@ -85,7 +85,7 @@ class WP_Swiper_Admin {
 			return;
 		}
 		self::render_shortcode_input( $post->ID );
-		echo '<p class="description">' . esc_html__( 'Paste it into any page, or use the “WP Swiper” element in WPBakery.', 'wp-swiper' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Paste it into any page, or use the “Relevant Slider” element in WPBakery.', 'wp-swiper' ) . '</p>';
 	}
 
 	private static function render_shortcode_input( $post_id ) {

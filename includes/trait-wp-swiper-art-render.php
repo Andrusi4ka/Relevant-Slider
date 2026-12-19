@@ -28,7 +28,7 @@ trait WP_Swiper_Art_Render {
 	public static function render( $post_id, $slides, $settings, $extra_class = '' ) {
 		$slides = self::photo_slides( $slides );
 		if ( ! $slides ) {
-			return WP_Swiper_Render::editor_notice( __( 'WP Swiper: the Art effect shows images only; this slider has none.', 'wp-swiper' ) );
+			return WP_Swiper_Render::editor_notice( __( 'Relevant Slider: the Art effect shows images only; this slider has none.', 'wp-swiper' ) );
 		}
 
 		self::enqueue_files( $settings );
@@ -37,7 +37,7 @@ trait WP_Swiper_Art_Render {
 		$art = self::context( $settings );
 		// SVG shape: no file yet (or no shapes in it), nothing to show.
 		if ( 'shape' === $art['style'] && ! $art['shape'] ) {
-			return WP_Swiper_Render::editor_notice( __( 'WP Swiper: upload an SVG file for the SVG shape style (Layout, Art).', 'wp-swiper' ) );
+			return WP_Swiper_Render::editor_notice( __( 'Relevant Slider: upload an SVG file for the SVG shape style (Layout, Art).', 'wp-swiper' ) );
 		}
 
 		$config = self::style_config( self::art_config( $settings, $slides, $art ), $settings, $art );

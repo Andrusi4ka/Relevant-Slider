@@ -1,6 +1,6 @@
 <?php
 /**
- * WP Swiper → Settings (WP_Swiper_Roles): what each role may do with the
+ * Relevant Slider → Settings (WP_Swiper_Roles): what each role may do with the
  * sliders, checkboxes per action. Administrators always all of it, they
  * alone open the page; unset, as before (administrators only). The rights
  * are given at run time, the roles themselves never changed.

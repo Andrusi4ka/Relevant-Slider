@@ -1,10 +1,12 @@
 <img src="docs/icon.svg" width="96" alt="" align="right">
 
-# WP Swiper
+# Relevant Slider
+
+Formerly WP Swiper: the folder, the shortcode and the repository keep that name.
 
 Image sliders for WordPress powered by [Swiper](https://swiperjs.com/): build a slider from the media library, pick an effect and insert it with a shortcode or the WPBakery element.
 
-![WP Swiper: the slider editor with its settings and preview](docs/screenshot.png)
+![Relevant Slider: the slider editor with its settings and preview](docs/screenshot.png)
 
 - **Effects:** Slide, Fade, Cube, Coverflow, Flip, Cards, Creative (Push, Zoom, Slide apart, Flip, Rotate, Door, Carousel), Thumbnails (a strip of thumbnails below, above, left or right of the slider, set per device, with arrows; also in the lightbox), Collage (the photos placed together: templates, grid, justified rows, masonry, random mosaic).
 - **Background:** a slider fills the row or column it is in (found by a class), behind its content, with an overlay.
@@ -24,7 +26,7 @@ Requires WordPress 6.0+ and PHP 7.4+.
 
 Download `wp-swiper.zip` from the [latest release](https://github.com/Andrusi4ka/wp-swiper/releases/latest) and upload it under **Plugins > Add New > Upload Plugin**. Newer releases then show up as regular plugin updates.
 
-Use it with `[wp_swiper id="123"]` (the id is shown on the slider's edit screen) or the **WP Swiper** element in WPBakery.
+Use it with `[wp_swiper id="123"]` (the id is shown on the slider's edit screen) or the **Relevant Slider** element in WPBakery.
 
 ## Reports to Relevant
 

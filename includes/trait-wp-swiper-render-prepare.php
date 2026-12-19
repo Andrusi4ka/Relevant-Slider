@@ -157,9 +157,9 @@ trait WP_Swiper_Render_Prepare {
 	public static function background_notice( $settings ) {
 		return '<p class="wp-swiper-notice" data-wp-swiper-bg-missing hidden>' . esc_html(
 			'' === $settings['background_class']
-				? __( 'WP Swiper: this slider is set to be a background, but has no parent block class (Background).', 'wp-swiper' )
+				? __( 'Relevant Slider: this slider is set to be a background, but has no parent block class (Background).', 'wp-swiper' )
 				/* translators: %s: CSS class name(s). */
-				: sprintf( __( 'WP Swiper: no block with the class “%s” around this slider, so it is not a background. Give that class to its row or column.', 'wp-swiper' ), $settings['background_class'] )
+				: sprintf( __( 'Relevant Slider: no block with the class “%s” around this slider, so it is not a background. Give that class to its row or column.', 'wp-swiper' ), $settings['background_class'] )
 		) . '</p>';
 	}
 }

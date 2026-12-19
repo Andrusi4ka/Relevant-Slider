@@ -21,7 +21,7 @@ class WP_Swiper_WPBakery {
 	}
 
 	public static function map() {
-		// Not an element at all for roles not given it (WP Swiper → Settings;
+		// Not an element at all for roles not given it (Relevant Slider → Settings;
 		// Administrators always). Pages
 		// still show the sliders: WPBakery keeps the shortcode's own handler.
 		if ( ! current_user_can( WP_Swiper_Roles::WPBAKERY ) ) {
@@ -56,14 +56,14 @@ class WP_Swiper_WPBakery {
 	 */
 	public static function settings() {
 		return array(
-			'name'        => __( 'WP Swiper', 'wp-swiper' ),
+			'name'        => __( 'Relevant Slider', 'wp-swiper' ),
 			'base'        => WP_Swiper_Render::SHORTCODE,
 			'icon'        => WP_SWIPER_URL . 'assets/images/wpbakery-icon.svg',
 			'category'    => self::category(),
 			// Last in the "Add element" list: WPBakery sorts by weight (default 0),
 			// then by mapping order, where a plugin's element comes first.
 			'weight'      => -100,
-			'description' => __( 'Image slider created in WP Swiper', 'wp-swiper' ),
+			'description' => __( 'Image slider created in Relevant Slider', 'wp-swiper' ),
 			'params'      => array(
 				array(
 					'type'        => 'dropdown',
@@ -74,7 +74,7 @@ class WP_Swiper_WPBakery {
 					'description' => sprintf(
 						/* translators: %s: link to the sliders screen */
 						__( 'Create and edit sliders under %s.', 'wp-swiper' ),
-						'<a href="' . esc_url( admin_url( 'edit.php?post_type=' . WP_Swiper_Settings::POST_TYPE ) ) . '" target="_blank">WP Swiper</a>'
+						'<a href="' . esc_url( admin_url( 'edit.php?post_type=' . WP_Swiper_Settings::POST_TYPE ) ) . '" target="_blank">Relevant Slider</a>'
 					),
 				),
 				// Opens the chosen slider's edit screen in a new tab (wpbakery.js keeps

@@ -1,10 +1,10 @@
-=== WP Swiper ===
+=== Relevant Slider ===
 Contributors: andrusi4ka
 Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.11.1
+Stable tag: 3.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Image sliders powered by Swiper: build a slider from the media library, pick an 
 
 == Description ==
 
-WP Swiper adds a "WP Swiper" menu (for administrators, and the roles they allow under WP Swiper → Settings) where you build image sliders from the media library and show them anywhere with `[wp_swiper id="123"]` or the "WP Swiper" WPBakery element.
+Relevant Slider adds a "Relevant Slider" menu (for administrators, and the roles they allow under Relevant Slider → Settings) where you build image sliders from the media library and show them anywhere with `[wp_swiper id="123"]` or the "Relevant Slider" WPBakery element.
 
 * Ten effects: Slide, Fade, Cube, Coverflow, Flip, Cards, Creative (Push, Zoom, Slide apart, Flip, Rotate, Door and Carousel styles), Thumbnails (one slide picked from a strip of thumbnails below, above, left or right of it, set per device, with arrows and its own proportions), Collage (the photos placed together by a template, a grid, justified rows, masonry, a random mosaic, scattered around a photo in the middle, placed freely or over one another, the others swapped in) and Art (the photos in shapes of their own: a ring around a circle, with an image or text in its opening, a grid with a circle, or the shapes of an SVG file a designer drew).
 * Image shadow, with its offsets, blur, spread and a colour with opacity, where the photos stand apart.
@@ -38,12 +38,16 @@ Bundles [Swiper](https://swiperjs.com/) 11 (MIT) and [Plugin Update Checker](htt
 
 1. Download `wp-swiper.zip` from the latest release on https://github.com/Andrusi4ka/wp-swiper/releases.
 2. In WordPress go to Plugins > Add New > Upload Plugin and upload the zip, then activate it.
-3. Go to WP Swiper > Add slider, add images, choose the settings and publish.
-4. Paste the shortcode shown in the slider's "Shortcode" box into a page, or add the "WP Swiper" element in WPBakery.
+3. Go to Relevant Slider > Add slider, add images, choose the settings and publish.
+4. Paste the shortcode shown in the slider's "Shortcode" box into a page, or add the "Relevant Slider" element in WPBakery.
 
 Later versions are offered under Plugins like any other update.
 
 == Frequently Asked Questions ==
+
+= Where is WP Swiper? =
+
+This is it, under a new name since 3.12.0. Sliders, settings and the `[wp_swiper]` shortcode are the same.
 
 = Where do updates come from? =
 
@@ -62,6 +66,9 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.12.0 =
+* WP Swiper is now called Relevant Slider: in the menu, under Plugins and in WPBakery. Only the name and the icon are new. Your sliders, their settings, the pages they are on and the [wp_swiper] shortcode stay as they are; nothing to do after the update.
 
 = 3.11.1 =
 * Updates: the site reads one small file of the latest release instead of asking GitHub's API, which allows few requests from one server. No more "Could not determine if updates are available" (HTTP status code: 403) where many sites or plugins share a server. This update itself may still meet it once: try again an hour later.

@@ -1,5 +1,5 @@
 /**
- * WP Swiper → Settings (class-wp-swiper-roles.php): a role's "Add and clone",
+ * Relevant Slider → Settings (class-wp-swiper-roles.php): a role's "Add and clone",
  * "Delete" and "WPBakery element" only with its "Edit sliders" (greyed and off without it, as
  * the saved settings keep them: WP_Swiper_Roles::sanitize()); a question
  * before leaving with changes not saved.

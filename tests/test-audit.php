@@ -191,7 +191,7 @@ class Test_WP_Swiper_Audit extends WP_Swiper_TestCase {
 
 		set_current_screen( 'dashboard' );
 		$html = $notice();
-		$this->assertStringContainsString( 'WP Swiper has been updated to ' . WP_SWIPER_VERSION, $html );
+		$this->assertStringContainsString( 'Relevant Slider has been updated to ' . WP_SWIPER_VERSION, $html );
 		$this->assertStringContainsString( 'wp-swiper-news-open', $html );
 
 		set_current_screen( 'edit-' . WP_Swiper_Settings::POST_TYPE );
@@ -209,7 +209,7 @@ class Test_WP_Swiper_Audit extends WP_Swiper_TestCase {
 		$html = ob_get_clean();
 
 		$this->assertStringContainsString( 'role="dialog"', $html );
-		$this->assertStringContainsString( "What&#039;s new in WP Swiper " . WP_SWIPER_VERSION, $html );
+		$this->assertStringContainsString( "What&#039;s new in Relevant Slider " . WP_SWIPER_VERSION, $html );
 		$entries = WP_Swiper_Whats_New::entries();
 		$this->assertNotEmpty( $entries );
 		// Several versions since 1.0.0: each its heading; every item, escaped.

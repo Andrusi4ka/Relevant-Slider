@@ -40,7 +40,7 @@ class WP_Swiper_Settings {
 
 	/**
 	 * Who always may do everything with WP Swiper and alone sets what the
-	 * other roles may (WP Swiper → Settings, WP_Swiper_Roles): those who
+	 * other roles may (Relevant Slider → Settings, WP_Swiper_Roles): those who
 	 * manage the site. A check of what a role was given is one of
 	 * WP_Swiper_Roles' capabilities (EDIT, CREATE, DELETE, WPBAKERY), or the
 	 * post type's own. Visitors see the sliders on the pages as ever.
