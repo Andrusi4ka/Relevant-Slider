@@ -753,6 +753,17 @@
     однієї парності — так і лишається (парність «за екраном» стрибала б).
   - Тести: `tests/test-custom-css.php`, `admin.spec.js` «Custom CSS».
 
+- **Маячок Plugin Monitor** (2026-12-19, прохання користувача): тека
+  `beacon/` 1.2.0, скопійована без змін із Success Screens; реєстрація — кінець
+  `wp-swiper.php` (`Relevant_Beacon_Loader::plugin()`, доступ рахується за
+  `WP_Swiper_Roles::EDIT`), прощання — `uninstall.php`. Центр бере опис і
+  автора з `wp-swiper.php`, вимоги й три останні версії — з `readme.txt`,
+  скріншоти — з `README.md` (тому він більше не `export-ignore`), а самі
+  картинки й іконку `docs/icon.svg` (копія `assets/images/wpbakery-icon.svg`)
+  браузер вантажить з GitHub за тегом релізу: `docs/` у zip не потрібна.
+  Що надсилається — у `readme.txt` і `README.md`, «Reports to Relevant».
+  Тести: `tests/test-beacon.php`.
+
 ## Безпека (огляд 2026-10-30)
 
 - Стилі в текстах (підписи, описи, тексти Art): лише `TEXT_STYLES` —

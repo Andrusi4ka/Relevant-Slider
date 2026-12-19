@@ -12,6 +12,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/beacon/load.php';
+
 // All in a function of its own: nothing left in the global scope.
 ( function () {
 	/**
@@ -42,6 +44,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 		// YouTube / Vimeo videos' size, thumbnail and title (WP_Swiper_Settings::embed_meta()),
 		// kept as transients: in the options table, or in an object cache, where they expire.
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_wp_swiper_oembed_' ) . '%', $wpdb->esc_like( '_transient_timeout_wp_swiper_oembed_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off cleanup.
+
+		// Tells the centre, and removes what the beacon stored (with the last of Relevant's plugins).
+		Relevant_Beacon_Loader::uninstall( 'wp-swiper' );
 	};
 
 	if ( is_multisite() ) {

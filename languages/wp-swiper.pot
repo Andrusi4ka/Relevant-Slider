@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Swiper 3.10.2\n"
+"Project-Id-Version: WP Swiper 3.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-swiper-main\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wp-swiper.php
 #: includes/class-wp-swiper-wpbakery.php:59
-#: wp-swiper.php:69
+#: wp-swiper.php:70
 msgid "WP Swiper"
 msgstr ""
 
@@ -1069,7 +1069,7 @@ msgid "Image slider created in WP Swiper"
 msgstr ""
 
 #: includes/class-wp-swiper-wpbakery.php:70
-#: wp-swiper.php:68
+#: wp-swiper.php:69
 msgid "Slider"
 msgstr ""
 
@@ -1079,12 +1079,12 @@ msgid "Create and edit sliders under %s."
 msgstr ""
 
 #: includes/class-wp-swiper-wpbakery.php:112
-#: wp-swiper.php:70
+#: wp-swiper.php:71
 msgid "Add slider"
 msgstr ""
 
 #: includes/class-wp-swiper-wpbakery.php:125
-#: wp-swiper.php:72
+#: wp-swiper.php:73
 msgid "Edit slider"
 msgstr ""
 
@@ -3274,30 +3274,30 @@ msgid_plural "%1$d more left out: at most %2$d shapes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-swiper.php:67
+#: wp-swiper.php:68
 msgid "Sliders"
 msgstr ""
 
-#: wp-swiper.php:71
+#: wp-swiper.php:72
 msgid "Add new slider"
 msgstr ""
 
-#: wp-swiper.php:73
+#: wp-swiper.php:74
 msgid "New slider"
 msgstr ""
 
-#: wp-swiper.php:74
+#: wp-swiper.php:75
 msgid "All sliders"
 msgstr ""
 
-#: wp-swiper.php:75
+#: wp-swiper.php:76
 msgid "Search sliders"
 msgstr ""
 
-#: wp-swiper.php:76
+#: wp-swiper.php:77
 msgid "No sliders found."
 msgstr ""
 
-#: wp-swiper.php:77
+#: wp-swiper.php:78
 msgid "No sliders found in Trash."
 msgstr ""

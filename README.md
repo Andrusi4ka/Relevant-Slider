@@ -1,3 +1,5 @@
+<img src="docs/icon.svg" width="96" alt="" align="right">
+
 # WP Swiper
 
 Image sliders for WordPress powered by [Swiper](https://swiperjs.com/): build a slider from the media library, pick an effect and insert it with a shortcode or the WPBakery element.
@@ -23,6 +25,12 @@ Requires WordPress 6.0+ and PHP 7.4+.
 Download `wp-swiper.zip` from the [latest release](https://github.com/Andrusi4ka/wp-swiper/releases/latest) and upload it under **Plugins > Add New > Upload Plugin**. Newer releases then show up as regular plugin updates.
 
 Use it with `[wp_swiper id="123"]` (the id is shown on the slider's edit screen) or the **WP Swiper** element in WPBakery.
+
+## Reports to Relevant
+
+Once a day, and when one of Relevant's plugins is installed, updated, activated, deactivated or deleted, the site tells Relevant AS its address, its WordPress and PHP versions, the plugin's version and the newer one WordPress offers, how many users of each role have access, and the role (never the name) of the user behind the change; also what the plugin says of itself: its description, author, requirements, latest changes and the pictures of its README. This is how Relevant knows where a fix is needed. Relevant can ask the site to report or to update the plugin. Nothing runs on the site's own pages.
+
+See [beacon/README.md](beacon/README.md).
 
 ## Releasing a new version
 
@@ -52,6 +60,8 @@ PHPUnit tests with the WordPress test suite, run by GitHub Actions on every push
 | `includes/class-wp-swiper-render.php` | Shortcode and markup |
 | `includes/class-wp-swiper-wpbakery.php` | WPBakery element |
 | `includes/class-wp-swiper-preview.php` | Preview beside the settings (the frame it draws in) |
+| `beacon/` | Reports to the centre (Plugin Monitor); the same folder in every Relevant plugin |
+| `docs/icon.svg`, `docs/screenshot.png` | The icon and picture the centre shows, from the release's tag |
 | `assets/js/admin.js`, `assets/css/admin.css` | Edit screen behaviour and styles |
 | `assets/js/frontend.js`, `assets/css/frontend.css` | What every slider, collage and Art shares: lightbox, videos, captions, descriptions, background |
 | `assets/js/slider.js`, `assets/css/slider.css`, `assets/css/thumbs.css` | The sliders (not Collage or Art); the Thumbnails effect's strip |
