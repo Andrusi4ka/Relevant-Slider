@@ -28,6 +28,10 @@ return array(
 			// Not a slider either: rows or columns of photos, each moving on its
 			// own in a loop (lanes.js, lanes.css; render: trait-wp-swiper-render-lanes.php).
 			'lanes'     => __( 'Lanes', 'wp-swiper' ),
+			// Not a slider either: photos of different sizes drifting across, the
+			// far ones smaller and slower (drift.js, drift.css; render:
+			// trait-wp-swiper-render-drift.php).
+			'drift'     => __( 'Drift', 'wp-swiper' ),
 			// Not a slider: the photos placed together, the others swapped in.
 			'collage'   => __( 'Collage', 'wp-swiper' ),
 			// Not a slider either: photos in a shape of its own (its Style),

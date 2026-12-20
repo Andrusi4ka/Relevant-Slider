@@ -48,8 +48,8 @@ trait WP_Swiper_Render_Prepare {
 	}
 
 	/**
-	 * Lanes: photos only (a video would have to play in every copy of it
-	 * the lanes repeat).
+	 * Lanes and Drift: photos only (a video would have to play in every copy
+	 * of it they repeat).
 	 *
 	 * @param array $slides shown_slides().
 	 * @return array
@@ -73,6 +73,8 @@ trait WP_Swiper_Render_Prepare {
 			self::enqueue_collage();
 		} elseif ( WP_Swiper_Settings::is_lanes( $settings ) ) {
 			self::enqueue_lanes();
+		} elseif ( WP_Swiper_Settings::is_drift( $settings ) ) {
+			self::enqueue_drift();
 		} else {
 			self::enqueue( self::needs_swiper( $settings ), WP_Swiper_Settings::is_thumbs( $settings ) );
 		}
@@ -106,8 +108,9 @@ trait WP_Swiper_Render_Prepare {
 		// Collage: not a slider. Its places crop their photos (they keep their
 		// size whatever photo comes in) and it has no controls of its own.
 		// Lanes: not a slider either; every photo cropped to its lane's
-		// proportions, no controls (lanes.js moves them on its own).
-		if ( WP_Swiper_Settings::is_collage( $settings ) || WP_Swiper_Settings::is_lanes( $settings ) ) {
+		// proportions, no controls (lanes.js moves them on its own). Drift the
+		// same (drift.js).
+		if ( WP_Swiper_Settings::is_collage( $settings ) || WP_Swiper_Settings::is_lanes( $settings ) || WP_Swiper_Settings::is_drift( $settings ) ) {
 			$settings['direction']  = 'horizontal';
 			$settings['image_fit']  = 'cover';
 			$settings['navigation'] = false;

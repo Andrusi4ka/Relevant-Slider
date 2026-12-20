@@ -48,7 +48,8 @@ trait WP_Swiper_Settings_Effects {
 			&& ! self::is_background( $settings )
 			&& ! self::is_marquee( $settings )
 			&& ! self::is_collage( $settings )
-			&& ! self::is_lanes( $settings );
+			&& ! self::is_lanes( $settings )
+			&& ! self::is_drift( $settings );
 	}
 
 	/**
@@ -305,12 +306,18 @@ trait WP_Swiper_Settings_Effects {
 	 * @return float
 	 */
 	public static function lanes_ratio( $settings ) {
-		$choice = isset( $settings['lanes_ratio'] ) ? (string) $settings['lanes_ratio'] : '';
-		if ( 'original' === $choice || ! isset( self::fields()['lanes_ratio']['choices'][ $choice ] ) ) {
-			return 'original' === $choice ? 0.0 : round( 4 / 3, 4 );
-		}
-		$sides = self::ratio_sides( $choice );
-		return round( $sides[0] / $sides[1], 4 );
+		return self::photo_ratio( $settings, 'lanes_ratio' );
+	}
+
+	/**
+	 * Drift effect: photos of different sizes drifting across the block, the
+	 * far ones smaller, darker and slower (drift.js), not a slider.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return bool
+	 */
+	public static function is_drift( $settings ) {
+		return 'drift' === $settings['effect'];
 	}
 
 	/**

@@ -293,4 +293,15 @@ return array(
 		'settings' => array( 'effect' => 'lanes', 'lanes_orientation' => 'columns', 'lanes_count' => '3', 'lanes_count_mobile' => '2', 'lanes_tilt' => '0', 'lanes_ratio' => '3-4', 'lanes_direction' => 'reverse', 'height' => '480' ),
 		'photos'   => 6,
 	),
+	// Drift: photos of different sizes drifting across, the far ones smaller,
+	// darker and slower; more photos than in view (each in turn). No snapshots:
+	// they move (drift.spec.js). The same places on every visit (not shuffled).
+	'drift' => array(
+		'settings' => array( 'effect' => 'drift', 'drift_count' => '6', 'drift_speed' => '120', 'drift_depth' => '80', 'drift_size' => '160', 'drift_slow' => '1', 'drift_shuffle' => '0', 'height' => '420', 'lightbox' => '1' ),
+		'photos'   => 10,
+	),
+	'drift-reverse' => array(
+		'settings' => array( 'effect' => 'drift', 'drift_count' => '8', 'drift_count_mobile' => '4', 'drift_direction' => 'reverse', 'drift_speed' => '90', 'drift_ratio' => '1-1', 'drift_depth' => '0', 'drift_slow' => '0', 'height' => '360' ),
+		'photos'   => 6,
+	),
 );

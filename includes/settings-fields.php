@@ -18,6 +18,7 @@ return array_merge(
 	require __DIR__ . '/settings-fields/controls.php',
 	require __DIR__ . '/settings-fields/layout-collage.php',
 	require __DIR__ . '/settings-fields/layout-lanes.php',
+	require __DIR__ . '/settings-fields/layout-drift.php',
 	require __DIR__ . '/settings-fields/layout-look.php',
 	require __DIR__ . '/settings-fields/layout-image.php',
 	require __DIR__ . '/settings-fields/layout-effects.php',

@@ -80,6 +80,11 @@ return array(
 			'title'  => __( 'Lanes', 'wp-swiper' ),
 			'fields' => array( 'lanes_orientation', 'lanes_count', 'lanes_speed', 'lanes_direction', 'lanes_alternate', 'lanes_tilt', 'lanes_pause' ),
 		),
+		// The Drift effect's main block: how its photos drift.
+		'drift'       => array(
+			'title'  => __( 'Drift', 'wp-swiper' ),
+			'fields' => array( 'drift_count', 'drift_speed', 'drift_direction', 'drift_depth', 'drift_slow', 'drift_shuffle' ),
+		),
 		'arrangement' => array(
 			'title'  => __( 'Arrangement', 'wp-swiper' ),
 			'fields' => array( 'collage_layout', 'collage_order', 'collage_count', 'collage_columns', 'collage_row_height', 'collage_row_exact', 'collage_rotate', 'collage_rotate_fit' ),
@@ -89,7 +94,7 @@ return array(
 		// Collage's, Art's, Text mask's), then the slider's image fit.
 		'size'        => array(
 			'title'  => __( 'Size', 'wp-swiper' ),
-			'fields' => array( 'height', 'art_height', 'space_between', 'collage_gap', 'lanes_gap', 'art_gap', 'text_mask_gap', 'lanes_ratio', 'art_align', 'text_mask_align_v', 'text_mask_align_h', 'slide_ratio', 'slide_ratio_custom', 'slide_distribution', 'image_fit', 'image_position', 'image_align', 'image_align_vertical' ),
+			'fields' => array( 'height', 'art_height', 'space_between', 'collage_gap', 'lanes_gap', 'art_gap', 'text_mask_gap', 'lanes_ratio', 'drift_size', 'drift_ratio', 'art_align', 'text_mask_align_v', 'text_mask_align_h', 'slide_ratio', 'slide_ratio_custom', 'slide_distribution', 'image_fit', 'image_position', 'image_align', 'image_align_vertical' ),
 		),
 		'slides'      => array(
 			'title'  => __( 'Slides', 'wp-swiper' ),

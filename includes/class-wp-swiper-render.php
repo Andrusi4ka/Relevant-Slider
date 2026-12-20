@@ -13,6 +13,7 @@ require_once __DIR__ . '/trait-wp-swiper-render-js.php';
 require_once __DIR__ . '/trait-wp-swiper-render-media.php';
 require_once __DIR__ . '/trait-wp-swiper-render-collage.php';
 require_once __DIR__ . '/trait-wp-swiper-render-lanes.php';
+require_once __DIR__ . '/trait-wp-swiper-render-drift.php';
 require_once __DIR__ . '/trait-wp-swiper-render-classes.php';
 require_once __DIR__ . '/trait-wp-swiper-render-style.php';
 require_once __DIR__ . '/trait-wp-swiper-render-prepare.php';
@@ -26,6 +27,7 @@ class WP_Swiper_Render {
 	use WP_Swiper_Render_Media;
 	use WP_Swiper_Render_Collage;
 	use WP_Swiper_Render_Lanes;
+	use WP_Swiper_Render_Drift;
 	use WP_Swiper_Render_Classes;
 	use WP_Swiper_Render_Style;
 	use WP_Swiper_Render_Prepare;
@@ -147,11 +149,15 @@ class WP_Swiper_Render {
 			return self::custom_css( $post_id, $settings ) . WP_Swiper_Art::render( $post_id, $slides, $settings, $class );
 		}
 
-		// Lanes: photos only; none left, nothing to show.
-		if ( WP_Swiper_Settings::is_lanes( $settings ) ) {
+		// Lanes and Drift: photos only; none left, nothing to show.
+		if ( WP_Swiper_Settings::is_lanes( $settings ) || WP_Swiper_Settings::is_drift( $settings ) ) {
 			$slides = self::photos_only( $slides );
 			if ( ! $slides ) {
-				return self::editor_notice( __( 'Relevant Slider: Lanes show photos only, and this slider has none.', 'wp-swiper' ) );
+				return self::editor_notice(
+					WP_Swiper_Settings::is_lanes( $settings )
+						? __( 'Relevant Slider: Lanes show photos only, and this slider has none.', 'wp-swiper' )
+						: __( 'Relevant Slider: Drift shows photos only, and this slider has none.', 'wp-swiper' )
+				);
 			}
 		}
 
@@ -207,11 +213,14 @@ class WP_Swiper_Render {
 		if ( WP_Swiper_Settings::is_lanes( $settings ) ) {
 			return self::lanes( $slides, $settings, $attrs );
 		}
+		if ( WP_Swiper_Settings::is_drift( $settings ) ) {
+			return self::drift( $slides, $settings, $attrs );
+		}
 		return self::slider_markup( $post_id, $slides, $settings, $attrs );
 	}
 
 	/**
-	 * The config of a slider (not a collage, not lanes) for slider.js, and
+	 * The config of a slider (not a collage, lanes or drift) for slider.js, and
 	 * its descriptions' block.
 	 *
 	 * @param int   $post_id  Slider ID.

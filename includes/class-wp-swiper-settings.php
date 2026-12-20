@@ -64,7 +64,7 @@ class WP_Swiper_Settings {
 	 * background"); Art: a grid stretches to the block, a ring or SVG shape is
 	 * placed in it (Background size and position, WP_Swiper_Art::render()).
 	 */
-	const BACKGROUND_EFFECTS = array( 'slide', 'fade', 'lanes', 'collage', 'art' );
+	const BACKGROUND_EFFECTS = array( 'slide', 'fade', 'lanes', 'drift', 'collage', 'art' );
 
 	/**
 	 * Effects with a main image that can zoom ("Zoom the main image"); Slide
@@ -106,25 +106,25 @@ class WP_Swiper_Settings {
 	 * stand apart, Fade and Thumbnails, one photo framed by it, and Flip, its
 	 * card turning with it (see shadow() for the rest of the conditions).
 	 */
-	const SHADOW_EFFECTS = array( 'slide', 'fade', 'coverflow', 'flip', 'cards', 'creative', 'thumbs', 'lanes', 'collage', 'art', 'text-mask' );
+	const SHADOW_EFFECTS = array( 'slide', 'fade', 'coverflow', 'flip', 'cards', 'creative', 'thumbs', 'lanes', 'drift', 'collage', 'art', 'text-mask' );
 
 	/**
 	 * Of those, the ones that keep it as a background (Use as background): their
 	 * photos stand apart there too (a sliders' photo fills the block).
 	 */
-	const SHADOW_BACKGROUND_EFFECTS = array( 'lanes', 'collage', 'art' );
+	const SHADOW_BACKGROUND_EFFECTS = array( 'lanes', 'drift', 'collage', 'art' );
 
 	/**
 	 * Effects whose photos can zoom under the pointer (Zoom on hover): not
 	 * those that turn in 3D (Cube, Flip, Coverflow, Cards).
 	 */
-	const HOVER_ZOOM_EFFECTS = array( 'slide', 'fade', 'creative', 'thumbs', 'lanes', 'collage', 'art', 'text-mask' );
+	const HOVER_ZOOM_EFFECTS = array( 'slide', 'fade', 'creative', 'thumbs', 'lanes', 'drift', 'collage', 'art', 'text-mask' );
 
 	/**
 	 * Effects whose photos can have a Gradient over them: all of them (a
 	 * slider's and collage's each photo, Art's and Text mask's whole shape).
 	 */
-	const GRADIENT_EFFECTS = array( 'slide', 'fade', 'cube', 'coverflow', 'flip', 'cards', 'creative', 'thumbs', 'lanes', 'collage', 'art', 'text-mask' );
+	const GRADIENT_EFFECTS = array( 'slide', 'fade', 'cube', 'coverflow', 'flip', 'cards', 'creative', 'thumbs', 'lanes', 'drift', 'collage', 'art', 'text-mask' );
 
 	/**
 	 * The CSS a caption's or description's markup may keep (its editor's: a
@@ -217,10 +217,10 @@ class WP_Swiper_Settings {
 			$blocks[ $page ] = $art_blocks + $blocks[ $page ];
 		}
 		// Layout: one order for every effect (each sees only the blocks with
-		// its fields): its main block (Effect, Lanes, Arrangement, Art / Text
-		// mask), Size, its own blocks, then Look, Zoom and Background.
+		// its fields): its main block (Effect, Lanes, Drift, Arrangement, Art /
+		// Text mask), Size, its own blocks, then Look, Zoom and Background.
 		$layout = array();
-		foreach ( array( 'effect', 'lanes', 'arrangement', 'art', 'size', 'collage_content', 'slides' ) as $name ) {
+		foreach ( array( 'effect', 'lanes', 'drift', 'arrangement', 'art', 'size', 'collage_content', 'slides' ) as $name ) {
 			$layout[ $name ] = $blocks['layout'][ $name ];
 		}
 		$blocks['layout'] = $layout + $blocks['layout'];

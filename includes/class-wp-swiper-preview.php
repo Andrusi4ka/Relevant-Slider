@@ -260,7 +260,7 @@ class WP_Swiper_Preview {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex, nofollow">
 	<title><?php echo esc_html( $post->post_title ); ?></title>
-	<?php wp_print_styles( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-thumbs', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-art', 'wp-swiper-preview-dev', 'wp-swiper-preview-art' ) ); ?>
+	<?php wp_print_styles( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-thumbs', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art', 'wp-swiper-preview-dev', 'wp-swiper-preview-art' ) ); ?>
 	<?php self::frame_css(); ?>
 	<?php // The editor's choice (admin.js, the same site's storage), before the page is drawn: no white flash on an update. ?>
 	<script>try { if ( window.localStorage.getItem( 'wpSwiperDark' ) === '1' ) { document.documentElement.classList.add( 'wp-swiper-preview-dark' ); } } catch ( e ) {}</script>
@@ -269,7 +269,7 @@ class WP_Swiper_Preview {
 	<div class="wp-swiper-preview-page<?php echo WP_Swiper_Settings::is_background( $settings ) ? ' wp-swiper-preview-page--background' : ''; ?>">
 		<?php echo $slider; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the slider's markup, escaped where it is built. ?>
 	</div>
-	<?php wp_print_scripts( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-art', 'wp-swiper-art-cells', 'wp-swiper-art-text', 'wp-swiper-preview-dev', 'wp-swiper-preview-collage', 'wp-swiper-preview-art' ) ); ?>
+	<?php wp_print_scripts( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art', 'wp-swiper-art-cells', 'wp-swiper-art-text', 'wp-swiper-preview-dev', 'wp-swiper-preview-collage', 'wp-swiper-preview-art' ) ); ?>
 </body>
 </html>
 		<?php

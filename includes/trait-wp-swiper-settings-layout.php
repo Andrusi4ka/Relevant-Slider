@@ -69,6 +69,45 @@ trait WP_Swiper_Settings_Layout {
 	}
 
 	/**
+	 * The Image proportions a photo stream offers (Lanes, Drift): the photos'
+	 * own, or one for all of them.
+	 *
+	 * @return array choice => label.
+	 */
+	public static function ratio_choices() {
+		return array(
+			'original' => __( 'Original', 'wp-swiper' ),
+			'1-1'      => '1:1',
+			'4-3'      => '4:3',
+			'3-2'      => '3:2',
+			'16-9'     => '16:9',
+			'3-4'      => '3:4',
+			'9-16'     => '9:16',
+		);
+	}
+
+	/**
+	 * One of those as width / height; 0 for Original (each photo its own).
+	 * Anything else: the field's default.
+	 *
+	 * @param array  $settings Slider settings.
+	 * @param string $key      The field (lanes_ratio, drift_ratio).
+	 * @return float
+	 */
+	public static function photo_ratio( $settings, $key ) {
+		$field  = self::fields()[ $key ];
+		$choice = isset( $settings[ $key ] ) ? (string) $settings[ $key ] : '';
+		if ( ! isset( $field['choices'][ $choice ] ) ) {
+			$choice = $field['default'];
+		}
+		if ( 'original' === $choice ) {
+			return 0.0;
+		}
+		$sides = self::ratio_sides( $choice );
+		return round( $sides[0] / $sides[1], 4 );
+	}
+
+	/**
 	 * The two sides of proportions stored as "4x3" (Custom) or "4-3" (a preset).
 	 *
 	 * @param string $value Two numbers and a separator.

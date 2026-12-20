@@ -100,7 +100,7 @@ trait WP_Swiper_Render_Assets {
 		if ( null !== $key && isset( $map[ $key ] ) ) {
 			$handles = array_merge( $handles, (array) $map[ $key ] );
 		}
-		return array_values( array_intersect( array_unique( $handles ), array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-thumbs', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-art' ) ) );
+		return array_values( array_intersect( array_unique( $handles ), array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-thumbs', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art' ) ) );
 	}
 
 	public static function register_assets() {
@@ -140,6 +140,8 @@ trait WP_Swiper_Render_Assets {
 		wp_register_style( 'wp-swiper-collage', WP_SWIPER_URL . 'assets/css/collage.css', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/css/collage.css' ) );
 		// The Lanes effect's, after frontend's too (enqueue_lanes()).
 		wp_register_style( 'wp-swiper-lanes', WP_SWIPER_URL . 'assets/css/lanes.css', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/css/lanes.css' ) );
+		// The Drift effect's, after frontend's too (enqueue_drift()).
+		wp_register_style( 'wp-swiper-drift', WP_SWIPER_URL . 'assets/css/drift.css', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/css/drift.css' ) );
 	}
 
 	/**
@@ -153,6 +155,7 @@ trait WP_Swiper_Render_Assets {
 		wp_register_script( 'wp-swiper-collage-layouts', WP_SWIPER_URL . 'assets/js/collage-layouts.js', array(), wp_swiper_asset_version( 'assets/js/collage-layouts.js' ), true );
 		wp_register_script( 'wp-swiper-collage', WP_SWIPER_URL . 'assets/js/collage.js', array( 'wp-swiper', 'wp-swiper-content', 'wp-swiper-collage-layouts' ), wp_swiper_asset_version( 'assets/js/collage.js' ), true );
 		wp_register_script( 'wp-swiper-lanes', WP_SWIPER_URL . 'assets/js/lanes.js', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/js/lanes.js' ), true );
+		wp_register_script( 'wp-swiper-drift', WP_SWIPER_URL . 'assets/js/drift.js', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/js/drift.js' ), true );
 		// The sliders themselves, after Swiper and frontend.js (enqueue()): a
 		// page with only a Collage or Art does without them.
 		wp_register_script( 'wp-swiper-slider', WP_SWIPER_URL . 'assets/js/slider.js', array( 'swiper', 'wp-swiper' ), wp_swiper_asset_version( 'assets/js/slider.js' ), true );
@@ -196,6 +199,9 @@ trait WP_Swiper_Render_Assets {
 		if ( in_array( 'lanes', $effects, true ) ) {
 			wp_enqueue_style( 'wp-swiper-lanes' );
 		}
+		if ( in_array( 'drift', $effects, true ) ) {
+			wp_enqueue_style( 'wp-swiper-drift' );
+		}
 		if ( array_intersect( WP_Swiper_Art::EFFECTS, $effects ) ) {
 			wp_enqueue_style( 'wp-swiper-art' );
 		}
@@ -238,14 +244,14 @@ trait WP_Swiper_Render_Assets {
 	}
 
 	/**
-	 * Whether a slider needs Swiper on the page: all but a Collage, Lanes and
-	 * Art (their lightbox loads it when it opens).
+	 * Whether a slider needs Swiper on the page: all but a Collage, Lanes,
+	 * Drift and Art (their lightbox loads it when it opens).
 	 *
 	 * @param array $settings Slider settings.
 	 * @return bool
 	 */
 	public static function needs_swiper( $settings ) {
-		return ! in_array( $settings['effect'], array( 'collage', 'lanes' ), true ) && ! WP_Swiper_Art::is_art( $settings );
+		return ! in_array( $settings['effect'], array( 'collage', 'lanes', 'drift' ), true ) && ! WP_Swiper_Art::is_art( $settings );
 	}
 
 	/**

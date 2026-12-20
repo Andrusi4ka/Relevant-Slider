@@ -151,8 +151,8 @@ class Test_WP_Swiper_Custom_Css extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( 'wp-swiper-art--1', $html );
 	}
 
-	public function test_collage_and_lanes_get_it_too() {
-		foreach ( array( 'collage', 'lanes' ) as $effect ) {
+	public function test_collage_lanes_and_drift_get_it_too() {
+		foreach ( array( 'collage', 'lanes', 'drift' ) as $effect ) {
 			$html = $this->render(
 				array(
 					'effect'     => $effect,

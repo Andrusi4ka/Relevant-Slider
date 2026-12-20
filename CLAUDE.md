@@ -266,7 +266,9 @@
   `thumbs.css` — Thumbnails; `collage-layouts.js` + `collage.js/.css` —
   колаж (нова функція розкладки — у `collage-layouts.js` і
   `wpSwiperCollageLayouts`); `lanes.js/.css` — ефект Lanes (без Swiper,
-  `window.wpSwiperLanes`); `art.js` + `art-cells.js` (Grid shapes) +
+  `window.wpSwiperLanes`); `drift.js/.css` — ефект Drift (так само,
+  `window.wpSwiperDrift`; спільне з Lanes — `ownRatio`, `fitStream`,
+  `streamLightbox` у `wpSwiperShared`); `art.js` + `art-cells.js` (Grid shapes) +
   `art-text.js` (Text mask), лише для свого стилю (`WP_Swiper_Art::SCRIPTS`),
   помічники частинам — `window.wpSwiperArtKit`; `content.js` — спільне колажу
   й Art (Content, `wpSwiperPlaces`). Спільне `slider.js` / `collage.js` —

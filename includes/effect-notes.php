@@ -73,6 +73,13 @@ return array(
 			__( 'Pause on hover; photos only (video slides are left out)', 'wp-swiper' ),
 			__( 'Image shadow, zoom on hover, gradient; can be a background', 'wp-swiper' ),
 		),
+		'drift'     => array(
+			__( 'Photos of different sizes drifting across without stopping: the far ones smaller, darker and slower', 'wp-swiper' ),
+			__( 'The number in view and the photo size per device; speed, direction and how deep it looks', 'wp-swiper' ),
+			__( 'Every photo comes in turn, however many; a new order on every visit, or always the same', 'wp-swiper' ),
+			__( 'Slow down on hover or a touch; photos only (video slides are left out)', 'wp-swiper' ),
+			__( 'Image shadow, zoom on hover, gradient; can be a background', 'wp-swiper' ),
+		),
 		'collage'   => array(
 			__( 'Templates, Grid, Justified rows, Masonry, Random mosaic, Scattered, Freeform, Overlap', 'wp-swiper' ),
 			__( 'The other photos swap in, one place at a time', 'wp-swiper' ),

@@ -221,10 +221,11 @@ class Test_WP_Swiper_Lanes extends WP_Swiper_TestCase {
 		// Not a slider: no Controls (its menu item goes), no Image fit, no Slides per view, no videos.
 		$this->assertStringContainsString( "s.lanes = s.effect === 'lanes';", $js );
 		$this->assertStringContainsString( "\$controlFields.not( '[data-effects~=\"' + s.effect + '\"]' ).addClass( 'is-not-applicable' );", $js );
-		$this->assertStringContainsString( "lockFit( s.autoWidth || s.collage || s.lanes || s.background );", $js );
-		$this->assertStringContainsString( "field( 'image_fit' ).toggle( ! s.collage && ! s.lanes );", $js );
-		$this->assertStringContainsString( "field( 'slides_per_view' ).toggle( ! s.autoWidth && ! s.single && ! s.lanes );", $js );
-		$this->assertStringContainsString( "field( name ).toggle( hasVideo && ! s.lanes );", $js );
+		$this->assertStringContainsString( "lockFit( s.autoWidth || s.collage || s.lanes || s.drift || s.background );", $js );
+		$this->assertStringContainsString( "field( 'image_fit' ).toggle( ! s.collage && ! s.lanes && ! s.drift );", $js );
+		$this->assertStringContainsString( "field( 'slides_per_view' ).toggle( ! s.autoWidth && ! s.single && ! s.lanes && ! s.drift );", $js );
+		$this->assertStringContainsString( "var videos = hasVideo && ! s.lanes && ! s.drift;", $js );
+		$this->assertStringContainsString( "field( name ).toggle( videos );", $js );
 		// Its direction's words for columns.
 		$this->assertStringContainsString( "\$( '#wp-swiper-lanes_orientation' ).val() === 'columns' ? 'vertical' : 'horizontal'", $js );
 
