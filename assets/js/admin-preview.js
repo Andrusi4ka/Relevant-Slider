@@ -533,6 +533,10 @@
 				} while ( shuffled.length > 1 && shuffled.join( ',' ) === $input.val() && ++tries < 10 );
 				record( orderDevice(), $order.closest( '.wp-swiper-page' ).data( 'page' ) );
 				setOrder( orderDevice(), shuffled );
+				// Random mosaic: cuts kept on saving (keepShownMosaic) go with the
+				// old order; the new one is cut afresh. Not set by hand: Shuffle
+				// is locked then.
+				setMosaic( orderDevice(), '' );
 				updatePreview();
 			} );
 
@@ -594,6 +598,45 @@
 					setByHand( data.device, true );
 				}
 			} );
+
+			/*
+			 * Random mosaic with no cuts of its own: worked out on the page, it
+			 * follows the block's proportions there (a narrower column, other
+			 * cuts) and would differ from the preview. So on saving, the cuts the
+			 * preview shows are kept for the device it shows, as a line dragged
+			 * there keeps them, but not as set by hand (Shuffle still works).
+			 */
+			var shownMosaic = function () {
+				var win = previewFrame.contentWindow;
+				var block = win && win.document.querySelector( '.wp-swiper-collage' );
+				var api = block && block.wpSwiperCollage;
+				if ( ! api || ! api.mosaic || api.mosaic.template() !== '' ) {
+					return null;
+				}
+				var device = api.places().device;
+				if ( DEVICES.indexOf( device ) === -1 || resolved( 'collage_layout', device ) !== 'random' || resolved( 'collage_mosaic', device ) !== '' ) {
+					return null;
+				}
+				var text = api.mosaic.serialize();
+				return /^[VH0-9.,[\]]{1,4000}$/.test( text ) ? { device: device, text: text } : null;
+			};
+			var keepShownMosaic = function () {
+				if ( $( '#wp-swiper-effect' ).val() !== 'collage' ) {
+					return;
+				}
+				try {
+					var shown = shownMosaic();
+					if ( shown ) {
+						setMosaic( shown.device, shown.text );
+					}
+				} catch ( e ) {}
+			};
+			// Before the form's own submit handlers (capture), which write each
+			// effect's Layout values out from these fields.
+			var $postForm = $( '#post' );
+			if ( $postForm.length ) {
+				$postForm[ 0 ].addEventListener( 'submit', keepShownMosaic, true );
+			}
 
 			// Art (apart from the collage above): the order a photo dragged onto
 			// another piece in the preview made, for the device it shows, kept in

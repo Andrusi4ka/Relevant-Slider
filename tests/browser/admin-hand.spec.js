@@ -48,6 +48,29 @@ test( 'Random mosaic: a line dragged resizes the photos beside it, the mosaic ke
 	expect( errors ).toEqual( [] );
 } );
 
+test( 'Random mosaic: saved, the cuts the preview shows are kept (the page shows the same), Shuffle cuts afresh', async ( { page } ) => {
+	const errors = await edit( page, 'collage-random' );
+	await openPage( page, 'layout' );
+	await expect( setting( page, 'collage_mosaic' ) ).toHaveValue( '' );
+	const block = frame( page ).locator( '.wp-swiper-collage' ).first();
+	await expect( frame( page ).locator( '.wp-swiper-collage__cell' ).first() ).toBeAttached();
+	const shown = await block.evaluate( ( el ) => el.wpSwiperCollage.mosaic.serialize() );
+	expect( shown ).toMatch( /^[VH][\d.]+\[/ );
+
+	await Promise.all( [ page.waitForNavigation(), page.click( '#publish' ) ] );
+	await page.waitForSelector( '#wp-swiper-settings' );
+	await openPage( page, 'layout' );
+	await expect( setting( page, 'collage_mosaic' ) ).toHaveValue( shown );
+	// Not as set by hand: Shuffle still works, Reset takes the cuts away.
+	await expect( setting( page, 'collage_manual' ) ).not.toHaveValue( '1' );
+	await expect( page.locator( '.wp-swiper-shuffle' ) ).toBeEnabled();
+	await expect( page.locator( '.wp-swiper-order-reset' ) ).toBeEnabled();
+
+	await page.locator( '.wp-swiper-shuffle' ).click();
+	await expect( setting( page, 'collage_mosaic' ) ).toHaveValue( '' );
+	expect( errors ).toEqual( [] );
+} );
+
 test( 'Scattered: an edge dragged resizes its photo, × takes a place out', async ( { page } ) => {
 	const errors = await edit( page, 'collage-scatter' );
 	await openPage( page, 'layout' );
