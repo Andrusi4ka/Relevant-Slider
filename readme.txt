@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.13.0
+Stable tag: 3.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,9 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.13.1 =
+* A new button, Explore All Effects, at the top of the slider settings: it opens the showcase of every effect with live examples in a new tab.
 
 = 3.13.0 =
 * A new effect, Drift: photos of different sizes drift across the block without stopping, the far ones smaller, darker and slower, so that it looks deep. A photo that drifts out comes back at the other end as the next one in turn, so every photo shows. Photos in view and photo size per device; speed, direction, depth, slow down on hover (or a touch on a phone), a new order on every visit or always the same; one proportion for every photo (1:1, 4:3, 16:9…) or each its own. With the lightbox, Image shadow, Zoom on hover and Gradient, and as the background of a row or column. Photos only: video slides are left out.
