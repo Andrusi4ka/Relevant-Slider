@@ -45,8 +45,10 @@
 
 ## Стан
 
-- Останній реліз **v3.13.1** (2026-12-21): кнопка «Explore All Effects» над
-  Advanced (вітрина ефектів `Relevant-Slider-Showcase`). Попередній — **v3.13.0** (2026-12-21): ефект **Drift**
+- Останній реліз **v3.13.2** (2026-12-21): анімована іконка `docs/icon.svg`
+  (карусель; `docs/decisions.md` «Назва Relevant Slider»). Попередні —
+  v3.13.1 (2026-12-21): кнопка «Explore All Effects» над
+  Advanced (вітрина ефектів `Relevant-Slider-Showcase`); **v3.13.0** (2026-12-21): ефект **Drift**
   (`docs/decisions.md`), Random mosaic зберігає розрізи прев'ю, підказка
   Height для Lanes / Drift. Попередні — v3.12.1 (2026-12-19): нова адреса
   репозиторію `Andrusi4ka/Relevant-Slider`; v3.12.0 (2026-12-19): назва
