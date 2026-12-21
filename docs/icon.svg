@@ -1,18 +1,154 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="80 80 1040 1040" role="img" aria-label="Image slider plugin icon">
- <rect x="80" y="80" width="1040" height="1040" rx="230" fill="#FAF0E3"/>
- <rect x="225" y="440" width="360" height="330" rx="48" fill="#E0E8D6" stroke="#86A078" stroke-width="24"/>
- <path d="M245 720 365 570 470 675 535 590 565 725Z" fill="#A4BD94"/>
- <rect x="615" y="440" width="360" height="330" rx="48" fill="#E0E8D6" stroke="#86A078" stroke-width="24"/>
- <path d="M635 720 750 570 850 675 930 585 955 725Z" fill="#A4BD94"/>
- <rect x="340" y="375" width="520" height="435" rx="58" fill="#FAF0E3" stroke="#183E29" stroke-width="32"/>
+ <!-- Animated like a carousel (9s loop): the right card comes forward to the
+  middle, the middle one steps back to the left, the left one passes behind
+  to the right. Each card is drawn twice, in the back layer (.lo) and the
+  front layer (.up), and only one copy shows: the card in front or coming
+  forward is in the front layer. A card is drawn at the middle's size; .pos
+  moves it to its place. Cards A, B, C run the same animations with
+  animation-delay 0, -6s, -3s. Dots follow, the right arrow nudges before
+  each turn. With reduced motion it stands still. -->
+ <style>
+  .pos { transform-box: view-box; transform-origin: 600px 592.5px; animation: pos 9s cubic-bezier(.65,0,.35,1) infinite; }
+  .wash { animation: wash 9s cubic-bezier(.65,0,.35,1) infinite; }
+  .edge { animation: edge 9s cubic-bezier(.65,0,.35,1) infinite; }
+  .up { animation: up 9s linear infinite; }
+  .lo { animation: lo 9s linear infinite; }
+  .dot { fill: #87A984; transform-box: fill-box; transform-origin: center; animation: 9s cubic-bezier(.65,0,.35,1) infinite; }
+  .d1 { animation-name: d1; }
+  .d2 { fill: #183E29; transform: scale(1.2083); animation-name: d2; }
+  .d3 { animation-name: d3; }
+  .next { animation: next 3s ease-in-out infinite; }
+  @keyframes pos {
+   0%, 26.67%, 100% { transform: translate(0px, 0px) scale(1, 1); opacity: 1; }
+   33.33%, 60% { transform: translate(-195px, 12.5px) scale(.6923, .7586); opacity: 1; }
+   60.8% { opacity: 0; }
+   63.33% { transform: translate(0px, 12.5px) scale(.45, .5); opacity: 0; }
+   65.8% { opacity: 0; }
+   66.67%, 93.33% { transform: translate(195px, 12.5px) scale(.6923, .7586); opacity: 1; }
+  }
+  @keyframes wash {
+   0%, 26.67%, 100% { opacity: 0; }
+   33.33%, 93.33% { opacity: .72; }
+  }
+  @keyframes edge {
+   0%, 26.67%, 100% { stroke: #183E29; }
+   33.33%, 93.33% { stroke: #86A078; }
+  }
+  @keyframes up {
+   0%, 26.6%, 93.4%, 100% { opacity: 1; }
+   26.7%, 93.3% { opacity: 0; }
+  }
+  @keyframes lo {
+   0%, 26.6%, 93.4%, 100% { opacity: 0; }
+   26.7%, 93.3% { opacity: 1; }
+  }
+  @keyframes d2 {
+   0%, 26.67%, 100% { fill: #183E29; transform: scale(1.2083); }
+   33.33%, 93.33% { fill: #87A984; transform: scale(1); }
+  }
+  @keyframes d3 {
+   0%, 26.67%, 66.67%, 100% { fill: #87A984; transform: scale(1); }
+   33.33%, 60% { fill: #183E29; transform: scale(1.2083); }
+  }
+  @keyframes d1 {
+   0%, 60%, 100% { fill: #87A984; transform: scale(1); }
+   66.67%, 93.33% { fill: #183E29; transform: scale(1.2083); }
+  }
+  @keyframes next {
+   0%, 70%, 92%, 100% { transform: translateX(0); }
+   80% { transform: translateX(16px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+   .pos, .wash, .edge, .up, .lo, .dot, .next { animation: none; }
+  }
+ </style>
  <clipPath id="frame"><rect x="370" y="405" width="460" height="375" rx="28"/></clipPath>
- <g clip-path="url(#frame)">
-  <circle cx="690" cy="515" r="63" fill="#FFC14E"/>
-  <path d="M375 680 485 555 Q510 527 540 560 L660 687 725 622 Q750 599 775 630 L830 690 V780 H375Z" fill="#4C8061"/>
+ <rect x="80" y="80" width="1040" height="1040" rx="230" fill="#FAF0E3"/>
+ <!-- Back layer. -->
+ <!-- Card A: sun over the mountains. Starts in the middle. -->
+ <g class="lo" style="opacity: 0; animation-delay: 0s">
+  <g class="pos" style="animation-delay: 0s">
+   <rect x="340" y="375" width="520" height="435" rx="58" fill="#FAF0E3"/>
+   <g clip-path="url(#frame)">
+     <circle cx="690" cy="515" r="63" fill="#FFC14E"/>
+     <path d="M375 680 485 555 Q510 527 540 560 L660 687 725 622 Q750 599 775 630 L830 690 V780 H375Z" fill="#4C8061"/>
+   </g>
+   <rect class="wash" x="340" y="375" width="520" height="435" rx="58" fill="#E0E8D6" style="opacity: 0; animation-delay: 0s"/>
+   <rect class="edge" x="340" y="375" width="520" height="435" rx="58" fill="none" stroke-width="32" style="stroke: #183E29; animation-delay: 0s"/>
+  </g>
+ </g>
+ <!-- Card B: low sun over rolling hills. Starts on the right. -->
+ <g class="lo" style="animation-delay: -6s">
+  <g class="pos" style="transform: translate(195px, 12.5px) scale(.6923, .7586); animation-delay: -6s">
+   <rect x="340" y="375" width="520" height="435" rx="58" fill="#FAF0E3"/>
+   <g clip-path="url(#frame)">
+     <circle cx="500" cy="610" r="72" fill="#FFC14E"/>
+     <path d="M370 690 Q470 610 580 670 T830 640 V780 H370Z" fill="#86A078"/>
+     <path d="M370 740 Q520 665 670 728 T830 712 V780 H370Z" fill="#4C8061"/>
+   </g>
+   <rect class="wash" x="340" y="375" width="520" height="435" rx="58" fill="#E0E8D6" style="opacity: .72; animation-delay: -6s"/>
+   <rect class="edge" x="340" y="375" width="520" height="435" rx="58" fill="none" stroke-width="32" style="stroke: #86A078; animation-delay: -6s"/>
+  </g>
+ </g>
+ <!-- Card C: pines and a small sun. Starts on the left. -->
+ <g class="lo" style="animation-delay: -3s">
+  <g class="pos" style="transform: translate(-195px, 12.5px) scale(.6923, .7586); animation-delay: -3s">
+   <rect x="340" y="375" width="520" height="435" rx="58" fill="#FAF0E3"/>
+   <g clip-path="url(#frame)">
+     <circle cx="735" cy="495" r="46" fill="#FFC14E"/>
+     <path d="M370 725 H830 V780 H370Z" fill="#A4BD94"/>
+     <path d="M425 735 490 585 555 735Z" fill="#4C8061" stroke="#4C8061" stroke-width="10" stroke-linejoin="round"/>
+     <path d="M520 735 600 540 680 735Z" fill="#183E29" stroke="#183E29" stroke-width="10" stroke-linejoin="round"/>
+     <path d="M650 735 708 605 766 735Z" fill="#4C8061" stroke="#4C8061" stroke-width="10" stroke-linejoin="round"/>
+   </g>
+   <rect class="wash" x="340" y="375" width="520" height="435" rx="58" fill="#E0E8D6" style="opacity: .72; animation-delay: -3s"/>
+   <rect class="edge" x="340" y="375" width="520" height="435" rx="58" fill="none" stroke-width="32" style="stroke: #86A078; animation-delay: -3s"/>
+  </g>
+ </g>
+ <!-- Front layer. -->
+ <!-- Card A: sun over the mountains. Starts in the middle. -->
+ <g class="up" style="animation-delay: 0s">
+  <g class="pos" style="animation-delay: 0s">
+   <rect x="340" y="375" width="520" height="435" rx="58" fill="#FAF0E3"/>
+   <g clip-path="url(#frame)">
+     <circle cx="690" cy="515" r="63" fill="#FFC14E"/>
+     <path d="M375 680 485 555 Q510 527 540 560 L660 687 725 622 Q750 599 775 630 L830 690 V780 H375Z" fill="#4C8061"/>
+   </g>
+   <rect class="wash" x="340" y="375" width="520" height="435" rx="58" fill="#E0E8D6" style="opacity: 0; animation-delay: 0s"/>
+   <rect class="edge" x="340" y="375" width="520" height="435" rx="58" fill="none" stroke-width="32" style="stroke: #183E29; animation-delay: 0s"/>
+  </g>
+ </g>
+ <!-- Card B: low sun over rolling hills. Starts on the right. -->
+ <g class="up" style="opacity: 0; animation-delay: -6s">
+  <g class="pos" style="transform: translate(195px, 12.5px) scale(.6923, .7586); animation-delay: -6s">
+   <rect x="340" y="375" width="520" height="435" rx="58" fill="#FAF0E3"/>
+   <g clip-path="url(#frame)">
+     <circle cx="500" cy="610" r="72" fill="#FFC14E"/>
+     <path d="M370 690 Q470 610 580 670 T830 640 V780 H370Z" fill="#86A078"/>
+     <path d="M370 740 Q520 665 670 728 T830 712 V780 H370Z" fill="#4C8061"/>
+   </g>
+   <rect class="wash" x="340" y="375" width="520" height="435" rx="58" fill="#E0E8D6" style="opacity: .72; animation-delay: -6s"/>
+   <rect class="edge" x="340" y="375" width="520" height="435" rx="58" fill="none" stroke-width="32" style="stroke: #86A078; animation-delay: -6s"/>
+  </g>
+ </g>
+ <!-- Card C: pines and a small sun. Starts on the left. -->
+ <g class="up" style="opacity: 0; animation-delay: -3s">
+  <g class="pos" style="transform: translate(-195px, 12.5px) scale(.6923, .7586); animation-delay: -3s">
+   <rect x="340" y="375" width="520" height="435" rx="58" fill="#FAF0E3"/>
+   <g clip-path="url(#frame)">
+     <circle cx="735" cy="495" r="46" fill="#FFC14E"/>
+     <path d="M370 725 H830 V780 H370Z" fill="#A4BD94"/>
+     <path d="M425 735 490 585 555 735Z" fill="#4C8061" stroke="#4C8061" stroke-width="10" stroke-linejoin="round"/>
+     <path d="M520 735 600 540 680 735Z" fill="#183E29" stroke="#183E29" stroke-width="10" stroke-linejoin="round"/>
+     <path d="M650 735 708 605 766 735Z" fill="#4C8061" stroke="#4C8061" stroke-width="10" stroke-linejoin="round"/>
+   </g>
+   <rect class="wash" x="340" y="375" width="520" height="435" rx="58" fill="#E0E8D6" style="opacity: .72; animation-delay: -3s"/>
+   <rect class="edge" x="340" y="375" width="520" height="435" rx="58" fill="none" stroke-width="32" style="stroke: #86A078; animation-delay: -3s"/>
+  </g>
  </g>
  <path d="m185 545-48 55 48 55" fill="none" stroke="#183E29" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="m1015 545 48 55-48 55" fill="none" stroke="#183E29" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
- <circle cx="510" cy="910" r="24" fill="#87A984"/>
- <circle cx="600" cy="910" r="29" fill="#183E29"/>
- <circle cx="690" cy="910" r="24" fill="#87A984"/>
+ <path class="next" d="m1015 545 48 55-48 55" fill="none" stroke="#183E29" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle class="dot d1" cx="510" cy="910" r="24"/>
+ <circle class="dot d2" cx="600" cy="910" r="24"/>
+ <circle class="dot d3" cx="690" cy="910" r="24"/>
 </svg>

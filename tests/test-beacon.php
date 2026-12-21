@@ -60,7 +60,13 @@ class Test_WP_Swiper_Beacon extends WP_Swiper_TestCase {
 		foreach ( $shots as $shot ) {
 			$this->assertFileExists( WP_SWIPER_DIR . $shot['path'] );
 		}
-		$this->assertFileEquals( WP_SWIPER_DIR . 'assets/images/wpbakery-icon.svg', WP_SWIPER_DIR . 'docs/icon.svg' );
+		// The centre's icon is animated (the pictures slide); still with reduced
+		// motion, and no script. The WPBakery icon stays a still copy.
+		$icon = (string) file_get_contents( WP_SWIPER_DIR . 'docs/icon.svg' );
+		$this->assertStringContainsString( '@keyframes', $icon );
+		$this->assertStringContainsString( 'prefers-reduced-motion: reduce', $icon );
+		$this->assertStringNotContainsString( '<script', $icon );
+		$this->assertStringNotContainsString( '@keyframes', (string) file_get_contents( WP_SWIPER_DIR . 'assets/images/wpbakery-icon.svg' ) );
 		// The beacon reads README.md on the site, so it has to be in the zip.
 		$this->assertDoesNotMatchRegularExpression( '#^/?README\.md\s+export-ignore#m', (string) file_get_contents( WP_SWIPER_DIR . '.gitattributes' ) );
 	}
