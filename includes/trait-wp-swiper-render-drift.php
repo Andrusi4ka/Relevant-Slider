@@ -73,7 +73,7 @@ trait WP_Swiper_Render_Drift {
 			// Off: the same order and places on every visit.
 			'shuffle'  => (bool) $settings['drift_shuffle'],
 			// Width / height of every photo; 0: each its own (--wp-swiper-img-ratio).
-			'ratio'    => WP_Swiper_Settings::photo_ratio( $settings, 'drift_ratio' ),
+			'ratio'    => WP_Swiper_Settings::drift_ratio( $settings ),
 			// Height "Auto": the block fills the free height of its column, per
 			// device (false: none).
 			'fill'     => WP_Swiper_Settings::fill_config( $settings ),

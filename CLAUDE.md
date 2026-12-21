@@ -133,6 +133,12 @@
 - Сторінку з власною палітрою (до 2.9) прибрано — не повертати. Палітра
   «Text color» = кольори теми + чорний / білий / сірі.
 
+**Ефекти**
+- Кожен ефект незалежний (2026-12-21): налаштування й код одного не
+  впливають на інший. Спільних функцій «для двох ефектів» не заводити,
+  навіть ціною повтору (Drift і Lanes — кожен свої). Спільне всім
+  слайдерам у `frontend.js` — як є.
+
 **Слайдери**
 - Image shadow виходить назовні: `.swiper` `overflow: clip` +
   `overflow-clip-margin`. НЕ `overflow: visible` + `clip-path` (горизонтальна
@@ -267,8 +273,8 @@
   колаж (нова функція розкладки — у `collage-layouts.js` і
   `wpSwiperCollageLayouts`); `lanes.js/.css` — ефект Lanes (без Swiper,
   `window.wpSwiperLanes`); `drift.js/.css` — ефект Drift (так само,
-  `window.wpSwiperDrift`; спільне з Lanes — `ownRatio`, `fitStream`,
-  `streamLightbox` у `wpSwiperShared`); `art.js` + `art-cells.js` (Grid shapes) +
+  `window.wpSwiperDrift`; з Lanes нічого спільного — кожен ефект
+  незалежний, `docs/decisions.md`); `art.js` + `art-cells.js` (Grid shapes) +
   `art-text.js` (Text mask), лише для свого стилю (`WP_Swiper_Art::SCRIPTS`),
   помічники частинам — `window.wpSwiperArtKit`; `content.js` — спільне колажу
   й Art (Content, `wpSwiperPlaces`). Спільне `slider.js` / `collage.js` —

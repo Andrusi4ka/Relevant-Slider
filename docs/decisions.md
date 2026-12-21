@@ -146,6 +146,15 @@
 
 ## Рішення користувача (не міняти без прохання)
 
+- **Кожен ефект незалежний** (2026-12-21): налаштування й код одного
+  ефекту не впливають на інший. Свої поля — у кожного ефекту (Layout
+  зберігається для кожного окремо); спільного коду «для двох ефектів» не
+  заводити, навіть ціною повтору: Drift має власні `ownRatio()`,
+  `fitHeight()`, `lightbox()` у `drift.js` і `drift_ratio()` зі своїм
+  списком пропорцій, Lanes — свої (як до 3.12.1). Спільне всім слайдерам
+  (`fillHeight()`, лайтбокс, фон у `frontend.js`) — як було. Тест
+  `test_its_files` у `test-drift.php` перевіряє, що спільних немає.
+
 - **Layout однаковий для всіх ефектів** (2026-11-05): головний блок ефекту
   (Effect / Arrangement / Art чи Text mask) → **Size** → власні блоки
   ефекту (Content…, Slides, Letters, Strips) → Look → Zoom → Background.
@@ -745,8 +754,8 @@
     2 с; не для фону), New order on every visit (так; вимкнено — порядок
     слайдів і ті самі місця, зерно 11). У Size: Height, Photo size px (на
     пристрій, 200; не більше третини висоти блоку), Image proportions
-    (Original за замовч.; список спільний з Lanes —
-    `WP_Swiper_Settings::ratio_choices()`, значення — `photo_ratio()`).
+    (Original за замовч.; свій список, не спільний з Lanes; значення —
+    `WP_Swiper_Settings::drift_ratio()`).
   - Розмітка (`trait-wp-swiper-render-drift.php`): порожня сцена + усі фото
     один раз у `<template>`. `drift.js`: на сцені стільки фото, скільки
     задано для пристрою; кожне — своя глибина (розмір, світло, шар,
@@ -757,9 +766,10 @@
     10 кадрів/с, після прихованої вкладки — без стрибка). Стоїть поза
     екраном і поки відкрито лайтбокс; reduce motion — нерухомі. Повтор того
     самого фото на сцені — `aria-hidden`.
-  - Спільне з Lanes — у `frontend.js` (`wpSwiperShared`): `ownRatio()`,
-    `fitStream()` (Height Auto), `streamLightbox()`; `lanes.js` бере їх
-    звідти ж (копій немає).
+  - Нічого спільного з Lanes (рішення «Кожен ефект незалежний»,
+    2026-12-21): `drift.js` має свої `ownRatio()`, `fitHeight()` (Height
+    Auto) і `lightbox()`, `lanes.js` — свої. Спершу (3.12.1+) їх було
+    винесено у `frontend.js` спільними — повернуто.
   - Тести: `tests/test-drift.php`, `tests/browser/drift.spec.js` (випадки
     `drift`, `drift-reverse`; без знімків — рухаються). Чекбокс, якого
     немає у випадку `cases.php`, — вимкнений (як у формі).

@@ -807,6 +807,14 @@
 			$( '.wp-swiper-help-contain' ).each( function () {
 				$( this ).prop( 'hidden', s.cover ).siblings( '.wp-swiper-help' ).prop( 'hidden', ! s.cover );
 			} );
+			// And for Lanes and Drift (instead of both of those).
+			$( '.wp-swiper-help-stream' ).each( function () {
+				var stream = s.lanes || s.drift;
+				$( this ).prop( 'hidden', ! stream );
+				if ( stream ) {
+					$( this ).siblings( '.wp-swiper-help, .wp-swiper-help-contain' ).prop( 'hidden', true );
+				}
+			} );
 			// Alignment of a whole ("Contain") image, across the slider axis.
 			field( 'image_align' ).toggle( ! s.cover && ! s.vertical );
 			field( 'image_align_vertical' ).toggle( ! s.cover && s.vertical );

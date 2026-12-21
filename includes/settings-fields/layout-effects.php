@@ -25,6 +25,9 @@ return array(
 		'help'       => __( '0 = 500px. Auto: fills the free height of the parent column; where there is none, follows the first image’s proportions.', 'wp-swiper' ),
 		// Shown instead of "help" while Image fit is "Contain".
 		'help_contain' => __( '0 = 500px. Auto: fills the free height of the parent column. If the height is greater than that of the images that fit in a row, it is ignored: the slider is as tall as the tallest of them.', 'wp-swiper' ),
+		// Shown instead of both for Lanes and Drift: their photos differ in
+		// size, so with no free height they take 500px (fillHeight's FILL_FIXED).
+		'help_stream'  => __( '0 = 500px. Auto: fills the free height of the parent column; where there is none (e.g. columns one under another on a phone), 500px.', 'wp-swiper' ),
 	),
 	// Slide effect: every image of the Height and these proportions, the
 	// free width of the row spread around them (slide_distribution).

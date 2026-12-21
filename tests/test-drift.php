@@ -72,11 +72,17 @@ class Test_WP_Swiper_Drift extends WP_Swiper_TestCase {
 	}
 
 	public function test_its_proportions() {
-		$this->assertSame( 0.0, WP_Swiper_Settings::photo_ratio( $this->settings( array( 'effect' => 'drift' ) ), 'drift_ratio' ) );
-		$this->assertSame( round( 16 / 9, 4 ), WP_Swiper_Settings::photo_ratio( $this->settings( array( 'drift_ratio' => '16-9' ) ), 'drift_ratio' ) );
+		$this->assertSame( 0.0, WP_Swiper_Settings::drift_ratio( $this->settings( array( 'effect' => 'drift' ) ) ) );
+		$this->assertSame( round( 16 / 9, 4 ), WP_Swiper_Settings::drift_ratio( $this->settings( array( 'drift_ratio' => '16-9' ) ) ) );
 		// Anything else: the field's default (Drift: Original; Lanes: 4:3).
-		$this->assertSame( 0.0, WP_Swiper_Settings::photo_ratio( $this->settings( array( 'drift_ratio' => '7x2' ) ), 'drift_ratio' ) );
-		$this->assertSame( round( 4 / 3, 4 ), WP_Swiper_Settings::photo_ratio( $this->settings( array( 'lanes_ratio' => '7x2' ) ), 'lanes_ratio' ) );
+		$this->assertSame( 0.0, WP_Swiper_Settings::drift_ratio( $this->settings( array( 'drift_ratio' => '7x2' ) ) ) );
+		$this->assertSame( round( 4 / 3, 4 ), WP_Swiper_Settings::lanes_ratio( $this->settings( array( 'lanes_ratio' => '7x2' ) ) ) );
+		// Its own, apart from Lanes': the value of one leaves the other be.
+		$both = $this->settings( array( 'drift_ratio' => '9-16', 'lanes_ratio' => '1-1' ) );
+		$this->assertSame( round( 9 / 16, 4 ), WP_Swiper_Settings::drift_ratio( $both ) );
+		$this->assertSame( 1.0, WP_Swiper_Settings::lanes_ratio( $both ) );
+		$this->assertFalse( method_exists( 'WP_Swiper_Settings', 'photo_ratio' ) );
+		$this->assertFalse( method_exists( 'WP_Swiper_Settings', 'ratio_choices' ) );
 	}
 
 	public function test_its_markup() {
@@ -186,12 +192,18 @@ class Test_WP_Swiper_Drift extends WP_Swiper_TestCase {
 		$drift_js = file_get_contents( WP_SWIPER_DIR . 'assets/js/drift.js' );
 		$this->assertStringContainsString( 'window.wpSwiperDrift = drift;', $drift_js );
 		$this->assertStringContainsString( 'window.wpSwiperInit();', $drift_js );
-		// What Lanes and Drift both need, once (frontend.js), not a copy in each.
+		// Independent of Lanes (the user's rule): its own helpers in drift.js,
+		// none shared through frontend.js, and lanes.js keeps its own.
+		$lanes_js = file_get_contents( WP_SWIPER_DIR . 'assets/js/lanes.js' );
 		foreach ( array( 'ownRatio', 'fitStream', 'streamLightbox' ) as $name ) {
-			$this->assertStringContainsString( $name . ': ' . $name . ',', $frontend );
-			$this->assertStringContainsString( 'shared.' . $name . '(', $drift_js );
-			$this->assertStringContainsString( 'shared.' . $name . '(', file_get_contents( WP_SWIPER_DIR . 'assets/js/lanes.js' ) );
+			$this->assertStringNotContainsString( $name, $frontend );
+			$this->assertStringNotContainsString( 'shared.' . $name, $drift_js );
+			$this->assertStringNotContainsString( 'shared.' . $name, $lanes_js );
 		}
+		foreach ( array( 'function ownRatio(', 'function fitHeight(', 'function lightbox(' ) as $own ) {
+			$this->assertStringContainsString( $own, $drift_js );
+		}
+		$this->assertStringContainsString( 'function fitHeight()', $lanes_js );
 		// Its stylesheet in <head> for a page that has it.
 		$id = $this->slider( null, array( 'effect' => 'drift' ) );
 		$this->assertSame( array( 'drift' ), WP_Swiper_Render::content_effects( '[wp_swiper id="' . $id . '"]' ) );
@@ -219,6 +231,23 @@ class Test_WP_Swiper_Drift extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( 'data-wp-swiper-bg="hero"', $html );
 	}
 
+	public function test_height_auto_help() {
+		// No free height: 500px (fillHeight( root, true, 0 )), not the first image's proportions.
+		$help = WP_Swiper_Settings::fields()['height']['help_stream'];
+		$this->assertStringContainsString( 'where there is none', $help );
+		$this->assertStringContainsString( '500px.', $help );
+		$this->assertStringNotContainsString( 'proportions', $help );
+
+		$id = $this->slider( null, array( 'effect' => 'drift' ) );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		ob_start();
+		WP_Swiper_Admin::render_settings_box( get_post( $id ) );
+		$html = ob_get_clean();
+		// Rendered hidden: admin.js shows it for Lanes and Drift.
+		$this->assertStringContainsString( 'class="wp-swiper-tip wp-swiper-help-stream" tabindex="0" role="img" aria-label="' . esc_attr( $help ) . '"', $html );
+		$this->assertSame( 1, substr_count( $html, 'wp-swiper-help-stream' ) );
+	}
+
 	public function test_the_editor() {
 		$js = $this->admin_js();
 		// Not a slider: no Controls (its menu item goes), no Image fit, no Slides per view, no videos.
@@ -230,6 +259,10 @@ class Test_WP_Swiper_Drift extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( "field( 'drift_slow' ).hide();", $js );
 		// Height says what it measures.
 		$this->assertStringContainsString( 's.lanes || s.drift ? i18n.heightLabels.stream', $js );
+
+		// Height's help for Lanes and Drift (instead of the others).
+		$this->assertStringContainsString( "$( '.wp-swiper-help-stream' ).each(", $js );
+		$this->assertStringContainsString( "siblings( '.wp-swiper-help, .wp-swiper-help-contain' ).prop( 'hidden', true );", $js );
 
 		// What it can do, under the menu.
 		$notes = WP_Swiper_Settings::effect_notes()['effects']['drift'];

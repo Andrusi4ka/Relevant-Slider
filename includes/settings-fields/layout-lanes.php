@@ -123,7 +123,15 @@ return array(
 		'label'   => __( 'Image proportions', 'wp-swiper' ),
 		'type'    => 'select',
 		'default' => '4-3',
-		'choices' => self::ratio_choices(),
+		'choices' => array(
+			'original' => __( 'Original', 'wp-swiper' ),
+			'1-1'      => '1:1',
+			'4-3'      => '4:3',
+			'3-2'      => '3:2',
+			'16-9'     => '16:9',
+			'3-4'      => '3:4',
+			'9-16'     => '9:16',
+		),
 		'help'    => __( 'Width to height of every photo, cropped to fit. Original: each photo as its own proportions make it.', 'wp-swiper' ),
 	),
 );

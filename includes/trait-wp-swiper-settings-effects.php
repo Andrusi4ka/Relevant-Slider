@@ -306,7 +306,12 @@ trait WP_Swiper_Settings_Effects {
 	 * @return float
 	 */
 	public static function lanes_ratio( $settings ) {
-		return self::photo_ratio( $settings, 'lanes_ratio' );
+		$choice = isset( $settings['lanes_ratio'] ) ? (string) $settings['lanes_ratio'] : '';
+		if ( 'original' === $choice || ! isset( self::fields()['lanes_ratio']['choices'][ $choice ] ) ) {
+			return 'original' === $choice ? 0.0 : round( 4 / 3, 4 );
+		}
+		$sides = self::ratio_sides( $choice );
+		return round( $sides[0] / $sides[1], 4 );
 	}
 
 	/**
@@ -318,6 +323,23 @@ trait WP_Swiper_Settings_Effects {
 	 */
 	public static function is_drift( $settings ) {
 		return 'drift' === $settings['effect'];
+	}
+
+	/**
+	 * The Drift's Image proportions as width / height; 0 for Original (each
+	 * photo its own), also for anything unknown (the field's default). Its
+	 * own, apart from lanes_ratio(): one effect's change leaves the other be.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return float
+	 */
+	public static function drift_ratio( $settings ) {
+		$choice = isset( $settings['drift_ratio'] ) ? (string) $settings['drift_ratio'] : '';
+		if ( 'original' === $choice || ! isset( self::fields()['drift_ratio']['choices'][ $choice ] ) ) {
+			return 0.0;
+		}
+		$sides = self::ratio_sides( $choice );
+		return round( $sides[0] / $sides[1], 4 );
 	}
 
 	/**

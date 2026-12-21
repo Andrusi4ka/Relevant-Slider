@@ -246,8 +246,8 @@ trait WP_Swiper_Admin_Fields {
 	}
 
 	/**
-	 * A field's help icon, and its "Contain" variant (admin.js shows one of
-	 * the two by Image fit).
+	 * A field's help icon, its "Contain" variant and its Lanes / Drift one
+	 * (admin.js shows one of them by the effect and Image fit).
 	 *
 	 * @param array $field Field definition.
 	 */
@@ -257,6 +257,9 @@ trait WP_Swiper_Admin_Fields {
 		}
 		if ( ! empty( $field['help_contain'] ) ) {
 			self::help_tip( $field['help_contain'], 'wp-swiper-help-contain', true );
+		}
+		if ( ! empty( $field['help_stream'] ) ) {
+			self::help_tip( $field['help_stream'], 'wp-swiper-help-stream', true );
 		}
 	}
 
