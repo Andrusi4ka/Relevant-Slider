@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.12.1
+Stable tag: 3.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Image sliders powered by Swiper: build a slider from the media library, pick an 
 
 Relevant Slider adds a "Relevant Slider" menu (for administrators, and the roles they allow under Relevant Slider → Settings) where you build image sliders from the media library and show them anywhere with `[wp_swiper id="123"]` or the "Relevant Slider" WPBakery element.
 
-* Ten effects: Slide, Fade, Cube, Coverflow, Flip, Cards, Creative (Push, Zoom, Slide apart, Flip, Rotate, Door and Carousel styles), Thumbnails (one slide picked from a strip of thumbnails below, above, left or right of it, set per device, with arrows and its own proportions), Collage (the photos placed together by a template, a grid, justified rows, masonry, a random mosaic, scattered around a photo in the middle, placed freely or over one another, the others swapped in) and Art (the photos in shapes of their own: a ring around a circle, with an image or text in its opening, a grid with a circle, or the shapes of an SVG file a designer drew).
+* Effects: Slide, Fade, Cube, Coverflow, Flip, Cards, Creative (Push, Zoom, Slide apart, Flip, Rotate, Door and Carousel styles), Thumbnails (one slide picked from a strip of thumbnails below, above, left or right of it, set per device, with arrows and its own proportions), Lanes (rows or columns of photos moving on their own in a loop), Drift (photos of different sizes drifting across, the far ones smaller, darker and slower), Collage (the photos placed together by a template, a grid, justified rows, masonry, a random mosaic, scattered around a photo in the middle, placed freely or over one another, the others swapped in) and Art (the photos in shapes of their own: a ring around a circle, with an image or text in its opening, a grid with a circle, or the shapes of an SVG file a designer drew).
 * Image shadow, with its offsets, blur, spread and a colour with opacity, where the photos stand apart.
 * A slider can be the background of the row or column it is in, with an overlay; the main image can zoom slowly in or out (Ken Burns).
 * Each effect keeps its own Layout settings, so switching effects never loses what you set.
@@ -66,6 +66,11 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.13.0 =
+* A new effect, Drift: photos of different sizes drift across the block without stopping, the far ones smaller, darker and slower, so that it looks deep. A photo that drifts out comes back at the other end as the next one in turn, so every photo shows. Photos in view and photo size per device; speed, direction, depth, slow down on hover (or a touch on a phone), a new order on every visit or always the same; one proportion for every photo (1:1, 4:3, 16:9…) or each its own. With the lightbox, Image shadow, Zoom on hover and Gradient, and as the background of a row or column. Photos only: video slides are left out.
+* Fixed: a Collage in the Random mosaic style could look different on the page than in the preview (photos side by side in the preview, one above the other on the page), because the page worked out its own mosaic for the column's width. Saving the slider now keeps the mosaic the preview shows. A slider made before this update gets the fix once it is opened and saved again. Shuffle and Reset work as before.
+* Height's help for Lanes and Drift now says what Auto does there: where the column has no free height, 500px.
 
 = 3.12.1 =
 * The plugin's page on GitHub has a new address, https://github.com/Andrusi4ka/Relevant-Slider; updates now come from there. Sliders, settings and shortcodes work as before; nothing to do after the update.
