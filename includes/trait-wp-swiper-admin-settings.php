@@ -58,6 +58,7 @@ trait WP_Swiper_Admin_Settings {
 	 */
 	private static function settings_menu( $advanced, $pages, $fields, $values ) {
 		echo '<div class="wp-swiper-settings__main">';
+		self::showcase_link();
 		echo '<fieldset class="wp-swiper-settings__section" data-section="advanced"><legend>' . esc_html__( 'Advanced', 'wp-swiper' ) . '</legend>';
 		self::render_fields( $advanced, $fields, $values );
 		echo '</fieldset>';
@@ -84,6 +85,20 @@ trait WP_Swiper_Admin_Settings {
 			esc_html__( '(opens in a new tab)', 'wp-swiper' )
 		);
 		echo '</div>';
+	}
+
+	/**
+	 * Explore All Effects: the showcase of every effect with live examples,
+	 * in a new tab, at the top of the left column, over Advanced.
+	 */
+	private static function showcase_link() {
+		printf(
+			'<a class="wp-swiper-showcase" href="%1$s" target="_blank" rel="noopener noreferrer"><span class="wp-swiper-showcase__play" aria-hidden="true"></span><span class="wp-swiper-showcase__text"><strong>%2$s</strong><span>%3$s</span></span><span class="screen-reader-text"> %4$s</span></a>',
+			esc_url( 'https://andrusi4ka.github.io/Relevant-Slider-Showcase/' ),
+			esc_html__( 'Explore All Effects', 'wp-swiper' ),
+			esc_html__( 'View slider effects with live examples', 'wp-swiper' ),
+			esc_html__( '(opens in a new tab)', 'wp-swiper' )
+		);
 	}
 
 	/**

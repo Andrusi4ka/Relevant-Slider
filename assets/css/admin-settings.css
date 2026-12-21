@@ -543,3 +543,72 @@
 	max-width: 220px;
 }
 
+/* Explore All Effects: the showcase link at the top of the left column. */
+.wp-swiper-showcase {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 16px 6px 6px;
+	border-radius: 4px;
+	background: #fcc93a;
+	box-shadow: 0 1px 3px rgba(120, 80, 0, 0.18);
+	line-height: 1.25;
+	text-decoration: none;
+	transition: filter 0.15s;
+}
+
+/* Over "#wp-swiper-settings a" (the accent color of the box links). */
+#wp-swiper-settings .wp-swiper-showcase,
+#wp-swiper-settings .wp-swiper-showcase:hover,
+#wp-swiper-settings .wp-swiper-showcase:focus {
+	color: #1d2327;
+}
+
+.wp-swiper-showcase:hover {
+	filter: brightness(1.04);
+}
+
+/* No blue line on a click (WordPress's "a:focus" shadow): a frame for the keyboard only. */
+#wp-swiper-settings .wp-swiper-showcase:focus {
+	outline: none;
+	box-shadow: 0 1px 3px rgba(120, 80, 0, 0.18);
+}
+
+#wp-swiper-settings .wp-swiper-showcase:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.wp-swiper-showcase__play {
+	position: relative;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: #d9a40c;
+}
+
+/* The white triangle, a touch right of the centre so it looks centred. */
+.wp-swiper-showcase__play::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	margin: -7px 0 0 -4px;
+	border-style: solid;
+	border-color: transparent transparent transparent #fff;
+	border-width: 7px 0 7px 11px;
+}
+
+.wp-swiper-showcase__text {
+	display: flex;
+	flex-direction: column;
+}
+
+.wp-swiper-showcase__text strong {
+	font-size: 14px;
+}
+
+.wp-swiper-showcase__text span {
+	font-size: 12px;
+}

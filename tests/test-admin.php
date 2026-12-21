@@ -1096,4 +1096,32 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 		// All inside its own function.
 		$this->assertFalse( function_exists( 'wp_swiper_uninstall_site' ) );
 	}
+
+	/**
+	 * Explore All Effects: a link to the showcase, over Advanced, in a new tab.
+	 */
+	public function test_showcase_link() {
+		$id = $this->slider( $this->slides( 1 ) );
+
+		ob_start();
+		WP_Swiper_Admin::render_slides_box( get_post( $id ) );
+		$slides = ob_get_clean();
+		ob_start();
+		WP_Swiper_Admin::render_settings_box( get_post( $id ) );
+		$html = ob_get_clean();
+
+		// Not in the Add row of the Slides box any more.
+		$this->assertStringNotContainsString( 'wp-swiper-showcase', $slides );
+
+		$this->assertSame( 1, substr_count( $html, 'class="wp-swiper-showcase"' ) );
+		$this->assertStringContainsString( '<a class="wp-swiper-showcase" href="https://andrusi4ka.github.io/Relevant-Slider-Showcase/" target="_blank" rel="noopener noreferrer">', $html );
+		$this->assertStringContainsString( '<strong>Explore All Effects</strong><span>View slider effects with live examples</span>', $html );
+		$this->assertStringContainsString( '(opens in a new tab)', $html );
+		// First in the left column, right over Advanced.
+		$this->assertStringContainsString( '<div class="wp-swiper-settings__main"><a class="wp-swiper-showcase"', $html );
+		$this->assertLessThan( strpos( $html, 'data-section="advanced"' ), strpos( $html, 'class="wp-swiper-showcase"' ) );
+		// The column's width, the corners of the rest of the editor.
+		$css = file_get_contents( dirname( __DIR__ ) . '/assets/css/admin-settings.css' );
+		$this->assertMatchesRegularExpression( '#\.wp-swiper-showcase \{\s*display: flex;[^}]*border-radius: 4px;#', $css );
+	}
 }
