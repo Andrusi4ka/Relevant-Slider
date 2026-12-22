@@ -23,6 +23,48 @@
 		shared.mediaRow = mediaRow;
 		shared.syncPosters = syncPosters;
 		shared.syncPicker = syncPicker;
+		shared.frameOf = frameOf;
+
+		/*
+		 * A video's own frame where it has no poster (render_slide_item(),
+		 * slide_frame()): shown once it has a picture; the icon stays if the
+		 * video cannot load.
+		 */
+		function watchFrame( video ) {
+			function loaded() {
+				video.classList.add( 'is-loaded' );
+				// A slide's own: the Video page's list with it too.
+				if ( $list.get( 0 ).contains( video ) ) {
+					syncPosters();
+				}
+			}
+			if ( video.readyState >= 2 ) {
+				loaded();
+			} else {
+				video.addEventListener( 'loadeddata', loaded, { once: true } );
+			}
+		}
+
+		function newFrame( url ) {
+			var video = document.createElement( 'video' );
+			video.className = 'wp-swiper-slide__frame';
+			video.muted = true;
+			video.playsInline = true;
+			video.preload = 'metadata';
+			video.tabIndex = -1;
+			video.setAttribute( 'aria-hidden', 'true' );
+			video.src = url;
+			watchFrame( video );
+			return video;
+		}
+
+		// A slide's frame, once loaded, as a copy for another place (the Video
+		// page's list, the slide's window); else null.
+		function frameOf( $slide ) {
+			var video = $slide.find( '.wp-swiper-slide__frame.is-loaded' ).get( 0 );
+			return video ? newFrame( video.getAttribute( 'src' ) ) : null;
+		}
+
 
 		// After slides are added or removed.
 		function toggleEmpty() {
@@ -117,6 +159,10 @@
 			$item.attr( 'data-default-thumb', '' );
 			if ( video ) {
 				$item.addClass( 'wp-swiper-slide--video' ).find( '.wp-swiper-slide__thumb img' ).prop( 'hidden', true );
+				// Its own frame until a poster is chosen.
+				if ( data.url ) {
+					$item.find( '.wp-swiper-slide__thumb img' ).after( newFrame( data.url + '#t=1' ) );
+				}
 			}
 			return $item;
 		}
@@ -163,6 +209,10 @@
 			$copy.find( 'input, textarea' ).each( function ( i ) {
 				this.value = fields[ i ].value;
 			} );
+			// Its frame loads again in the copy.
+			$copy.find( '.wp-swiper-slide__frame' ).removeClass( 'is-loaded' ).each( function () {
+				watchFrame( this );
+			} );
 			$slide.after( $copy );
 			toggleEmpty();
 			$copy.find( '.wp-swiper-slide__clone' ).trigger( 'focus' );
@@ -197,8 +247,11 @@
 				var $row = $( '<li class="wp-swiper-posters__item"></li>' ).data( 'slide', $slide );
 				var $thumb = $( '<span class="wp-swiper-posters__thumb"></span>' ).appendTo( $row );
 
+				var frame = frameOf( $slide );
 				if ( ! $img.prop( 'hidden' ) && $img.attr( 'src' ) ) {
 					$( '<img alt="">' ).attr( 'src', $img.attr( 'src' ) ).appendTo( $thumb );
+				} else if ( frame ) {
+					$thumb.append( frame );
 				} else {
 					$thumb.append( '<span class="dashicons dashicons-video-alt3" aria-hidden="true"></span>' );
 				}
@@ -251,6 +304,10 @@
 		// The slides' order changes the numbers.
 		$list.on( 'sortupdate', syncPosters );
 		syncPosters();
+		// The saved video slides' frames (the list above shows them once loaded).
+		$list.find( '.wp-swiper-slide__frame' ).each( function () {
+			watchFrame( this );
+		} );
 
 		/*
 		 * Image settings (the continuous scroll's separator): the hidden input

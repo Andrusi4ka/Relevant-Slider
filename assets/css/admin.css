@@ -330,6 +330,31 @@
 	display: none;
 }
 
+/* Without a poster: a frame of the video itself (admin-slides.js frames()),
+   once it has one; until then, or if it cannot load, the icon. */
+.wp-swiper-slide__frame {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.wp-swiper-slide__frame.is-loaded {
+	opacity: 1;
+}
+
+.wp-swiper-slide__thumb img:not([hidden]) ~ .wp-swiper-slide__frame {
+	display: none;
+}
+
+.wp-swiper-slide--video .wp-swiper-slide__thumb img[hidden] ~ .wp-swiper-slide__frame.is-loaded ~ .wp-swiper-slide__video-icon {
+	display: none;
+}
+
 .wp-swiper-slide--video .wp-swiper-slide__badge {
 	position: absolute;
 	bottom: 4px;

@@ -70,6 +70,7 @@ if ( ! isset( $wp_swiper_cases[ $wp_swiper_name ] ) ) {
 }
 $wp_swiper_case = $wp_swiper_cases[ $wp_swiper_name ] + array(
 	'photos'   => 8,
+	'video'    => false,
 	'captions' => false,
 );
 
@@ -93,9 +94,10 @@ if ( isset( $_GET['login'] ) ) {
 // What's new seen already (its window would be over the editor).
 update_user_meta( $wp_swiper_user->ID, WP_Swiper_Whats_New::META_SEEN, WP_SWIPER_VERSION );
 
-// The slides: the tests' own photos (media.php), as fixture.php's.
+// The slides: the tests' own photos (media.php), the video first where the
+// case asks for it, as fixture.php's.
 $wp_swiper_slides = array();
-$wp_swiper_ids    = wp_swiper_test_media( $wp_swiper_case['photos'] );
+$wp_swiper_ids    = wp_swiper_test_media( $wp_swiper_case['photos'], $wp_swiper_case['video'] );
 foreach ( $wp_swiper_ids as $wp_swiper_index => $wp_swiper_id ) {
 	$wp_swiper_slides[] = array(
 		'id'                 => $wp_swiper_id,

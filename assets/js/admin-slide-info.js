@@ -435,8 +435,11 @@
 		function showModalThumb( $row ) {
 			var $img = $row.find( '.wp-swiper-slide__thumb img' );
 			var $media = $modal.find( '.wp-swiper-modal__thumb-media' ).empty();
+			var frame = shared.frameOf( $row );
 			if ( ! $img.prop( 'hidden' ) && $img.attr( 'src' ) ) {
 				$( '<img alt="">' ).attr( 'src', $img.attr( 'src' ) ).appendTo( $media );
+			} else if ( frame ) {
+				$media.append( frame );
 			} else {
 				$media.append( '<span class="dashicons dashicons-video-alt3"></span>' );
 			}

@@ -190,6 +190,13 @@
     (`slider.js sweep()`, класи `wp-swiper-sweep-from` / `-in`, CSS
     `mask-position`); власне згасання Swiper вимкнено. Reduced motion —
     без анімації.
+  - **Кінець переходу Swiper повідомляє `sweep()`** (виправлено
+    2026-12-22): fade у Swiper закінчується на `transitionend` слайдів, а
+    Sweep цей transition вимикає, тож Swiper лишався `animating`, і з
+    Infinite loop стрілки, пагінація й autoplay спрацьовували лише раз.
+    `done()` на `animationend` маски (і таймером Speed + 50 мс — для
+    reduced motion) шле `transitionend` на wrapper, як сам Swiper.
+    Тест — `progress.spec.js` (випадок `fade-sweep-loop`).
   - **Події `wpswiper:change` немає**: велику біжучу стрічку користувач
     налаштовує сам, у темі. Не додавати без прохання.
   - Тести: `test-progress.php`, `test-sweep.php`; браузер —
@@ -197,6 +204,19 @@
     без знімків; у `fixture.php` ключ `labels` — Label на кожному, крім
     другого) і `admin-progress.spec.js`. Прев'ю в редакторі, як і для
     підпису, оновлюється кнопкою Update.
+
+- **Кадр відео замість іконки в редакторі** (2026-12-22, варіант
+  користувача з трьох: кадр самого відео / знімок у медіатеку / вручну):
+  відео з медіатеки без постера показує у списку слайдів, на сторінці
+  Video і у вікні слайда власний кадр — `<video muted preload="metadata">`
+  з `#t=1` (`slide_frame()`, `admin-slides.js watchFrame()` / `frameOf()`).
+  Файлів не створює, на сайт не впливає; постер (свій або featured image)
+  — над кадром, без постера кадр знову видно. Поки кадр не завантажився
+  або не може — іконка. YouTube / Vimeo — їхні мініатюри, як було. Знімок
+  кадру як картинки в медіатеку («Взяти кадр») — не робили; коли
+  постер знадобиться на сайті. Тести: `test-video-frame.php`,
+  `admin-video-frame.spec.js` (`admin-login.php` тепер бере ключ
+  `video` випадку, як `fixture.php`).
 
 - **Місце пагінації по пристроях** (2026-12-22, рішення користувача — для
   всіх типів пагінації, не лише Progress bars): Pagination position (і

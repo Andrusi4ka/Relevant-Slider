@@ -64,6 +64,20 @@ trait WP_Swiper_Admin_Slides {
 	}
 
 	/**
+	 * A video slide's own frame for its thumbnail, where it has no poster:
+	 * the video itself, muted, at its first second (#t=1; the browser fetches
+	 * only its start). Shown over the video icon once it has a picture
+	 * (admin-slides.js frames()); a poster hides it (admin.css).
+	 *
+	 * @param string $url The video's URL.
+	 */
+	private static function slide_frame( $url ) {
+		?>
+		<video class="wp-swiper-slide__frame" src="<?php echo esc_url( $url . '#t=1' ); ?>" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
+		<?php
+	}
+
+	/**
 	 * One slide row. Inputs use parallel arrays so DOM order = saved order.
 	 * Its caption, description and link are edited in the slide's window.
 	 * A video slide (.wp-swiper-slide--video): its poster as the thumbnail (a
@@ -86,10 +100,15 @@ trait WP_Swiper_Admin_Slides {
 			);
 		}
 		list( $caption, $description, $link, $position, $embed, $video, $own_poster, $thumb, $full, $title, $badge, $default ) = self::slide_item_data( $slide, $template );
+		// A video of the media library: a frame of its own under the poster (admin-slides.js frames()).
+		$frame = $video && ! $embed ? (string) wp_get_attachment_url( $slide['id'] ) : '';
 		?>
 		<li class="wp-swiper-slide<?php echo $video ? ' wp-swiper-slide--video' : ''; ?><?php echo $embed ? ' wp-swiper-slide--embed' : ''; ?>" data-title="<?php echo esc_attr( $title ); ?>" data-default-thumb="<?php echo esc_attr( $default ); ?>" data-full="<?php echo esc_attr( (string) $full ); ?>"<?php echo '' !== $position ? ' style="--wp-swiper-thumb-position:' . esc_attr( str_replace( ' ', '% ', $position ) . '%' ) . '"' : ''; ?>>
 			<div class="wp-swiper-slide__thumb">
 				<img src="<?php echo esc_attr( $thumb ); ?>" alt=""<?php echo $thumb ? '' : ' hidden'; ?>>
+				<?php if ( '' !== $frame ) : ?>
+					<?php self::slide_frame( $frame ); ?>
+				<?php endif; ?>
 				<span class="dashicons dashicons-video-alt3 wp-swiper-slide__video-icon" aria-hidden="true"></span>
 				<span class="wp-swiper-slide__badge"><?php echo esc_html( $badge ); ?></span>
 				<span class="wp-swiper-slide__tools">

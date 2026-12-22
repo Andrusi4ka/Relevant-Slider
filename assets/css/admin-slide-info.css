@@ -88,6 +88,7 @@ body.wp-swiper-modal-open {
 }
 
 .wp-swiper-modal__thumb-media {
+	position: relative; /* A video's frame (admin.css .wp-swiper-slide__frame) fills it. */
 	display: flex;
 	align-items: center;
 	justify-content: center;
