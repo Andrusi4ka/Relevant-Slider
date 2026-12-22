@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.14.1
+Stable tag: 3.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,10 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.15.0 =
+* Pagination per device: tablet and mobile can have a pagination of their own, or None, say bullets on a computer, progress bars on a tablet and none on a phone. Left empty, a device takes the larger screen's, so sliders made before look as they did.
+* Use as background (Slide, Fade): a new option, Show arrows and pagination. On, the background keeps its arrows, pagination and keyboard as set under Controls, over the block's content, which still takes every other click; the pagination is over the slides. Off by default: backgrounds made before stay without controls.
 
 = 3.14.1 =
 * Fixed: a Fade slider with the Sweep transition and Infinite loop on moved only once; after that the arrows, the pagination and the autoplay did nothing. Every move works again.

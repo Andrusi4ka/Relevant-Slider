@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Relevant Slider 3.14.1\n"
+"Project-Id-Version: Relevant Slider 3.15.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-swiper-main\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T22:54:04+01:00\n"
+"POT-Creation-Date: 2026-12-22T23:20:03+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wp-swiper\n"
@@ -195,32 +195,32 @@ msgid "Background position"
 msgstr ""
 
 #: includes/art-fields/content.php:216
-#: includes/settings-fields/controls.php:86
+#: includes/settings-fields/controls.php:88
 msgid "Left top"
 msgstr ""
 
 #: includes/art-fields/content.php:217
-#: includes/settings-fields/controls.php:87
+#: includes/settings-fields/controls.php:89
 msgid "Left center"
 msgstr ""
 
 #: includes/art-fields/content.php:218
-#: includes/settings-fields/controls.php:88
+#: includes/settings-fields/controls.php:90
 msgid "Left bottom"
 msgstr ""
 
 #: includes/art-fields/content.php:219
-#: includes/settings-fields/controls.php:89
+#: includes/settings-fields/controls.php:91
 msgid "Right top"
 msgstr ""
 
 #: includes/art-fields/content.php:220
-#: includes/settings-fields/controls.php:90
+#: includes/settings-fields/controls.php:92
 msgid "Right center"
 msgstr ""
 
 #: includes/art-fields/content.php:221
-#: includes/settings-fields/controls.php:91
+#: includes/settings-fields/controls.php:93
 msgid "Right bottom"
 msgstr ""
 
@@ -418,8 +418,8 @@ msgstr ""
 #: includes/art-fields/style.php:134
 #: includes/art-fields/text-mask.php:165
 #: includes/settings-fields/controls.php:44
-#: includes/settings-fields/controls.php:170
-#: includes/settings-fields/controls.php:198
+#: includes/settings-fields/controls.php:172
+#: includes/settings-fields/controls.php:200
 #: includes/settings-fields/layout-effects.php:92
 #: includes/settings-fields/layout-image.php:245
 #: includes/settings-fields/layout-thumbs.php:87
@@ -1495,8 +1495,8 @@ msgid "Slide"
 msgstr ""
 
 #: includes/settings-fields/content.php:119
-#: includes/settings-fields/controls.php:54
-#: includes/settings-fields/controls.php:209
+#: includes/settings-fields/controls.php:55
+#: includes/settings-fields/controls.php:211
 #: includes/settings-fields/layout-image.php:76
 msgid "None"
 msgstr ""
@@ -1619,7 +1619,7 @@ msgid "Use as background"
 msgstr ""
 
 #: includes/settings-fields/content.php:257
-msgid "The slider fills the block with the class below, behind its content, and plays on its own: Autoplay and Infinite loop are on; arrows, pagination, keyboard, slide links, captions, descriptions, the lightbox and Height are not used, the images are cropped to fill."
+msgid "The slider fills the block with the class below, behind its content, and plays on its own: Autoplay and Infinite loop are on; arrows, pagination and keyboard only with Show arrows and pagination (Slide, Fade); slide links, captions, descriptions, the lightbox and Height are not used, the images are cropped to fill."
 msgstr ""
 
 #: includes/settings-fields/content.php:263
@@ -1630,11 +1630,19 @@ msgstr ""
 msgid "Give this class to the row or column the slider is in (WPBakery: “Extra class name”) and enter it here. The nearest block around the slider with it is used; without one, the slider shows as usual."
 msgstr ""
 
-#: includes/settings-fields/content.php:275
+#: includes/settings-fields/content.php:277
+msgid "Show arrows and pagination"
+msgstr ""
+
+#: includes/settings-fields/content.php:280
+msgid "The arrows, pagination and keyboard set under Controls, over the block's content; the pagination over the slides. Off: the background has no controls. Dragging the slides stays off: the content is over them."
+msgstr ""
+
+#: includes/settings-fields/content.php:288
 msgid "Overlay color"
 msgstr ""
 
-#: includes/settings-fields/content.php:278
+#: includes/settings-fields/content.php:291
 msgid "A color over the slides, so that the content on them reads well. Its opacity says how much; at Opacity 0 there is none."
 msgstr ""
 
@@ -1654,176 +1662,180 @@ msgstr ""
 msgid "Auto (empty): 32px on the slider, 20px on the strip of thumbnails (Thumbnails effect). Their width follows."
 msgstr ""
 
-#: includes/settings-fields/controls.php:55
+#: includes/settings-fields/controls.php:56
 msgid "Bullets"
 msgstr ""
 
-#: includes/settings-fields/controls.php:56
+#: includes/settings-fields/controls.php:57
 msgid "Fraction (1 / 5)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:58
+#: includes/settings-fields/controls.php:59
 msgid "Progress bars"
 msgstr ""
 
-#: includes/settings-fields/controls.php:64
-#: includes/settings-fields/controls.php:81
+#: includes/settings-fields/controls.php:61
+msgid "Tablet and mobile can have their own, or None: no pagination there."
+msgstr ""
+
+#: includes/settings-fields/controls.php:66
+#: includes/settings-fields/controls.php:83
 msgid "Pagination position"
 msgstr ""
 
-#: includes/settings-fields/controls.php:69
+#: includes/settings-fields/controls.php:71
 #: includes/settings-fields/layout-image.php:21
 msgid "Bottom left"
 msgstr ""
 
-#: includes/settings-fields/controls.php:70
+#: includes/settings-fields/controls.php:72
 msgid "Bottom center"
 msgstr ""
 
-#: includes/settings-fields/controls.php:71
+#: includes/settings-fields/controls.php:73
 #: includes/settings-fields/layout-image.php:23
 msgid "Bottom right"
 msgstr ""
 
-#: includes/settings-fields/controls.php:72
+#: includes/settings-fields/controls.php:74
 #: includes/settings-fields/layout-image.php:16
 msgid "Top left"
 msgstr ""
 
-#: includes/settings-fields/controls.php:73
+#: includes/settings-fields/controls.php:75
 msgid "Top center"
 msgstr ""
 
-#: includes/settings-fields/controls.php:74
+#: includes/settings-fields/controls.php:76
 #: includes/settings-fields/layout-image.php:18
 msgid "Top right"
 msgstr ""
 
-#: includes/settings-fields/controls.php:97
+#: includes/settings-fields/controls.php:99
 msgid "Pagination placement"
 msgstr ""
 
-#: includes/settings-fields/controls.php:102
+#: includes/settings-fields/controls.php:104
 msgid "Over the slider"
 msgstr ""
 
-#: includes/settings-fields/controls.php:103
+#: includes/settings-fields/controls.php:105
 msgid "Outside the slider"
 msgstr ""
 
-#: includes/settings-fields/controls.php:109
+#: includes/settings-fields/controls.php:111
 msgid "Pagination offset (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:116
+#: includes/settings-fields/controls.php:118
 msgid "Distance from the slider edge (over the slider) or gap to the slider (outside). Tablet and mobile can have their own."
 msgstr ""
 
-#: includes/settings-fields/controls.php:124
+#: includes/settings-fields/controls.php:126
 msgid "Bullet width (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:135
+#: includes/settings-fields/controls.php:137
 msgid "Bullet height (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:147
+#: includes/settings-fields/controls.php:149
 msgid "Bullet border radius (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:155
+#: includes/settings-fields/controls.php:157
 msgid "Round"
 msgstr ""
 
-#: includes/settings-fields/controls.php:156
+#: includes/settings-fields/controls.php:158
 msgid "Empty: fully rounded, a circle or, when wider than tall, a pill. 0 = square corners."
 msgstr ""
 
-#: includes/settings-fields/controls.php:162
+#: includes/settings-fields/controls.php:164
 msgid "Space between bullets (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:176
+#: includes/settings-fields/controls.php:178
 msgid "Current bullet length (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:184
+#: includes/settings-fields/controls.php:186
 msgid "As the others"
 msgstr ""
 
-#: includes/settings-fields/controls.php:185
+#: includes/settings-fields/controls.php:187
 msgid "Makes the current bullet longer than the others, e.g. 24 for a pill: wider in a row, taller in a column (vertical sliders). It grows and shrinks smoothly. Empty: as the others."
 msgstr ""
 
-#: includes/settings-fields/controls.php:190
+#: includes/settings-fields/controls.php:192
 msgid "Fraction font size (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:205
+#: includes/settings-fields/controls.php:207
 msgid "Labels under the bars"
 msgstr ""
 
-#: includes/settings-fields/controls.php:210
+#: includes/settings-fields/controls.php:212
 msgid "Number (01)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:211
+#: includes/settings-fields/controls.php:213
 msgid "Title"
 msgstr ""
 
-#: includes/settings-fields/controls.php:212
+#: includes/settings-fields/controls.php:214
 msgid "Number and title"
 msgstr ""
 
-#: includes/settings-fields/controls.php:214
+#: includes/settings-fields/controls.php:216
 msgid "Title: each slide's Label (Slide info); a slide without one shows its number."
 msgstr ""
 
-#: includes/settings-fields/controls.php:219
+#: includes/settings-fields/controls.php:221
 msgid "Bar height (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:230
+#: includes/settings-fields/controls.php:232
 msgid "Space between bars (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:242
+#: includes/settings-fields/controls.php:244
 msgid "Bar width (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:250
+#: includes/settings-fields/controls.php:252
 msgid "Full width"
 msgstr ""
 
-#: includes/settings-fields/controls.php:251
+#: includes/settings-fields/controls.php:253
 msgid "Empty: the bars share the width of the slider (beside a vertical slider, 120px each)."
 msgstr ""
 
-#: includes/settings-fields/controls.php:256
+#: includes/settings-fields/controls.php:258
 msgid "Label font size (px)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:270
+#: includes/settings-fields/controls.php:272
 msgid "Own pagination colors"
 msgstr ""
 
-#: includes/settings-fields/controls.php:273
+#: includes/settings-fields/controls.php:275
 msgid "Off: white over the slider; outside it, the colour of the page’s text."
 msgstr ""
 
-#: includes/settings-fields/controls.php:280
+#: includes/settings-fields/controls.php:282
 msgid "Current"
 msgstr ""
 
-#: includes/settings-fields/controls.php:288
+#: includes/settings-fields/controls.php:290
 msgid "Others"
 msgstr ""
 
-#: includes/settings-fields/controls.php:296
+#: includes/settings-fields/controls.php:298
 msgid "Others’ opacity (%)"
 msgstr ""
 
-#: includes/settings-fields/controls.php:306
+#: includes/settings-fields/controls.php:308
 msgid "Keyboard control"
 msgstr ""
 
@@ -3422,12 +3434,12 @@ msgstr ""
 msgid "Play video"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-prepare.php:163
+#: includes/trait-wp-swiper-render-prepare.php:185
 msgid "Relevant Slider: this slider is set to be a background, but has no parent block class (Background)."
 msgstr ""
 
 #. translators: %s: CSS class name(s).
-#: includes/trait-wp-swiper-render-prepare.php:165
+#: includes/trait-wp-swiper-render-prepare.php:187
 msgid "Relevant Slider: no block with the class “%s” around this slider, so it is not a background. Give that class to its row or column."
 msgstr ""
 
