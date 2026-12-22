@@ -41,6 +41,7 @@ trait WP_Swiper_Admin_Modals {
 				$tabs = array(
 					'caption'     => __( 'Caption', 'wp-swiper' ),
 					'description' => __( 'Description', 'wp-swiper' ),
+					'label'       => __( 'Label', 'wp-swiper' ),
 					'link'        => __( 'Link', 'wp-swiper' ),
 				);
 				?>
@@ -62,7 +63,7 @@ trait WP_Swiper_Admin_Modals {
 	}
 
 	/**
-	 * The slide window's tabs: caption, description, link.
+	 * The slide window's tabs: caption, description, label, link.
 	 */
 	private static function slide_modal_body() {
 		?>
@@ -84,6 +85,16 @@ trait WP_Swiper_Admin_Modals {
 							<?php self::font_control( 'description_size' ); ?>
 							<?php self::font_control( 'description_weight' ); ?>
 							<?php self::color_control( 'description_color' ); ?>
+						</div>
+					</div>
+					<?php // Under the slide's bar with the Progress bars pagination (Controls). ?>
+					<div class="wp-swiper-modal__section wp-swiper-modal__label-tab" id="wp-swiper-modal-panel-label" role="tabpanel" data-tab="label" aria-labelledby="wp-swiper-modal-tab-label" hidden>
+						<h3 class="wp-swiper-modal__label screen-reader-text"><label for="wp-swiper-label-input"><?php esc_html_e( 'Label', 'wp-swiper' ); ?></label></h3>
+						<p class="description"><?php esc_html_e( 'A word or two under the slide\'s bar, when Pagination is Progress bars (Controls).', 'wp-swiper' ); ?></p>
+						<?php // The label as wide as the row, its color beside it. ?>
+						<div class="wp-swiper-modal__label-row">
+							<input type="text" id="wp-swiper-label-input" class="large-text" maxlength="<?php echo (int) WP_Swiper_Settings::LABEL_MAX; ?>">
+							<?php self::color_control( 'label_color' ); ?>
 						</div>
 					</div>
 					<?php // Not for video slides (a click on one is the player's): admin.js hides its tab. ?>

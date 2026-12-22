@@ -191,6 +191,9 @@ trait WP_Swiper_Admin_Slides {
 			<?php // And colors ("#rrggbb" or "rgba(r,g,b,a)"; empty: the Caption / Description page's). ?>
 			<input type="hidden" name="wp_swiper_slides[caption_color][]" value="<?php echo esc_attr( isset( $slide['caption_color'] ) ? WP_Swiper_Settings::sanitize_slide_color( $slide['caption_color'] ) : '' ); ?>">
 			<input type="hidden" name="wp_swiper_slides[description_color][]" value="<?php echo esc_attr( isset( $slide['description_color'] ) ? WP_Swiper_Settings::sanitize_slide_color( $slide['description_color'] ) : '' ); ?>">
+			<?php // Its Label: a word or two under its bar (Progress bars pagination). ?>
+			<input type="hidden" name="wp_swiper_slides[label][]" value="<?php echo esc_attr( isset( $slide['label'] ) ? WP_Swiper_Settings::sanitize_label( $slide['label'] ) : '' ); ?>">
+			<input type="hidden" name="wp_swiper_slides[label_color][]" value="<?php echo esc_attr( isset( $slide['label_color'] ) ? WP_Swiper_Settings::sanitize_slide_color( $slide['label_color'] ) : '' ); ?>">
 			<input type="hidden" name="wp_swiper_slides[link][]" value="<?php echo esc_attr( $link ); ?>">
 			<input type="hidden" name="wp_swiper_slides[new_tab][]" value="<?php echo empty( $slide['new_tab'] ) ? '0' : '1'; ?>">
 			<?php // Opens the slide's info window (caption, description, link). ?>
@@ -199,6 +202,7 @@ trait WP_Swiper_Admin_Slides {
 			<span class="wp-swiper-slide__marks">
 				<span class="wp-swiper-slide__mark" data-mark="caption"<?php echo '' !== $caption ? '' : ' hidden'; ?>><?php esc_html_e( 'Caption', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark" data-mark="description"<?php echo '' !== $description ? '' : ' hidden'; ?>><?php esc_html_e( 'Description', 'wp-swiper' ); ?></span>
+				<span class="wp-swiper-slide__mark" data-mark="label"<?php echo ! empty( $slide['label'] ) ? '' : ' hidden'; ?>><?php esc_html_e( 'Label', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark" data-mark="link"<?php echo '' !== $link && ! $video ? '' : ' hidden'; ?>><?php esc_html_e( 'Link', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark wp-swiper-slide__mark--position" data-mark="position"<?php echo '' !== $position ? '' : ' hidden'; ?>><?php esc_html_e( 'Position', 'wp-swiper' ); ?></span>
 			</span>
@@ -280,7 +284,7 @@ trait WP_Swiper_Admin_Slides {
 	}
 
 	/**
-	 * A slide's texts sent, sanitized: caption and description, their own
+	 * A slide's texts sent, sanitized: caption and description (and its Label), their own
 	 * font sizes per device ("20,16,"), weights ("700") and colors ("#rrggbb",
 	 * "rgba(r,g,b,a)"); '' for none (the plugin's, the tag's or the page's,
 	 * the Caption / Description page's).
@@ -298,6 +302,8 @@ trait WP_Swiper_Admin_Slides {
 			'description_weight' => null !== $value( 'description_weight' ) ? WP_Swiper_Settings::sanitize_font_weights( $value( 'description_weight' ) ) : '',
 			'caption_color'      => null !== $value( 'caption_color' ) ? WP_Swiper_Settings::sanitize_slide_color( $value( 'caption_color' ) ) : '',
 			'description_color'  => null !== $value( 'description_color' ) ? WP_Swiper_Settings::sanitize_slide_color( $value( 'description_color' ) ) : '',
+			'label'              => null !== $value( 'label' ) ? WP_Swiper_Settings::sanitize_label( $value( 'label' ) ) : '',
+			'label_color'        => null !== $value( 'label_color' ) ? WP_Swiper_Settings::sanitize_slide_color( $value( 'label_color' ) ) : '',
 		);
 	}
 }

@@ -55,6 +55,11 @@ class WP_Swiper_Settings {
 	const CUSTOM_CSS_MAX = 20000;
 
 	/**
+	 * The longest slide Label (characters): a word or two under its bar.
+	 */
+	const LABEL_MAX = 60;
+
+	/**
 	 * Effects that always show exactly one slide.
 	 */
 	const SINGLE_SLIDE_EFFECTS = array( 'fade', 'cube', 'flip', 'cards', 'creative', 'thumbs', 'collage' );

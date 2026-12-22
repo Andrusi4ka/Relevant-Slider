@@ -497,7 +497,7 @@
 		// Their own class, .is-unused: .is-disabled belongs to the locks above,
 		// which run first (syncFields) and may enable a control this then disables again.
 		var $controlsBox = $( '#wp-swiper-page-controls' );
-		var $controlsUnused = $controlsBox.find( [ 'pagination', 'pagination_position', 'pagination_position_vertical', 'pagination_placement', 'pagination_offset', 'pagination_bullet_width', 'pagination_bullet_height', 'pagination_bullet_radius', 'pagination_bullet_gap', 'pagination_bullet_active', 'pagination_fraction_size', 'pagination_colors', 'pagination_color', 'pagination_inactive_color', 'pagination_inactive_opacity', 'keyboard' ].map( function ( name ) {
+		var $controlsUnused = $controlsBox.find( [ 'pagination', 'pagination_position', 'pagination_position_vertical', 'pagination_placement', 'pagination_offset', 'pagination_bullet_width', 'pagination_bullet_height', 'pagination_bullet_radius', 'pagination_bullet_gap', 'pagination_bullet_active', 'pagination_fraction_size', 'pagination_progress_labels', 'pagination_progress_height', 'pagination_progress_gap', 'pagination_progress_width', 'pagination_progress_font_size', 'pagination_colors', 'pagination_color', 'pagination_inactive_color', 'pagination_inactive_opacity', 'keyboard' ].map( function ( name ) {
 			return '.wp-swiper-field[data-field="' + name + '"]';
 		} ).join( ', ' ) );
 		var controlsLocked = false;
@@ -719,6 +719,10 @@
 				return $( this ).val() === 'custom';
 			} ).length > 0;
 			field( 'thumbs_ratio_custom' ).toggle( customRatio );
+			// Fade: the Sweep's side and edge, while it sweeps.
+			var sweep = s.effect === 'fade' && $( '#wp-swiper-fade_transition' ).val() === 'sweep';
+			field( 'fade_sweep_from' ).toggle( sweep );
+			field( 'fade_sweep_soft' ).toggle( sweep );
 			// Cube: the shadow's size and offset with the shadow; face shading
 			// not with "Contain" (it would shade the empty band too).
 			var cubeShadow = $( '#wp-swiper-cube_shadow' ).is( ':checked' );
@@ -875,15 +879,22 @@
 			// Its look: the bullets' or the fraction's, and its own colours once on
 			// (the fraction has one colour: the current one's).
 			var bullets = paginated && $( '#wp-swiper-pagination' ).val() === 'bullets';
+			var progress = paginated && $( '#wp-swiper-pagination' ).val() === 'progress';
 			[ 'pagination_bullet_width', 'pagination_bullet_height', 'pagination_bullet_radius', 'pagination_bullet_gap', 'pagination_bullet_active' ].forEach( function ( name ) {
 				field( name ).toggle( bullets );
 			} );
-			field( 'pagination_fraction_size' ).toggle( paginated && ! bullets );
+			field( 'pagination_fraction_size' ).toggle( paginated && ! bullets && ! progress );
+			// Progress bars: their sizes and labels.
+			[ 'pagination_progress_labels', 'pagination_progress_height', 'pagination_progress_gap', 'pagination_progress_width' ].forEach( function ( name ) {
+				field( name ).toggle( progress );
+			} );
+			field( 'pagination_progress_font_size' ).toggle( progress && $( '#wp-swiper-pagination_progress_labels' ).val() !== 'none' );
 			field( 'pagination_colors' ).toggle( paginated );
 			var ownColors = paginated && $( '#wp-swiper-pagination_colors' ).is( ':checked' );
 			field( 'pagination_color' ).toggle( ownColors );
-			field( 'pagination_inactive_color' ).toggle( ownColors && bullets );
-			field( 'pagination_inactive_opacity' ).toggle( ownColors && bullets );
+			// The others' colour: the bullets' and the bars' (their track and labels).
+			field( 'pagination_inactive_color' ).toggle( ownColors && ( bullets || progress ) );
+			field( 'pagination_inactive_opacity' ).toggle( ownColors && ( bullets || progress ) );
 		}
 
 		// Collage: the Style of the device being edited and the preview's

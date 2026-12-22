@@ -50,7 +50,8 @@ trait WP_Swiper_Render_Style {
 				'--wp-swiper-pagination-offset:' . (int) $settings['pagination_offset'] . 'px',
 				'--swiper-navigation-color:' . $settings['navigation_color'],
 			),
-			self::carousel_style( $settings, $slides )
+			self::carousel_style( $settings, $slides ),
+			self::sweep_style( $settings )
 		);
 		// Effect shadows (Coverflow, Cards, Creative): their color, with its
 		// opacity (slider.css; as js_config()'s "shadows": not with Contain).
@@ -144,7 +145,7 @@ trait WP_Swiper_Render_Style {
 				}
 			}
 		}
-		return array_merge( $style, self::pagination_style( $settings ) );
+		return array_merge( $style, self::pagination_style( $settings ), self::progress_style( $settings ) );
 	}
 
 	/**

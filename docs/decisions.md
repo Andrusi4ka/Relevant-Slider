@@ -155,6 +155,49 @@
   (`fillHeight()`, лайтбокс, фон у `frontend.js`) — як було. Тест
   `test_its_files` у `test-drift.php` перевіряє, що спільних немає.
 
+- **Progress bars і Sweep** (2026-12-22, варіант C користувача — для банера
+  з кліпами, як «Fart klipp» у демо Fjordeventyret):
+  - **Pagination → Progress bars** — третій тип пагінації, для всіх ефектів
+    зі Swiper (фото й відео). Значення `progress`, **не** `progressbar`:
+    старе `progressbar` міграція (`trait-wp-swiper-settings-upgrade.php`)
+    безумовно переводить у bullets. Смужка на кожен крок; поточна
+    заповнюється з autoplay (`autoplayTimeLeft`), з відео, якого слайдер
+    чекає (`currentTime / duration`), або таймером розгорнутого слайда;
+    пройдені повні, наступні порожні; без autoplay поточна повна. Клік —
+    на свій слайд. Поля: Labels, Height, Gap, Width (порожньо — уся
+    ширина), Font size — усі по пристроях, крім Labels. Кольори — ті самі
+    поля пагінації (поточний / неактивний і його прозорість).
+  - **Label** — нове поле слайда, вкладка Slide info (Caption,
+    Description, **Label**, Link), до `LABEL_MAX` = 60 символів, простий
+    текст (`sanitize_label()`), і для відео. Caption для цього не брати:
+    довгий, з розміткою, показується на слайді. Редактор (TinyMCE) для
+    Label — ні: підпис усередині кнопки смужки.
+  - **Колір Label — свій у кожного слайда** (2026-12-22, рішення
+    користувача): `label_color`, у вкладці Label в одному рядку з полем
+    (поле на всю ширину, `.wp-swiper-modal__label-row`), той самий
+    `color_control()` Default / Custom, що в Caption і Description
+    (`COLOR_PROPS` у `admin-colors.js`; Default — колір Current пагінації).
+    На сайті — `--wp-swiper-progress-label-color` на смужці; порожньо —
+    кольори пагінації (Inactive / Current), як раніше.
+  - **Labels**: None / Number / **Title (за замовчуванням)** / Number +
+    Title. Слайд без Label при Title показує свій номер (01, 02…) — вибір
+    мій, користувач не відповів; aria-label смужки — Label або номер.
+  - **Sweep — лише в ефекту Fade** (поле Transition: Dissolve / Sweep,
+    напрямок, м'якість краю 0–100 %, тривалість — Speed). Fade ще є в
+    Thumbnails, Collage (Photo swapping) і Description — туди Sweep не
+    додавали (кожен ефект незалежний; додавати окремо, коли знадобиться).
+    Наступний слайд лягає над попереднім маскою з м'яким краєм
+    (`slider.js sweep()`, класи `wp-swiper-sweep-from` / `-in`, CSS
+    `mask-position`); власне згасання Swiper вимкнено. Reduced motion —
+    без анімації.
+  - **Події `wpswiper:change` немає**: велику біжучу стрічку користувач
+    налаштовує сам, у темі. Не додавати без прохання.
+  - Тести: `test-progress.php`, `test-sweep.php`; браузер —
+    `progress.spec.js` (випадки `progress`, `progress-title`, `fade-sweep`,
+    без знімків; у `fixture.php` ключ `labels` — Label на кожному, крім
+    другого) і `admin-progress.spec.js`. Прев'ю в редакторі, як і для
+    підпису, оновлюється кнопкою Update.
+
 - **Layout однаковий для всіх ефектів** (2026-11-05): головний блок ефекту
   (Effect / Arrangement / Art чи Text mask) → **Size** → власні блоки
   ефекту (Content…, Slides, Letters, Strips) → Look → Zoom → Background.

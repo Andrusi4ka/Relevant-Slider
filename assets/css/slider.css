@@ -687,3 +687,230 @@
 	--swiper-pagination-bullet-inactive-opacity: var(--wp-swiper-pag-inactive-opacity);
 	--swiper-pagination-fraction-color: var(--wp-swiper-pag-color);
 }
+
+/* Progress bars pagination (slider.js progressBars()): a bar per slide
+   with its label, in a row sharing the width (or each "Bar width"), a
+   column beside a vertical slider. The track and the labels in the others'
+   colour, the fill and the current label in the current one's. */
+.wp-swiper {
+	--wp-swiper-progress-h: var(--wp-swiper-progress-height, 3px);
+	--wp-swiper-progress-g: var(--wp-swiper-progress-gap, 8px);
+	--wp-swiper-progress-w: var(--wp-swiper-progress-width, none);
+	--wp-swiper-progress-v: var(--wp-swiper-progress-width, 120px);
+	--wp-swiper-progress-f: var(--wp-swiper-progress-font, 14px);
+}
+
+@media (max-width: 1024px) {
+	.wp-swiper {
+		--wp-swiper-progress-h: var(--wp-swiper-progress-height-tablet, var(--wp-swiper-progress-height, 3px));
+		--wp-swiper-progress-g: var(--wp-swiper-progress-gap-tablet, var(--wp-swiper-progress-gap, 8px));
+		--wp-swiper-progress-w: var(--wp-swiper-progress-width-tablet, var(--wp-swiper-progress-width, none));
+		--wp-swiper-progress-v: var(--wp-swiper-progress-width-tablet, var(--wp-swiper-progress-width, 120px));
+		--wp-swiper-progress-f: var(--wp-swiper-progress-font-tablet, var(--wp-swiper-progress-font, 14px));
+	}
+}
+
+@media (max-width: 767px) {
+	.wp-swiper {
+		--wp-swiper-progress-h: var(--wp-swiper-progress-height-mobile, var(--wp-swiper-progress-height-tablet, var(--wp-swiper-progress-height, 3px)));
+		--wp-swiper-progress-g: var(--wp-swiper-progress-gap-mobile, var(--wp-swiper-progress-gap-tablet, var(--wp-swiper-progress-gap, 8px)));
+		--wp-swiper-progress-w: var(--wp-swiper-progress-width-mobile, var(--wp-swiper-progress-width-tablet, var(--wp-swiper-progress-width, none)));
+		--wp-swiper-progress-v: var(--wp-swiper-progress-width-mobile, var(--wp-swiper-progress-width-tablet, var(--wp-swiper-progress-width, 120px)));
+		--wp-swiper-progress-f: var(--wp-swiper-progress-font-mobile, var(--wp-swiper-progress-font-tablet, var(--wp-swiper-progress-font, 14px)));
+	}
+}
+
+.wp-swiper .swiper-pagination.wp-swiper-progress {
+	display: flex;
+	gap: var(--wp-swiper-progress-g);
+	line-height: 1.25;
+	text-align: left;
+	color: var(--swiper-pagination-color, #fff);
+}
+
+.wp-swiper--pag-center .wp-swiper-progress.swiper-pagination-horizontal {
+	justify-content: center;
+}
+
+.wp-swiper--pag-right .wp-swiper-progress.swiper-pagination-horizontal {
+	justify-content: flex-end;
+}
+
+.wp-swiper-progress.swiper-pagination-vertical {
+	flex-direction: column;
+}
+
+.wp-swiper .wp-swiper-progress__item {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	max-width: var(--wp-swiper-progress-w);
+	margin: 0;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.wp-swiper .swiper-pagination-vertical .wp-swiper-progress__item {
+	flex: 0 0 auto;
+	width: var(--wp-swiper-progress-v);
+	max-width: none;
+}
+
+.wp-swiper .wp-swiper-progress__item:focus-visible {
+	outline: 2px solid var(--swiper-pagination-color, #fff);
+	outline-offset: 2px;
+}
+
+.wp-swiper-progress__bar {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	height: var(--wp-swiper-progress-h);
+	border-radius: 999px;
+}
+
+.wp-swiper-progress__bar::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--swiper-pagination-bullet-inactive-color, #fff);
+	opacity: var(--swiper-pagination-bullet-inactive-opacity, 0.5);
+}
+
+.wp-swiper-progress__fill {
+	position: absolute;
+	inset: 0;
+	background: var(--swiper-pagination-color, #fff);
+	transform: scaleX(var(--wp-swiper-progress, 0));
+	transform-origin: left center;
+}
+
+.wp-swiper-progress__label {
+	overflow: hidden;
+	font-size: var(--wp-swiper-progress-f);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	/* A slide's own color (Slide info, Label), else the pagination's. */
+	color: var(--wp-swiper-progress-label-color, var(--swiper-pagination-bullet-inactive-color, #fff));
+	opacity: 0.75;
+	transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.wp-swiper-progress__item.is-current .wp-swiper-progress__label,
+.wp-swiper-progress__item:hover .wp-swiper-progress__label {
+	color: var(--wp-swiper-progress-label-color, var(--swiper-pagination-color, #fff));
+	opacity: 1;
+}
+
+.wp-swiper-progress__label b {
+	margin-right: 0.5em;
+	font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-swiper-progress__label {
+		transition: none;
+	}
+}
+
+/* Fade's Sweep (slider.js sweep()): Swiper's fading off; the slide coming
+   in over the one going, revealed by a mask whose soft edge (Edge softness,
+   % of the slider) moves across from the side set, in the Transition speed. */
+.wp-swiper--sweep .swiper-slide {
+	opacity: 0 !important;
+	transition-property: none !important;
+}
+
+.wp-swiper--sweep .swiper-slide.swiper-slide-active,
+.wp-swiper--sweep .swiper-slide.wp-swiper-sweep-from {
+	opacity: 1 !important;
+}
+
+.wp-swiper--sweep .swiper-slide.wp-swiper-sweep-from {
+	z-index: 1;
+}
+
+.wp-swiper--sweep .swiper-slide.swiper-slide-active {
+	z-index: 2;
+}
+
+.wp-swiper--sweep .swiper-slide.wp-swiper-sweep-in {
+	--wp-swiper-sweep-a: calc(50% - var(--wp-swiper-sweep-soft, 30%) / 6);
+	--wp-swiper-sweep-b: calc(50% + var(--wp-swiper-sweep-soft, 30%) / 6);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	animation: var(--wp-swiper-speed, 600ms) cubic-bezier(0.45, 0.05, 0.25, 1) both;
+}
+
+.wp-swiper--sweep-from-left .swiper-slide.wp-swiper-sweep-in,
+.wp-swiper--sweep-from-right .swiper-slide.wp-swiper-sweep-in {
+	-webkit-mask-size: 300% 100%;
+	mask-size: 300% 100%;
+}
+
+.wp-swiper--sweep-from-top .swiper-slide.wp-swiper-sweep-in,
+.wp-swiper--sweep-from-bottom .swiper-slide.wp-swiper-sweep-in {
+	-webkit-mask-size: 100% 300%;
+	mask-size: 100% 300%;
+}
+
+.wp-swiper--sweep-from-left .swiper-slide.wp-swiper-sweep-in {
+	-webkit-mask-image: linear-gradient(to right, #000 0, #000 var(--wp-swiper-sweep-a), transparent var(--wp-swiper-sweep-b), transparent 100%);
+	mask-image: linear-gradient(to right, #000 0, #000 var(--wp-swiper-sweep-a), transparent var(--wp-swiper-sweep-b), transparent 100%);
+	animation-name: wp-swiper-sweep-left;
+}
+
+.wp-swiper--sweep-from-right .swiper-slide.wp-swiper-sweep-in {
+	-webkit-mask-image: linear-gradient(to left, #000 0, #000 var(--wp-swiper-sweep-a), transparent var(--wp-swiper-sweep-b), transparent 100%);
+	mask-image: linear-gradient(to left, #000 0, #000 var(--wp-swiper-sweep-a), transparent var(--wp-swiper-sweep-b), transparent 100%);
+	animation-name: wp-swiper-sweep-right;
+}
+
+.wp-swiper--sweep-from-top .swiper-slide.wp-swiper-sweep-in {
+	-webkit-mask-image: linear-gradient(to bottom, #000 0, #000 var(--wp-swiper-sweep-a), transparent var(--wp-swiper-sweep-b), transparent 100%);
+	mask-image: linear-gradient(to bottom, #000 0, #000 var(--wp-swiper-sweep-a), transparent var(--wp-swiper-sweep-b), transparent 100%);
+	animation-name: wp-swiper-sweep-top;
+}
+
+.wp-swiper--sweep-from-bottom .swiper-slide.wp-swiper-sweep-in {
+	-webkit-mask-image: linear-gradient(to top, #000 0, #000 var(--wp-swiper-sweep-a), transparent var(--wp-swiper-sweep-b), transparent 100%);
+	mask-image: linear-gradient(to top, #000 0, #000 var(--wp-swiper-sweep-a), transparent var(--wp-swiper-sweep-b), transparent 100%);
+	animation-name: wp-swiper-sweep-bottom;
+}
+
+@keyframes wp-swiper-sweep-left {
+	from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+	to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
+@keyframes wp-swiper-sweep-right {
+	from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+	to { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+}
+
+@keyframes wp-swiper-sweep-top {
+	from { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+	to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
+@keyframes wp-swiper-sweep-bottom {
+	from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+	to { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-swiper--sweep .swiper-slide.wp-swiper-sweep-in {
+		animation: none;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+}

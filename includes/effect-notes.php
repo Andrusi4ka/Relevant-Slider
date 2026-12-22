@@ -26,6 +26,7 @@ return array(
 		),
 		'fade'      => array(
 			__( 'One slide at a time, fading into the next', 'wp-swiper' ),
+			__( 'Sweep: the next slide comes in over the last with a soft edge, from a side', 'wp-swiper' ),
 			__( 'Video slides; autoplay can wait for a video to end', 'wp-swiper' ),
 			__( 'Ken Burns zoom, zoom on hover, image shadow, gradient', 'wp-swiper' ),
 			__( 'Can be the background of its row or column', 'wp-swiper' ),

@@ -1,0 +1,125 @@
+// Progress bars (cases.php "progress", "progress-title") and the Fade effect's
+// Sweep (cases.php "fade-sweep"): a bar per slide with its label, the number
+// where a slide has none, a click goes to its slide, the bar fills with the
+// autoplay; Sweep lays the next slide over the last with a mask, then clears.
+const { test, expect } = require( '@playwright/test' );
+
+const FIXTURE = '/wp-content/plugins/' + require( 'path' ).basename( require( 'path' ).resolve( __dirname, '../..' ) ) + '/tests/browser/fixture.php';
+
+async function open( page, name ) {
+	const errors = [];
+	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+	page.on( 'console', ( message ) => {
+		if ( 'error' === message.type() ) {
+			errors.push( message.text() );
+		}
+	} );
+	await page.goto( FIXTURE + '?case=' + name );
+	await page.waitForSelector( '.wp-swiper--ready' );
+	return errors;
+}
+
+function bars( page ) {
+	return page.$$eval( '.wp-swiper-progress__item', ( list ) => list.map( ( item ) => ( {
+		label: item.querySelector( '.wp-swiper-progress__label' ) ? item.querySelector( '.wp-swiper-progress__label' ).textContent : null,
+		aria: item.getAttribute( 'aria-label' ),
+		current: item.classList.contains( 'is-current' ),
+		done: item.classList.contains( 'is-done' ),
+		fill: Number( getComputedStyle( item ).getPropertyValue( '--wp-swiper-progress' ) || 0 ),
+	} ) ) );
+}
+
+test.describe( 'progress bars', () => {
+	test.use( { contextOptions: { reducedMotion: 'no-preference' } } );
+
+	test( 'a bar per slide, number and title, a click goes to its slide', async ( { page } ) => {
+		const errors = await open( page, 'progress' );
+		expect( errors ).toEqual( [] );
+		// Swiper's own bullets not drawn.
+		expect( await page.locator( '.swiper-pagination-bullet' ).count() ).toBe( 0 );
+
+		let list = await bars( page );
+		expect( list.map( ( bar ) => bar.label ) ).toEqual( [ '01Label 1', '02', '03Label 3', '04Label 4' ] );
+		expect( list.map( ( bar ) => bar.aria ) ).toEqual( [ 'Label 1', '2', 'Label 3', 'Label 4' ] );
+		// The third slide's own color (fixture.php), the others the pagination's.
+		const colors = await page.$$eval( '.wp-swiper-progress__label', ( labels ) => labels.map( ( label ) => getComputedStyle( label ).color ) );
+		expect( colors[ 2 ] ).toBe( 'rgb(255, 0, 0)' );
+		expect( colors[ 1 ] ).not.toBe( 'rgb(255, 0, 0)' );
+		// No autoplay: the current one full, the others empty.
+		expect( list.map( ( bar ) => bar.fill ) ).toEqual( [ 1, 0, 0, 0 ] );
+
+		await page.locator( '.wp-swiper-progress__item' ).nth( 2 ).click();
+		await expect.poll( () => page.$eval( '.swiper', ( node ) => node.swiper.realIndex ) ).toBe( 2 );
+		list = await bars( page );
+		expect( list.map( ( bar ) => bar.current ) ).toEqual( [ false, false, true, false ] );
+		expect( list.map( ( bar ) => bar.done ) ).toEqual( [ true, true, false, false ] );
+		expect( await page.locator( '.wp-swiper-progress__item[aria-current="true"]' ).count() ).toBe( 1 );
+
+		// The bars laid out in a row, under the photos.
+		const boxes = await page.$$eval( '.wp-swiper-progress__item', ( list ) => list.map( ( item ) => item.getBoundingClientRect().top ) );
+		expect( new Set( boxes.map( Math.round ) ).size ).toBe( 1 );
+	} );
+
+	test( 'title by default: the number in place of a missing title; filled by the autoplay', async ( { page } ) => {
+		const errors = await open( page, 'progress-title' );
+		expect( errors ).toEqual( [] );
+		const list = await bars( page );
+		expect( list.map( ( bar ) => bar.label ) ).toEqual( [ 'Label 1', '02', 'Label 3', 'Label 4' ] );
+
+		// The current bar fills over the delay (2 s), then the next one starts.
+		await page.waitForTimeout( 900 );
+		const half = ( await bars( page ) )[ 0 ].fill;
+		expect( half ).toBeGreaterThan( 0.2 );
+		expect( half ).toBeLessThan( 0.9 );
+		await expect.poll( async () => ( await bars( page ) )[ 1 ].current, { timeout: 4000 } ).toBe( true );
+		expect( ( await bars( page ) )[ 0 ].fill ).toBe( 1 );
+	} );
+} );
+
+test.describe( 'fade sweep', () => {
+	test.use( { contextOptions: { reducedMotion: 'no-preference' } } );
+
+	test( 'the next slide comes in over the last with a mask, then the classes go', async ( { page } ) => {
+		const errors = await open( page, 'fade-sweep' );
+		expect( errors ).toEqual( [] );
+		const root = page.locator( '.wp-swiper' ).first();
+		await expect( root ).toHaveClass( /wp-swiper--sweep/ );
+		await expect( root ).toHaveClass( /wp-swiper--sweep-from-right/ );
+		expect( await root.evaluate( ( node ) => getComputedStyle( node ).getPropertyValue( '--wp-swiper-sweep-soft' ).trim() ) ).toBe( '40%' );
+
+		await page.locator( '.swiper-button-next' ).first().click();
+		// Half way: the last slide still shown under the new one, the new one masked.
+		await page.waitForTimeout( 400 );
+		const mid = await page.$$eval( '.swiper-slide', ( list ) => list.map( ( slide ) => ( {
+			from: slide.classList.contains( 'wp-swiper-sweep-from' ),
+			in: slide.classList.contains( 'wp-swiper-sweep-in' ),
+			opacity: getComputedStyle( slide ).opacity,
+			mask: getComputedStyle( slide ).maskImage || getComputedStyle( slide ).webkitMaskImage,
+			animation: getComputedStyle( slide ).animationName,
+		} ) ) );
+		expect( mid[ 0 ].from ).toBe( true );
+		expect( mid[ 0 ].opacity ).toBe( '1' );
+		expect( mid[ 1 ].in ).toBe( true );
+		expect( mid[ 1 ].mask ).toMatch( /gradient/ );
+		expect( mid[ 1 ].animation ).toBe( 'wp-swiper-sweep-right' );
+		// The others not shown.
+		mid.slice( 2 ).forEach( ( slide ) => expect( slide.opacity ).toBe( '0' ) );
+
+		// After it: only the new one, no classes left.
+		await expect.poll( () => page.locator( '.wp-swiper-sweep-in, .wp-swiper-sweep-from' ).count(), { timeout: 3000 } ).toBe( 0 );
+		const after = await page.$$eval( '.swiper-slide', ( list ) => list.map( ( slide ) => getComputedStyle( slide ).opacity ) );
+		expect( after[ 1 ] ).toBe( '1' );
+		expect( after.filter( ( opacity ) => '1' === opacity ).length ).toBe( 1 );
+	} );
+
+	test( 'reduced motion: no sweep animation', async ( { browser } ) => {
+		const context = await browser.newContext( { reducedMotion: 'reduce', ignoreHTTPSErrors: true, baseURL: test.info().project.use.baseURL } );
+		const page = await context.newPage();
+		await open( page, 'fade-sweep' );
+		await page.locator( '.swiper-button-next' ).first().click();
+		await page.waitForTimeout( 200 );
+		const names = await page.$$eval( '.swiper-slide', ( list ) => list.map( ( slide ) => getComputedStyle( slide ).animationName ) );
+		expect( names.every( ( name ) => 'none' === name ) ).toBe( true );
+		await context.close();
+	} );
+} );

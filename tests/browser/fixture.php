@@ -35,6 +35,7 @@ $wp_swiper_case = $wp_swiper_cases[ $wp_swiper_name ] + array(
 	'photos'   => 8,
 	'video'    => false,
 	'captions' => false,
+	'labels'   => false,
 	'block'    => false,
 );
 
@@ -55,6 +56,10 @@ foreach ( $wp_swiper_ids as $wp_swiper_index => $wp_swiper_id ) {
 		'caption_color'      => '',
 		'description_color'  => '',
 		'link'               => '',
+		// A label on each but the second (Progress bars' number in its place).
+		'label'              => $wp_swiper_case['labels'] && 1 !== $wp_swiper_index ? 'Label ' . ( $wp_swiper_index + 1 ) : '',
+		// And the third its own color.
+		'label_color'        => $wp_swiper_case['labels'] && 2 === $wp_swiper_index ? '#ff0000' : '',
 		'new_tab'            => false,
 		'poster'             => 0,
 		'position'           => '',

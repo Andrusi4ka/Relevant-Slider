@@ -37,7 +37,8 @@
 		 * Description page's or the page's text) or Custom, which shows the
 		 * field; its Default goes back to that page's color.
 		 */
-		var COLOR_PROPS = [ 'caption_color', 'description_color' ];
+		// And its Label's (Progress bars): Default is the pagination's colors.
+		var COLOR_PROPS = [ 'caption_color', 'description_color', 'label_color' ];
 		shared.COLOR_PROPS = COLOR_PROPS;
 		var COLOR_PICK = '.wp-swiper-color-pick';
 		// The eyedropper's icon: WP Banner's pipette, in the button's color
@@ -64,8 +65,8 @@
 
 		// Where Custom starts: the Caption / Description page's color.
 		function defaultColor( prop ) {
-			var value = String( $( '[name="wp_swiper_settings[' + prop + ']"]' ).val() || '' ).toLowerCase();
-			return /^#[0-9a-f]{6}$/.test( value ) ? value : ( prop === 'caption_color' ? '#ffffff' : '#333333' );
+			var value = String( $( '[name="wp_swiper_settings[' + ( prop === 'label_color' ? 'pagination_color' : prop ) + ']"]' ).val() || '' ).toLowerCase();
+			return /^#[0-9a-f]{6}$/.test( value ) ? value : ( prop === 'description_color' ? '#333333' : '#ffffff' );
 		}
 
 		// "#rrggbb" / "rgba(r,g,b,a)" as { hex, alpha }; null for anything else.

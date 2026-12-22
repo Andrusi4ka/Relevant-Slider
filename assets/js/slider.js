@@ -595,6 +595,11 @@
 		var count = config.slideCount;
 		var type = config.pagination;
 
+		if ( type === 'progress' ) {
+			progressBars( pager, controller, config, swiper );
+			return;
+		}
+
 		// Slides per group: one bullet (fraction step) per group of real slides,
 		// as Swiper's own pagination does; the group size follows the device.
 		function group() {
@@ -661,6 +666,171 @@
 			swiper.on( 'breakpoint', function () {
 				build();
 				update( controller.current() );
+			} );
+		}
+	}
+
+	/**
+	 * Progress bars pagination: a bar per slide (per group of slides) with its
+	 * label (render.php progress_config(): none, number, title or both; a
+	 * slide without a Label shows its number). The bars before the current one
+	 * are full, those after it empty; the current one fills while it is shown:
+	 * with the slider's autoplay over its delay (Swiper's own: as it counts,
+	 * pauses on hover included), with "Next slide when the video ends" as its
+	 * video plays. Without autoplay the bars are tabs: the current one full.
+	 * A click on a bar shows its slide.
+	 */
+	function progressBars( pager, controller, config, swiper ) {
+		var count = config.slideCount;
+		var info = config.progress || { labels: 'none', titles: [] };
+		var auto = config.autoplay;
+		var items = [];
+		var step = 0;
+		var started = 0;
+		// Swiper's autoplay tells what is left of its delay (autoplayTimeLeft).
+		var swiperLeft = null;
+
+		function group() {
+			return config.group ? Math.max( 1, Number( config.group[ device() ] ) || 1 ) : 1;
+		}
+
+		function steps() {
+			return Math.ceil( count / group() );
+		}
+
+		pager.classList.add( 'wp-swiper-progress', 'swiper-pagination-' + ( swiper.isHorizontal() ? 'horizontal' : 'vertical' ) );
+
+		function item( i ) {
+			var number = ( i < 9 ? '0' : '' ) + ( i + 1 );
+			var title = info.titles[ i * group() ] || '';
+			var button = document.createElement( 'button' );
+			var bar = document.createElement( 'span' );
+			button.type = 'button';
+			button.className = 'wp-swiper-progress__item';
+			button.setAttribute( 'data-index', i * group() );
+			button.setAttribute( 'aria-label', title || String( i + 1 ) );
+			bar.className = 'wp-swiper-progress__bar';
+			bar.appendChild( document.createElement( 'span' ) ).className = 'wp-swiper-progress__fill';
+			button.appendChild( bar );
+			var kind = info.labels === 'title' && ! title ? 'number' : info.labels;
+			if ( kind !== 'none' ) {
+				var label = button.appendChild( document.createElement( 'span' ) );
+				label.className = 'wp-swiper-progress__label';
+				label.setAttribute( 'aria-hidden', 'true' );
+				// The slide's own color (checked by render.php), current or not.
+				var color = info.colors && info.colors[ i * group() ];
+				if ( color ) {
+					button.style.setProperty( '--wp-swiper-progress-label-color', color );
+				}
+				if ( kind === 'number' || kind === 'both' ) {
+					label.appendChild( document.createElement( 'b' ) ).textContent = number;
+				}
+				if ( kind === 'title' || kind === 'both' ) {
+					label.appendChild( document.createElement( 'span' ) ).textContent = title;
+				}
+			}
+			return button;
+		}
+
+		function build() {
+			pager.innerHTML = '';
+			items = [];
+			for ( var i = 0; i < steps(); i++ ) {
+				items.push( pager.appendChild( item( i ) ) );
+			}
+		}
+
+		function fill( i, part ) {
+			if ( items[ i ] ) {
+				items[ i ].style.setProperty( '--wp-swiper-progress', Math.max( 0, Math.min( 1, part ) ).toFixed( 4 ) );
+			}
+		}
+
+		function show( index ) {
+			step = Math.floor( index / group() );
+			started = window.performance.now();
+			swiperLeft = null;
+			items.forEach( function ( button, i ) {
+				button.classList.toggle( 'is-current', i === step );
+				button.classList.toggle( 'is-done', i < step );
+				if ( i === step ) {
+					button.setAttribute( 'aria-current', 'true' );
+				} else {
+					button.removeAttribute( 'aria-current' );
+				}
+				fill( i, i < step || ( i === step && ! auto ) ? 1 : 0 );
+			} );
+		}
+
+		// The current slide's own video file while the slider waits for it.
+		function waitedVideo() {
+			if ( ! config.video || ! config.video.wait ) {
+				return null;
+			}
+			var slide = shownSlide( swiper, swiper.el );
+			var video = slide && slide.querySelector( 'video.wp-swiper__video' );
+			return video && video.duration > 0 ? video : null;
+		}
+
+		// How much of the current slide's time has passed, 0..1 (null: keep).
+		function passed() {
+			var video = waitedVideo();
+			if ( video ) {
+				return video.currentTime / video.duration;
+			}
+			if ( ! config.loop && step === steps() - 1 ) {
+				return 1; // The autoplay stops at the last slide.
+			}
+			if ( swiperLeft !== null ) {
+				return 1 - swiperLeft;
+			}
+			if ( config.expand && ! ( auto.pauseOnMouseEnter && hovered ) ) {
+				return ( window.performance.now() - started ) / auto.delay;
+			}
+			return null;
+		}
+
+		var hovered = false;
+		if ( auto ) {
+			swiper.on( 'autoplayTimeLeft', function ( s, time, left ) {
+				swiperLeft = left;
+			} );
+			// The wider active slide layout's own autoplay starts its delay again
+			// once the pointer leaves (slider.js autoplay()).
+			swiper.el.addEventListener( 'mouseenter', function () {
+				hovered = true;
+			} );
+			swiper.el.addEventListener( 'mouseleave', function () {
+				hovered = false;
+				started = window.performance.now();
+			} );
+			var tick = function () {
+				var part = passed();
+				if ( part !== null ) {
+					fill( step, part );
+				}
+				window.requestAnimationFrame( tick );
+			};
+			window.requestAnimationFrame( tick );
+		}
+
+		pager.addEventListener( 'click', function ( e ) {
+			var target = e.target.closest( '.wp-swiper-progress__item' );
+			if ( target ) {
+				e.preventDefault();
+				controller.goTo( Number( target.getAttribute( 'data-index' ) ) );
+			}
+		} );
+
+		build();
+		controller.onChange( show );
+		show( controller.current() );
+
+		// Another device may have another group size.
+		if ( config.group ) {
+			swiper.on( 'breakpoint', function () {
+				build();
+				show( controller.current() );
 			} );
 		}
 	}
@@ -1343,7 +1513,7 @@
 			};
 		}
 
-		if ( config.pagination && config.copies === 1 ) {
+		if ( config.pagination && config.copies === 1 && config.pagination !== 'progress' ) {
 			options.pagination = {
 				el: el.parentNode.querySelector( '.swiper-pagination' ),
 				type: config.pagination,
@@ -1500,6 +1670,36 @@
 	}
 
 	/**
+	 * Fade's Sweep (slider.css .wp-swiper--sweep): the slide coming in shows
+	 * over the one going, which stays as it is, and a soft edge moves across
+	 * it (its mask, in the Transition speed) from the side set. Swiper's own
+	 * fading is turned off there; only the two slides show while it runs.
+	 */
+	function sweep( swiper, el ) {
+		function clear() {
+			swiper.slides.forEach( function ( slide ) {
+				slide.classList.remove( 'wp-swiper-sweep-from', 'wp-swiper-sweep-in' );
+			} );
+		}
+		swiper.on( 'slideChangeTransitionStart', function () {
+			var going = swiper.slides[ swiper.previousIndex ];
+			var coming = swiper.slides[ swiper.activeIndex ];
+			if ( ! going || ! coming || going === coming ) {
+				return;
+			}
+			clear();
+			going.classList.add( 'wp-swiper-sweep-from' );
+			void coming.offsetWidth; // The animation from its start again.
+			coming.classList.add( 'wp-swiper-sweep-in' );
+		} );
+		el.addEventListener( 'animationend', function ( e ) {
+			if ( e.target.classList && e.target.classList.contains( 'wp-swiper-sweep-in' ) ) {
+				clear();
+			}
+		} );
+	}
+
+	/**
 	 * Wire up the controls Swiper does not handle itself for this slider.
 	 */
 	function setupControls( swiper, el, config ) {
@@ -1509,6 +1709,9 @@
 
 		if ( config.marquee ) {
 			marquee( swiper, config );
+		}
+		if ( config.fade && config.fade.sweep ) {
+			sweep( swiper, el );
 		}
 		if ( carouselOf( config ) ) {
 			carouselSetup( swiper, el );
@@ -1536,7 +1739,8 @@
 		} else {
 			controller = swiperController( swiper, config );
 
-			if ( config.pagination && config.copies > 1 ) {
+			// Over repeated slides, and the Progress bars (always the plugin's own).
+			if ( config.pagination && ( config.copies > 1 || config.pagination === 'progress' ) ) {
 				pagination( el.parentNode.querySelector( '.swiper-pagination' ), controller, config, swiper );
 			}
 			if ( config.thumbs ) {

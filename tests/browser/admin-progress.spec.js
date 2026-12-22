@@ -1,0 +1,89 @@
+// The edit screen of Progress bars and of Fade's Sweep: a slide's Label written
+// in Slide info, kept in the slide and shown in the preview's bars; the bars'
+// fields only with Progress bars, Sweep's only with Fade and Sweep.
+const { test, expect } = require( '@playwright/test' );
+const { setup, edit, frame, openPage } = require( './admin-kit' );
+
+setup( test );
+
+// The settings page a field is on, opened.
+async function openFieldPage( page, key ) {
+	const id = await page.locator( '[data-field="' + key + '"]' ).first().evaluate( ( node ) => node.closest( '[id^="wp-swiper-page-"]' ).id );
+	await openPage( page, id.replace( 'wp-swiper-page-', '' ) );
+}
+
+test( 'Slide info: a label written, kept in the slide, in the preview\'s bars', async ( { page } ) => {
+	const errors = await edit( page, 'progress' );
+	await page.locator( '.wp-swiper-slide__edit' ).first().click();
+	const modal = page.locator( '.wp-swiper-modal' ).first();
+	await expect( modal ).toBeVisible();
+	await page.click( '#wp-swiper-modal-tab-label' );
+	await expect( page.locator( '#wp-swiper-modal-panel-label' ) ).toBeVisible();
+	await page.fill( '#wp-swiper-label-input', 'Havrafting' );
+	// The field as wide as the row, its color beside it, in one line.
+	const input = await page.locator( '#wp-swiper-label-input' ).boundingBox();
+	const color = await page.locator( '#wp-swiper-modal-panel-label .wp-swiper-modal__color' ).boundingBox();
+	const row = await page.locator( '.wp-swiper-modal__label-row' ).boundingBox();
+	expect( color.x ).toBeGreaterThan( input.x + input.width );
+	expect( Math.abs( ( input.y + input.height ) - ( color.y + color.height ) ) ).toBeLessThan( 2 );
+	expect( input.width ).toBeGreaterThan( row.width * 0.6 );
+	await page.selectOption( '#wp-swiper-label-color-mode', 'custom' );
+	await expect( page.locator( '#wp-swiper-modal-panel-label .wp-swiper-color-pick' ) ).toBeVisible();
+	if ( process.env.WP_SWIPER_SHOTS ) {
+		await page.locator( '.wp-swiper-modal__box, .wp-swiper-modal' ).first().screenshot( { path: process.env.WP_SWIPER_SHOTS + '/label-tab.png' } );
+	}
+	await page.click( '.wp-swiper-modal__apply' );
+	await expect( modal ).toBeHidden();
+	await expect( page.locator( '.wp-swiper-slide' ).first().locator( 'input[name="wp_swiper_slides[label][]"]' ) ).toHaveValue( 'Havrafting' );
+	// Custom from the pagination's color (white): kept with the slide.
+	await expect( page.locator( '.wp-swiper-slide' ).first().locator( 'input[name="wp_swiper_slides[label_color][]"]' ) ).toHaveValue( '#ffffff' );
+	// The preview drawn again with its Update button (as for a caption).
+	await page.click( '.wp-swiper-preview__update' );
+	await expect( frame( page ).locator( '.wp-swiper-progress__item' ).first() ).toContainText( 'Havrafting', { timeout: 15000 } );
+	// Opened again: the label is there.
+	await page.locator( '.wp-swiper-slide__edit' ).first().click();
+	await page.click( '#wp-swiper-modal-tab-label' );
+	await expect( page.locator( '#wp-swiper-label-input' ) ).toHaveValue( 'Havrafting' );
+	await page.click( '.wp-swiper-modal__cancel' );
+	expect( errors.filter( ( text ) => ! /unload is not allowed/.test( text ) ) ).toEqual( [] );
+} );
+
+test( 'the bars\' fields only with Progress bars', async ( { page } ) => {
+	const errors = await edit( page, 'progress' );
+	await openFieldPage( page, 'pagination_progress_labels' );
+	for ( const key of [ 'pagination_progress_labels', 'pagination_progress_height', 'pagination_progress_gap', 'pagination_progress_width', 'pagination_progress_font_size' ] ) {
+		await expect( page.locator( '[data-field="' + key + '"]' ) ).toBeVisible();
+	}
+	await expect( page.locator( '[data-field="pagination_fraction_size"]' ) ).toBeHidden();
+	await expect( frame( page ).locator( '.wp-swiper-progress__item' ) ).toHaveCount( 4 );
+
+	// No labels: no font size.
+	await page.selectOption( '#wp-swiper-pagination_progress_labels', 'none' );
+	await expect( page.locator( '[data-field="pagination_progress_font_size"]' ) ).toBeHidden();
+
+	await openFieldPage( page, 'pagination' );
+	await page.selectOption( '#wp-swiper-pagination', 'bullets' );
+	await openFieldPage( page, 'pagination_progress_labels' );
+	await expect( page.locator( '[data-field="pagination_progress_labels"]' ) ).toBeHidden();
+	await expect( page.locator( '[data-field="pagination_progress_height"]' ) ).toBeHidden();
+	expect( errors ).toEqual( [] );
+} );
+
+test( 'Sweep\'s fields only with Fade and Sweep', async ( { page } ) => {
+	const errors = await edit( page, 'fade' );
+	await openFieldPage( page, 'fade_transition' );
+	await expect( page.locator( '[data-field="fade_transition"]' ) ).toBeVisible();
+	await expect( page.locator( '[data-field="fade_sweep_from"]' ) ).toBeHidden();
+	await page.click( '[data-field="fade_transition"] .wp-swiper-segmented__btn[data-value="sweep"]' );
+	await expect( page.locator( '[data-field="fade_sweep_from"]' ) ).toBeVisible();
+	await expect( page.locator( '[data-field="fade_sweep_soft"]' ) ).toBeVisible();
+	await page.click( '.wp-swiper-preview__update' );
+	await expect( frame( page ).locator( '.wp-swiper.wp-swiper--sweep' ) ).toBeAttached( { timeout: 15000 } );
+
+	// Another effect: none of them.
+	await page.selectOption( '#wp-swiper-effect', 'slide' );
+	for ( const key of [ 'fade_transition', 'fade_sweep_from', 'fade_sweep_soft' ] ) {
+		await expect( page.locator( '[data-field="' + key + '"]' ) ).toBeHidden();
+	}
+	expect( errors ).toEqual( [] );
+} );

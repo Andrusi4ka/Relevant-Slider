@@ -263,6 +263,7 @@
 			var marks = {
 				caption: hasText( slideInput( $slide, 'caption' ).val() ),
 				description: hasText( slideInput( $slide, 'description' ).val() ),
+				label: $.trim( slideInput( $slide, 'label' ).val() ) !== '',
 				link: ! $slide.hasClass( 'wp-swiper-slide--video' ) && $.trim( slideInput( $slide, 'link' ).val() ) !== ''
 			};
 			$slide.find( '.wp-swiper-slide__mark' ).each( function () {
@@ -321,6 +322,7 @@
 			COLOR_PROPS.forEach( function ( prop ) {
 				showColor( prop, slideInput( $slide, prop ).val() );
 			} );
+			$( '#wp-swiper-label-input' ).val( slideInput( $slide, 'label' ).val() );
 			$( '#wp-swiper-link-input' ).val( slideInput( $slide, 'link' ).val() );
 			$( '#wp-swiper-new-tab-input' ).prop( 'checked', slideInput( $slide, 'new_tab' ).val() === '1' );
 			// A video slide has no link (a click on it is the player's).
@@ -359,6 +361,7 @@
 			var filled = {
 				caption: hasText( editorValue( CAPTION_EDITOR ) ),
 				description: hasText( editorValue( DESCRIPTION_EDITOR ) ),
+				label: $.trim( $( '#wp-swiper-label-input' ).val() ) !== '',
 				link: $.trim( $( '#wp-swiper-link-input' ).val() ) !== ''
 			};
 			$modalTabs.each( function () {
@@ -415,7 +418,7 @@
 			$shown.eq( to ).trigger( 'focus' );
 			showTab( $shown.eq( to ).data( 'tab' ) );
 		} );
-		$( '#wp-swiper-link-input' ).on( 'input', markTabs );
+		$( '#wp-swiper-link-input, #wp-swiper-label-input' ).on( 'input', markTabs );
 
 		/*
 		 * The window's Replace photo button (under its title) picks another image
@@ -514,6 +517,7 @@
 				COLOR_PROPS.forEach( function ( prop ) {
 					slideInput( shared.$editing, prop ).val( readColor( prop ) );
 				} );
+				slideInput( shared.$editing, 'label' ).val( $.trim( $( '#wp-swiper-label-input' ).val() ) );
 				if ( ! shared.$editing.hasClass( 'wp-swiper-slide--video' ) ) {
 					slideInput( shared.$editing, 'link' ).val( $.trim( $( '#wp-swiper-link-input' ).val() ) );
 					slideInput( shared.$editing, 'new_tab' ).val( $( '#wp-swiper-new-tab-input' ).is( ':checked' ) ? '1' : '0' );
@@ -554,8 +558,8 @@
 		$modal.on( 'click', '.wp-swiper-modal__cancel, .wp-swiper-modal__close', function () {
 			closeSlide( false );
 		} );
-		// Enter in the link field applies, as in a form.
-		$( '#wp-swiper-link-input' ).on( 'keydown', function ( e ) {
+		// Enter in the link or label field applies, as in a form.
+		$( '#wp-swiper-link-input, #wp-swiper-label-input' ).on( 'keydown', function ( e ) {
 			if ( e.key === 'Enter' ) {
 				e.preventDefault();
 				closeSlide( true );

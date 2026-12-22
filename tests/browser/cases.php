@@ -51,6 +51,18 @@ return array(
 	'auto-width'       => array( 'settings' => $slider + array( 'effect' => 'slide', 'auto_width' => '1', 'space_between' => '12' ) ),
 	'marquee'          => array( 'settings' => $slider + array( 'effect' => 'slide', 'marquee' => '1', 'slides_per_view' => '3' ) ),
 	'fade'             => array( 'settings' => $slider + array( 'effect' => 'fade' ) ),
+	// Progress bars and the Sweep transition (progress.spec.js, no snapshots).
+	'progress'         => array(
+		'settings' => array( 'pagination' => 'progress' ) + $slider + array( 'effect' => 'slide', 'pagination_progress_labels' => 'both' ),
+		'photos'   => 4,
+		'labels'   => true,
+	),
+	'progress-title'   => array(
+		'settings' => array( 'pagination' => 'progress', 'autoplay' => '1', 'autoplay_delay' => '2000', 'loop' => '1' ) + $slider + array( 'effect' => 'fade' ),
+		'photos'   => 4,
+		'labels'   => true,
+	),
+	'fade-sweep'       => array( 'settings' => $slider + array( 'effect' => 'fade', 'fade_transition' => 'sweep', 'fade_sweep_from' => 'right', 'fade_sweep_soft' => '40', 'speed' => '1200' ) ),
 	// Each corner and side its own (box.spec.js, no snapshots).
 	'thumbs-box'       => array( 'settings' => $slider + array( 'effect' => 'thumbs', 'thumbs_border' => '1', 'thumbs_rounded' => '1', 'thumbs_radius_linked' => '0', 'thumbs_radius' => '12', 'thumbs_radius_tr' => '0', 'thumbs_radius_br' => '12', 'thumbs_radius_bl' => '0', 'lightbox_thumbs' => '1' ) ),
 	'slide-box'        => array( 'settings' => $slider + array( 'effect' => 'fade', 'border_rounded' => '1', 'border_radius_linked' => '0', 'border_radius' => '20', 'border_radius_tr' => '0', 'border_radius_br' => '20', 'border_radius_bl' => '0', 'border_radius_tr_mobile' => '10', 'image_border' => '1', 'image_border_linked' => '0', 'image_border_width' => '0', 'image_border_right' => '0', 'image_border_bottom' => '6', 'image_border_left' => '0', 'image_border_style' => 'dashed' ) ),

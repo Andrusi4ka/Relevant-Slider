@@ -65,6 +65,18 @@ trait WP_Swiper_Settings_Sanitize_Text {
 	}
 
 	/**
+	 * A slide's Label (under its bar, Progress bars pagination): plain text,
+	 * one line, at most LABEL_MAX characters.
+	 *
+	 * @param string $value Raw input.
+	 * @return string
+	 */
+	public static function sanitize_label( $value ) {
+		$value = sanitize_text_field( (string) $value );
+		return function_exists( 'mb_substr' ) ? mb_substr( $value, 0, self::LABEL_MAX ) : substr( $value, 0, self::LABEL_MAX );
+	}
+
+	/**
 	 * A caption from the editor (or a plain one saved before it had one): its
 	 * allowed markup only; '' when no text is left.
 	 *

@@ -333,3 +333,31 @@ body.wp-swiper-modal-open {
 	display: none;
 }
 
+
+/* The Label tab: the label as wide as the row, its color beside it (one
+   under the other in a narrow window). */
+.wp-swiper-modal__label-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
+	align-items: end;
+	gap: 12px 16px;
+	margin-top: 12px;
+}
+
+/* As high as the color's Default / Custom beside it. */
+.wp-swiper-modal__label-row #wp-swiper-label-input,
+.wp-swiper-modal__label-row .wp-swiper-modal__color-mode {
+	min-height: 40px;
+}
+
+.wp-swiper-modal__label-row #wp-swiper-label-input {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+@media (max-width: 600px) {
+	.wp-swiper-modal__label-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

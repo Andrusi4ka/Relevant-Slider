@@ -93,6 +93,11 @@ trait WP_Swiper_Render_Js {
 				// Not with "Contain": it would shade the empty band around the image too.
 				'slideShadows' => $settings['cube_slide_shadows'] && 'contain' !== $settings['image_fit'],
 			) : false,
+			// Fade's Transition: Sweep, from a side (slider.js sweep()); Dissolve: false.
+			'fade'      => self::sweeps( $settings ) ? array(
+				'sweep' => true,
+				'from'  => $settings['fade_sweep_from'],
+			) : false,
 			'creative'  => 'creative' === $settings['effect'] ? array(
 				'style'    => $settings['creative_style'],
 				'carousel' => WP_Swiper_Settings::carousel( $settings ),

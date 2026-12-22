@@ -216,7 +216,7 @@ trait WP_Swiper_Admin_Controls {
 	 * applied into the slide's own hidden value of the same name ("#rrggbb"
 	 * or "rgba(r,g,b,a)").
 	 *
-	 * @param string $prop caption_color | description_color.
+	 * @param string $prop caption_color | description_color | label_color.
 	 */
 	private static function color_control( $prop ) {
 		$id = 'wp-swiper-' . str_replace( '_', '-', $prop ) . '-mode';
