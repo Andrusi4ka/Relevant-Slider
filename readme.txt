@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.15.1
+Stable tag: 3.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,10 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.16.0 =
+* A new option, Pagination width (Controls → Pagination): the width of the whole pagination, in px or % of the slider, per device, for every pagination of a horizontal slider. It stands left, in the center or right, as its Position says. Empty: the full width, as before.
+* Progress bars: Bar width is in px again (the widest each bar may be), now right after Bar height. A Bar width saved in % in 3.15.1 is cleared: with several bars it hardly ever limited them; use Pagination width for the row's width.
 
 = 3.15.1 =
 * Fixed: with some themes (WoodMart among them) the progress bars did not show, only their labels, in capital letters: the theme's button style squeezed them. The bars now keep their own look whatever the theme.
