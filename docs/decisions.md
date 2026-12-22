@@ -205,6 +205,35 @@
     другого) і `admin-progress.spec.js`. Прев'ю в редакторі, як і для
     підпису, оновлюється кнопкою Update.
 
+- **Pagination по пристроях** (2026-12-22, рішення користувача): поле
+  Pagination — `responsive`, на планшеті / телефоні свій тип або None
+  (`pagination_types()`, `has_pagination()`). Один тип скрізь — як було
+  (власна пагінація Swiper). Різні — `config.paginationTypes`, і
+  `slider.js paginate()` будує по одній пагінації кожного вжитого типу
+  (копії розмітки поруч, `data-wp-swiper-pagination`) плагіновим
+  `pagination()` і показує лише пристрою (`hidden`), без перебудови й
+  зайвих слухачів. `config.pagination` — тип десктопа, інакше першого
+  пристрою з пагінацією (розмітка є, якщо є хоч на одному). Там, де
+  пагінації немає (Continuous scroll, Thumbnails, Collage, Lanes, Drift,
+  фон без керування), `no_pagination()` гасить усі три пристрої. Поля
+  вигляду в редакторі — для кожного типу, вжитого хоч на одному пристрої.
+  Тести: `test-pagination-devices.php`, `pagination-devices.spec.js`.
+
+- **Фон зі стрілками й пагінацією** (2026-12-22, рішення користувача):
+  галочка «Show arrows and pagination» (`background_controls`) після
+  Background position, лише Slide і Fade, **за замовчуванням вимкнена**
+  (старі фони без керування). Увімкнена: стрілки, пагінація й клавіатура
+  як у Controls; autoplay і loop лишаються, перетягування — ні (вміст
+  над слайдами), пагінація завжди over (`pagination_placement` inside на
+  всіх пристроях, у редакторі — lock). Фон лежить під вмістом
+  (`z-index: -1`), тож `frontend.js controlsLayer()` переносить стрілки й
+  пагінацію в шар `.wp-swiper-bg-controls` останнім у блоці (`z-index: 1`)
+  з класами `--pag*` / `--vertical` і `style` слайдера; кліки ловлять
+  лише кнопки й bullets / смужки. `slider.js` шукає їх через `arrow()` /
+  `pagerOf()`, `paginationPlace()` міняє класи й шару. Назва не «Show
+  controls» — так уже зветься поле відео. Тести:
+  `test-background-controls.php`, `background-controls.spec.js`.
+
 - **Кадр відео замість іконки в редакторі** (2026-12-22, варіант
   користувача з трьох: кадр самого відео / знімок у медіатеку / вручну):
   відео з медіатеки без постера показує у списку слайдів, на сторінці

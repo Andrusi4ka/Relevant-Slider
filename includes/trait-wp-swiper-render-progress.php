@@ -21,7 +21,7 @@ trait WP_Swiper_Render_Progress {
 	 */
 	private static function progress_style( $settings ) {
 		$style = array();
-		if ( 'progress' !== $settings['pagination'] ) {
+		if ( ! WP_Swiper_Settings::has_pagination( $settings, 'progress' ) ) {
 			return $style;
 		}
 		$sizes = array(
@@ -50,7 +50,7 @@ trait WP_Swiper_Render_Progress {
 	 * @return array|false [ 'labels' => none|number|title|both, 'titles' => string[], 'colors' => string[] ]
 	 */
 	private static function progress_config( $settings, $slides ) {
-		if ( 'progress' !== $settings['pagination'] ) {
+		if ( ! WP_Swiper_Settings::has_pagination( $settings, 'progress' ) ) {
 			return false;
 		}
 		$titles = array();

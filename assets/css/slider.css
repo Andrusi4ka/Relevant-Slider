@@ -215,6 +215,40 @@
 	overflow: visible;
 }
 
+/* "Show arrows and pagination" (frontend.js controlsLayer()): those of the
+   background in a layer of their own over the block's content, with the
+   slider's classes for their place and look. Only they take clicks; the
+   pagination's own box (as wide as the block) lets them through. */
+.wp-swiper-bg-host > .wp-swiper.wp-swiper-bg-controls {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.wp-swiper-bg-controls .swiper-pagination {
+	z-index: 10;
+	pointer-events: none;
+}
+
+.wp-swiper-bg-controls .swiper-button-prev,
+.wp-swiper-bg-controls .swiper-button-next,
+.wp-swiper-bg-controls .swiper-pagination-bullet,
+.wp-swiper-bg-controls .wp-swiper-progress__item {
+	pointer-events: auto;
+}
+
+/* Pagination per device (slider.js paginate()): one of each type in use,
+   only the device's shown. */
+.wp-swiper .swiper-pagination[hidden] {
+	display: none !important;
+}
+
 /* Pagination offset on the device in view: tablet's and mobile's own where
    set, else the larger screen's (render-pagination.php). */
 .wp-swiper {

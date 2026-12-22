@@ -588,17 +588,31 @@
 	}
 
 	/**
+	 * The slider's arrow (prev, next) and its pagination: in its block, or in
+	 * the layer over a background's content (frontend.js controlsLayer()).
+	 */
+	function arrow( el, which ) {
+		var layer = el.parentNode.wpSwiperControls;
+		return ( layer && layer.querySelector( '.swiper-button-' + which ) ) || el.querySelector( '.swiper-button-' + which );
+	}
+
+	function pagerOf( el ) {
+		var layer = el.parentNode.wpSwiperControls;
+		return ( layer && layer.querySelector( '.swiper-pagination' ) ) || el.parentNode.querySelector( '.swiper-pagination' );
+	}
+
+	/**
 	 * The pagination's place on the device in view, when tablet or mobile
 	 * has its own (config.paginationPlace, render-pagination.php): the
 	 * block's classes of that device, and the pagination over the slides
 	 * (in .swiper) or outside them (last in the block, as the markup puts
-	 * it). Before Swiper and the heights measure the slider; again on
-	 * another device.
+	 * it); every pagination of it (paginate()). A background's layer of
+	 * controls takes the classes too and keeps its pagination. Before Swiper
+	 * and the heights measure the slider; again on another device.
 	 */
 	function paginationPlace( wrapper, el, config ) {
 		var places = config.paginationPlace;
-		var pager = places && wrapper.querySelector( '.swiper-pagination' );
-		if ( ! pager ) {
+		if ( ! places || ! pagerOf( el ) ) {
 			return;
 		}
 		var all = places.desktop.concat( places.tablet, places.mobile );
@@ -610,19 +624,65 @@
 				return;
 			}
 			last = current;
-			all.forEach( function ( name ) {
-				wrapper.classList.remove( name );
+			var layer = wrapper.wpSwiperControls;
+			[ wrapper, layer ].forEach( function ( node ) {
+				if ( ! node ) {
+					return;
+				}
+				all.forEach( function ( name ) {
+					node.classList.remove( name );
+				} );
+				places[ current ].forEach( function ( name ) {
+					node.classList.add( name );
+				} );
 			} );
-			places[ current ].forEach( function ( name ) {
-				wrapper.classList.add( name );
+			var home = layer || ( places[ current ].indexOf( 'wp-swiper--pag-inside' ) !== -1 ? el : wrapper );
+			[].forEach.call( ( layer || wrapper ).querySelectorAll( '.swiper-pagination' ), function ( pager ) {
+				if ( pager.parentNode !== home ) {
+					home.appendChild( pager );
+				}
 			} );
-			var home = places[ current ].indexOf( 'wp-swiper--pag-inside' ) !== -1 ? el : wrapper;
-			if ( pager.parentNode !== home ) {
-				home.appendChild( pager );
-			}
 		}
 		apply();
 		window.addEventListener( 'resize', apply );
+	}
+
+	/**
+	 * The pagination, of the device's type where they differ (Pagination
+	 * per device, config.paginationTypes): one of each type in use, each
+	 * built once beside the first (the markup's), only the device's shown;
+	 * none on a device without one.
+	 */
+	function paginate( pager, controller, config, swiper ) {
+		var types = config.paginationTypes;
+		if ( ! types ) {
+			pagination( pager, controller, config, swiper );
+			return;
+		}
+		var pagers = {};
+		var last = pager;
+		[ 'desktop', 'tablet', 'mobile' ].forEach( function ( name ) {
+			var type = types[ name ];
+			if ( 'none' === type || pagers[ type ] ) {
+				return;
+			}
+			// A copy of the markup's while it is still empty (no classes of a type yet).
+			pagers[ type ] = Object.keys( pagers ).length ? last.parentNode.insertBefore( pager.cloneNode( false ), last.nextSibling ) : pager;
+			last = pagers[ type ];
+		} );
+		Object.keys( pagers ).forEach( function ( type ) {
+			pagers[ type ].setAttribute( 'data-wp-swiper-pagination', type );
+			pagination( pagers[ type ], controller, Object.assign( {}, config, { pagination: type } ), swiper );
+		} );
+
+		function show() {
+			var current = types[ device() ];
+			Object.keys( pagers ).forEach( function ( type ) {
+				pagers[ type ].hidden = type !== current;
+			} );
+		}
+		show();
+		window.addEventListener( 'resize', show );
 	}
 
 	/**
@@ -1101,8 +1161,8 @@
 	}
 
 	function navigation( el, controller ) {
-		var prev = el.querySelector( '.swiper-button-prev' );
-		var next = el.querySelector( '.swiper-button-next' );
+		var prev = arrow( el, 'prev' );
+		var next = arrow( el, 'next' );
 
 		prev.addEventListener( 'click', controller.prev );
 		next.addEventListener( 'click', controller.next );
@@ -1546,14 +1606,14 @@
 
 		if ( config.navigation ) {
 			options.navigation = {
-				prevEl: el.querySelector( '.swiper-button-prev' ),
-				nextEl: el.querySelector( '.swiper-button-next' )
+				prevEl: arrow( el, 'prev' ),
+				nextEl: arrow( el, 'next' )
 			};
 		}
 
-		if ( config.pagination && config.copies === 1 && config.pagination !== 'progress' ) {
+		if ( config.pagination && config.copies === 1 && config.pagination !== 'progress' && ! config.paginationTypes ) {
 			options.pagination = {
-				el: el.parentNode.querySelector( '.swiper-pagination' ),
+				el: pagerOf( el ),
 				type: config.pagination,
 				clickable: true
 			};
@@ -1787,7 +1847,7 @@
 				navigation( el, controller );
 			}
 			if ( config.pagination ) {
-				pagination( el.parentNode.querySelector( '.swiper-pagination' ), controller, config, swiper );
+				paginate( pagerOf( el ), controller, config, swiper );
 			}
 			if ( config.keyboard ) {
 				keyboard( el, controller, swiper.isVertical() );
@@ -1798,9 +1858,9 @@
 		} else {
 			controller = swiperController( swiper, config );
 
-			// Over repeated slides, and the Progress bars (always the plugin's own).
-			if ( config.pagination && ( config.copies > 1 || config.pagination === 'progress' ) ) {
-				pagination( el.parentNode.querySelector( '.swiper-pagination' ), controller, config, swiper );
+			// Over repeated slides, the Progress bars and one per device (always the plugin's own).
+			if ( config.pagination && ( config.copies > 1 || config.pagination === 'progress' || config.paginationTypes ) ) {
+				paginate( pagerOf( el ), controller, config, swiper );
 			}
 			if ( config.thumbs ) {
 				thumbs( el.parentNode.querySelector( '.wp-swiper__thumbs' ), controller, config );

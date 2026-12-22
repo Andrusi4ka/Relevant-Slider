@@ -158,7 +158,7 @@ trait WP_Swiper_Render_Style {
 	 */
 	private static function pagination_style( $settings ) {
 		$style = array();
-		if ( 'none' === $settings['pagination'] ) {
+		if ( ! WP_Swiper_Settings::has_pagination( $settings ) ) {
 			return $style;
 		}
 		$pagination = array(

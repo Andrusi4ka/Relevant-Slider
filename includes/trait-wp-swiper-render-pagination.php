@@ -45,11 +45,37 @@ trait WP_Swiper_Render_Pagination {
 	 * @return array|false
 	 */
 	private static function pagination_place_config( $settings ) {
-		if ( 'none' === $settings['pagination'] ) {
+		if ( ! WP_Swiper_Settings::has_pagination( $settings ) ) {
 			return false;
 		}
 		$places = self::pagination_places( $settings );
 		return $places['tablet'] === $places['desktop'] && $places['mobile'] === $places['desktop'] ? false : $places;
+	}
+
+	/**
+	 * The pagination for slider.js and the markup: desktop's type, else the
+	 * first device's that has one (tablet's, then mobile's); false: none on
+	 * any device.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return string|false
+	 */
+	private static function pagination_type( $settings ) {
+		$shown = array_values( array_diff( WP_Swiper_Settings::pagination_types( $settings ), array( 'none' ) ) );
+		return $shown ? $shown[0] : false;
+	}
+
+	/**
+	 * Its type on each device ('none': none there) when they differ
+	 * (slider.js paginationByDevice() builds each and shows the device's);
+	 * false when one fits every device.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return array|false
+	 */
+	private static function pagination_types_config( $settings ) {
+		$types = WP_Swiper_Settings::pagination_types( $settings );
+		return self::pagination_type( $settings ) && count( array_unique( $types ) ) > 1 ? $types : false;
 	}
 
 	/**

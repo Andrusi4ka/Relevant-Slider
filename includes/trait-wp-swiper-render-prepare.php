@@ -96,13 +96,13 @@ trait WP_Swiper_Render_Prepare {
 		// Thumbnails: the strip switches the slides. Of Controls only the arrows
 		// are used, on the strip (js_config()); the rest is locked in the editor.
 		if ( WP_Swiper_Settings::is_thumbs( $settings ) ) {
-			$settings['pagination'] = 'none';
-			$settings['keyboard']   = false;
+			$settings             = self::no_pagination( $settings );
+			$settings['keyboard'] = false;
 		}
 
 		// Continuous scroll runs on its own: no pagination (nor its classes and look).
 		if ( WP_Swiper_Settings::is_marquee( $settings ) ) {
-			$settings['pagination'] = 'none';
+			$settings = self::no_pagination( $settings );
 		}
 
 		// Collage: not a slider. Its places crop their photos (they keep their
@@ -114,17 +114,32 @@ trait WP_Swiper_Render_Prepare {
 			$settings['direction']  = 'horizontal';
 			$settings['image_fit']  = 'cover';
 			$settings['navigation'] = false;
-			$settings['pagination'] = 'none';
 			$settings['keyboard']   = false;
+			$settings               = self::no_pagination( $settings );
 		}
+		return $settings;
+	}
+
+	/**
+	 * No pagination on any device (an own tablet or mobile one too).
+	 *
+	 * @param array $settings Slider settings.
+	 * @return array
+	 */
+	private static function no_pagination( $settings ) {
+		$settings['pagination']        = 'none';
+		$settings['pagination_tablet'] = '';
+		$settings['pagination_mobile'] = '';
 		return $settings;
 	}
 
 	/**
 	 * The block's background (frontend.js background()): behind its content,
 	 * where no click or hover reaches it, so it plays on its own and has
-	 * nothing to click; it fills the block, so its images are cropped to fill
-	 * and Height is not used (the CSS takes the block's).
+	 * nothing to click, unless "Show arrows and pagination" (those and the
+	 * keyboard, in a layer over the content). It fills the block, so its
+	 * images are cropped to fill and Height is not used (the CSS takes the
+	 * block's).
 	 *
 	 * @param array $settings Slider settings.
 	 * @return array
@@ -139,10 +154,17 @@ trait WP_Swiper_Render_Prepare {
 		$settings['loop']           = true;
 		$settings['pause_on_hover'] = false;
 		$settings['collage_pause']  = false;
-		$settings['navigation']     = false;
-		$settings['pagination']     = 'none';
-		$settings['keyboard']       = false;
 		$settings['mouse_drag']     = false;
+		if ( WP_Swiper_Settings::background_controls( $settings ) ) {
+			// Over the slides on every device: a background has no outside.
+			$settings['pagination_placement']        = 'inside';
+			$settings['pagination_placement_tablet'] = '';
+			$settings['pagination_placement_mobile'] = '';
+		} else {
+			$settings['navigation'] = false;
+			$settings['keyboard']   = false;
+			$settings               = self::no_pagination( $settings );
+		}
 		$settings['lightbox']       = false;
 		$settings['video_autoplay'] = true;
 		$settings['video_muted']    = true;

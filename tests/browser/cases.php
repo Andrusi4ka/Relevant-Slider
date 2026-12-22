@@ -124,6 +124,30 @@ return array(
 		),
 		'block'    => true,
 	),
+	// A background with its arrows and pagination (background-controls.spec.js, no snapshots).
+	'background-controls' => array(
+		'settings' => $slider + array(
+			'effect'              => 'fade',
+			'background'          => '1',
+			'background_class'    => 'fixture-bg',
+			'background_controls' => '1',
+			'pagination_position' => 'bottom-right',
+			'pagination_offset'   => '24',
+		),
+		'photos'   => 4,
+		'block'    => true,
+	),
+	// Pagination per device (pagination-devices.spec.js, no snapshots): bullets,
+	// Progress bars on tablet, none on mobile.
+	'pagination-devices' => array(
+		'settings' => $slider + array(
+			'effect'            => 'slide',
+			'pagination_tablet' => 'progress',
+			'pagination_mobile' => 'none',
+		),
+		'photos'   => 4,
+		'labels'   => true,
+	),
 	// Gradient: over each photo of a slider and a collage, one across Art's ring.
 	'slide-gradient'   => array( 'settings' => $slider + array( 'effect' => 'slide', 'slides_per_view' => '3', 'space_between' => '12', 'image_gradient_on' => '1', 'image_gradient' => 'linear;left;rgba(255,0,128,0.6)@0;rgba(0,96,255,0.6)@100' ) ),
 	'collage-gradient' => array( 'settings' => array( 'effect' => 'collage', 'collage_layout' => 'grid', 'lightbox' => '1', 'image_gradient_on' => '1', 'image_gradient' => 'linear;left;rgba(255,0,128,0.6)@0;rgba(0,96,255,0.6)@100' ) ),

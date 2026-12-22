@@ -111,3 +111,38 @@ test( 'Pagination place per device: its fields by device, the preview on mobile'
 	await expect.poll( () => frame( page ).locator( '.wp-swiper .swiper' ).first().evaluate( ( swiper ) => swiper.querySelector( ':scope > .swiper-pagination' ) !== null ) ).toBe( true );
 	expect( errors ).toEqual( [] );
 } );
+
+test( 'Background: "Show arrows and pagination" unlocks them; Pagination by device', async ( { page } ) => {
+	const errors = await edit( page, 'background-controls' );
+	await openFieldPage( page, 'background_controls' );
+	const box = page.locator( '#wp-swiper-background_controls' );
+	await expect( box ).toBeVisible();
+	await expect( box ).toBeChecked();
+	// On: the controls editable, the placement fixed over the slides.
+	await expect( page.locator( '#wp-swiper-navigation' ) ).toBeEnabled();
+	await expect( page.locator( '#wp-swiper-pagination' ) ).toBeEnabled();
+	await expect( page.locator( '#wp-swiper-pagination_placement' ) ).toBeDisabled();
+	await expect( page.locator( '#wp-swiper-pagination_placement' ) ).toHaveValue( 'inside' );
+	// Off: locked as before (no pagination).
+	await box.uncheck();
+	await expect( page.locator( '#wp-swiper-navigation' ) ).toBeDisabled();
+	await expect( page.locator( '#wp-swiper-pagination' ) ).toHaveValue( 'none' );
+	await box.check();
+	await expect( page.locator( '#wp-swiper-pagination' ) ).toHaveValue( 'bullets' );
+	// Not a background: the box hidden.
+	await page.locator( '#wp-swiper-background' ).uncheck();
+	await expect( box ).toBeHidden();
+
+	// Pagination: device icons; None on mobile, Progress bars on tablet show the bars' fields.
+	await openFieldPage( page, 'pagination' );
+	await expect( page.locator( '[data-field="pagination"] .wp-swiper-devices__btn[data-device="tablet"]' ) ).toBeVisible();
+	await expect( page.locator( '[data-field="pagination_progress_height"]' ) ).toBeHidden();
+	await page.click( '[data-field="pagination"] .wp-swiper-devices__btn[data-device="tablet"]' );
+	await page.selectOption( '#wp-swiper-pagination_tablet', 'progress' );
+	await expect( page.locator( '[data-field="pagination_progress_height"]' ) ).toBeVisible();
+	await expect( page.locator( '[data-field="pagination_bullet_width"]' ) ).toBeVisible();
+	if ( process.env.WP_SWIPER_SHOTS ) {
+		await page.locator( '[data-field="pagination"]' ).screenshot( { path: process.env.WP_SWIPER_SHOTS + '/pagination-devices-field.png' } );
+	}
+	expect( errors.filter( ( text ) => ! /Permissions policy violation: unload/.test( text ) ) ).toEqual( [] );
+} );

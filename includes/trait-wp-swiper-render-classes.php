@@ -124,6 +124,8 @@ trait WP_Swiper_Render_Classes {
 			$settings['caption_shadow'] ? 'wp-swiper--caption-shadow' : '',
 			// The block's background (frontend.js background()), with a color over it.
 			$background ? 'wp-swiper--background' : '',
+			// Its arrows and pagination over the block's content (frontend.js background()).
+			WP_Swiper_Settings::background_controls( $settings ) ? 'wp-swiper--bg-controls' : '',
 			$background && '' !== WP_Swiper_Settings::background_overlay( $settings ) ? 'wp-swiper--bg-overlay' : '',
 			// "Zoom the main image" (frontend.js zoom()).
 			WP_Swiper_Settings::is_zoom( $settings ) ? 'wp-swiper--zoom' : '',
@@ -139,7 +141,7 @@ trait WP_Swiper_Render_Classes {
 	 * @return array
 	 */
 	private static function pagination_classes( $settings ) {
-		if ( 'none' === $settings['pagination'] ) {
+		if ( ! WP_Swiper_Settings::has_pagination( $settings ) ) {
 			return array();
 		}
 		// Its place: desktop's in the markup; slider.js sets tablet's and

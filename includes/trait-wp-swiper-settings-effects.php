@@ -14,6 +14,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait WP_Swiper_Settings_Effects {
 
 	/**
+	 * A background with its controls ("Show controls"): Slide or Fade.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return bool
+	 */
+	public static function background_controls( $settings ) {
+		return self::is_background( $settings ) && ! empty( $settings['background_controls'] ) && in_array( $settings['effect'], self::fields()['background_controls']['effects'], true );
+	}
+
+	/**
 	 * "Use as background": on, with an effect that can be one.
 	 *
 	 * @param array $settings Slider settings.

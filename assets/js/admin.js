@@ -378,6 +378,8 @@
 		var lockNavigation = lockable( 'navigation' );
 		var lockPagination = lockableValue( 'pagination', 'none' );
 		var lockKeyboard = lockable( 'keyboard' );
+		// A background's pagination is over its slides (render.php background_settings()).
+		var lockPlacement = lockableValue( 'pagination_placement', 'inside' );
 		var lockMouseDrag = lockable( 'mouse_drag' );
 
 		// Any slide with a link (a video slide's is not used).
@@ -572,14 +574,18 @@
 			// The block's background: behind its content, it plays on its own.
 			s.background = BACKGROUND_EFFECTS.indexOf( s.effect ) !== -1 && $( '#wp-swiper-background' ).is( ':checked' );
 			var still = s.marquee || s.background;
+			// "Show arrows and pagination": a Slide or Fade background keeps those and the keyboard.
+			s.bgControls = s.background && ( s.effect === 'slide' || s.effect === 'fade' ) && $( '#wp-swiper-background_controls' ).is( ':checked' );
+			var noControls = still && ! ( s.bgControls && ! s.marquee );
 			lockSpeed( s.marquee );
 			lockDelay( s.marquee );
 			lockLoop( still );
 			// The marquee has its own (off); a background the slider's (on).
 			lockAutoplay( still, s.background && ! s.marquee );
-			lockNavigation( still );
-			lockPagination( still );
-			lockKeyboard( still );
+			lockNavigation( noControls );
+			lockPagination( noControls );
+			lockKeyboard( noControls );
+			lockPlacement( s.bgControls && ! s.marquee );
 			lockMouseDrag( still );
 			lockPause( s.background );
 			lockCollagePause( s.background );
@@ -625,6 +631,10 @@
 			[ 'background_class', 'art_bg_size', 'art_bg_position', 'background_overlay_color' ].forEach( function ( name ) {
 				field( name ).toggle( s.background );
 			} );
+			// Slide and Fade only (not toggle( true ): data-effects above hides it for the others).
+			if ( ! s.background ) {
+				field( 'background_controls' ).hide();
+			}
 
 			// Slide effect options (data-effects above) that depend on each other.
 			// Wider active slide: it always crops, so only with Image fit "Cover";
@@ -871,19 +881,26 @@
 		// Pagination.
 		function syncPagination( s ) {
 			// Pagination layout: one position field per direction.
-			var paginated = $( '#wp-swiper-pagination' ).val() !== 'none';
+			// Its type on each device (an empty tablet or mobile one: the larger screen's).
+			var desktopType = $( '#wp-swiper-pagination' ).val();
+			var tabletType = $( '#wp-swiper-pagination_tablet' ).val() || desktopType;
+			var types = [ desktopType, tabletType, $( '#wp-swiper-pagination_mobile' ).val() || tabletType ];
+			var uses = function ( type ) {
+				return types.indexOf( type ) !== -1;
+			};
+			var paginated = uses( 'bullets' ) || uses( 'fraction' ) || uses( 'progress' );
 			field( 'pagination_position' ).toggle( paginated && ! s.vertical );
 			field( 'pagination_position_vertical' ).toggle( paginated && s.vertical );
 			field( 'pagination_placement' ).toggle( paginated );
 			field( 'pagination_offset' ).toggle( paginated );
 			// Its look: the bullets' or the fraction's, and its own colours once on
 			// (the fraction has one colour: the current one's).
-			var bullets = paginated && $( '#wp-swiper-pagination' ).val() === 'bullets';
-			var progress = paginated && $( '#wp-swiper-pagination' ).val() === 'progress';
+			var bullets = uses( 'bullets' );
+			var progress = uses( 'progress' );
 			[ 'pagination_bullet_width', 'pagination_bullet_height', 'pagination_bullet_radius', 'pagination_bullet_gap', 'pagination_bullet_active' ].forEach( function ( name ) {
 				field( name ).toggle( bullets );
 			} );
-			field( 'pagination_fraction_size' ).toggle( paginated && ! bullets && ! progress );
+			field( 'pagination_fraction_size' ).toggle( uses( 'fraction' ) );
 			// Progress bars: their sizes and labels.
 			[ 'pagination_progress_labels', 'pagination_progress_height', 'pagination_progress_gap', 'pagination_progress_width' ].forEach( function ( name ) {
 				field( name ).toggle( progress );

@@ -1087,7 +1087,7 @@ class Test_WP_Swiper_Art extends WP_Swiper_TestCase {
 		}
 		$this->assertSame( array( 'contain', 'cover' ), array_keys( $fields['art_bg_size']['choices'] ) );
 		$this->assertCount( 9, $fields['art_bg_position']['choices'] );
-		$this->assertSame( array( 'background', 'background_class', 'art_bg_size', 'art_bg_position', 'background_overlay_color' ), WP_Swiper_Settings::blocks()['layout']['background']['fields'] );
+		$this->assertSame( array( 'background', 'background_class', 'art_bg_size', 'art_bg_position', 'background_controls', 'background_overlay_color' ), WP_Swiper_Settings::blocks()['layout']['background']['fields'] );
 	}
 
 	public function test_ring_or_shape_as_a_background_is_placed_in_the_block() {

@@ -140,25 +140,28 @@ trait WP_Swiper_Render_Js {
 	private static function controls_config( $settings, $videos ) {
 		$marquee = WP_Swiper_Settings::is_marquee( $settings );
 		return array(
-			'autoplay'   => $settings['autoplay'] ? array(
+			'autoplay'        => $settings['autoplay'] ? array(
 				'delay'             => $settings['autoplay_delay'],
 				'pauseOnMouseEnter' => $settings['pause_on_hover'],
 			) : false,
 			// The marquee runs on its own: no controls (its own autoplay, frontend.js).
 			// Thumbnails: the arrows are the strip's (`thumbs` above), not the slider's.
-			'navigation' => $settings['navigation'] && ! $marquee && ! WP_Swiper_Settings::is_thumbs( $settings ),
-			'pagination' => 'none' === $settings['pagination'] || $marquee ? false : $settings['pagination'],
-			'keyboard'   => $settings['keyboard'] && ! $marquee,
+			'navigation'      => $settings['navigation'] && ! $marquee && ! WP_Swiper_Settings::is_thumbs( $settings ),
+			// The pagination: desktop's, else the first device's that has one;
+			// its type on each device when they differ (slider.js paginationByDevice()).
+			'pagination'      => $marquee ? false : self::pagination_type( $settings ),
+			'paginationTypes' => $marquee ? false : self::pagination_types_config( $settings ),
+			'keyboard'        => $settings['keyboard'] && ! $marquee,
 			// The mouse drags the slides (Swiper's simulateTouch; a finger always
 			// swipes). The marquee has no dragging at all (slider.js).
-			'mouseDrag'  => $settings['mouse_drag'] && ! $marquee,
-			'marquee'    => $marquee ? array(
+			'mouseDrag'       => $settings['mouse_drag'] && ! $marquee,
+			'marquee'         => $marquee ? array(
 				'speed'   => $settings['marquee_speed'],
 				'pause'   => $settings['pause_on_hover'],
 				// Left to right (a vertical slider: top to bottom).
 				'reverse' => 'reverse' === $settings['marquee_direction'],
 			) : false,
-			'lightbox'   => $settings['lightbox'] ? array(
+			'lightbox'        => $settings['lightbox'] ? array(
 				// Corners of the image and of the strip's thumbnails, per device.
 				'radius'      => WP_Swiper_Settings::lightbox_image_radius( $settings ),
 				'thumbRadius' => self::lightbox_radius( $settings, 'lightbox_thumbs_radius', 'thumbs_radius' ),

@@ -45,18 +45,20 @@ return array(
 		'help'        => __( 'Auto (empty): 32px on the slider, 20px on the strip of thumbnails (Thumbnails effect). Their width follows.', 'wp-swiper' ),
 	),
 	'pagination'            => array(
-		'section' => 'advanced',
-		'panel'   => 'controls',
-		'label'   => __( 'Pagination', 'wp-swiper' ),
-		'type'    => 'select',
-		'default' => 'bullets',
-		'choices' => array(
+		'section'    => 'advanced',
+		'panel'      => 'controls',
+		'label'      => __( 'Pagination', 'wp-swiper' ),
+		'type'       => 'select',
+		'responsive' => true,
+		'default'    => 'bullets',
+		'choices'    => array(
 			'none'     => __( 'None', 'wp-swiper' ),
 			'bullets'  => __( 'Bullets', 'wp-swiper' ),
 			'fraction' => __( 'Fraction (1 / 5)', 'wp-swiper' ),
 			// Not "progressbar": that value, from an old version, becomes Bullets (upgrade_*()).
 			'progress' => __( 'Progress bars', 'wp-swiper' ),
 		),
+		'help'       => __( 'Tablet and mobile can have their own, or None: no pagination there.', 'wp-swiper' ),
 	),
 	'pagination_position'   => array(
 		'section'    => 'advanced',

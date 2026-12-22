@@ -129,7 +129,7 @@ return array(
 		// the checkbox while it is on (admin.js).
 		'background'  => array(
 			'title'  => __( 'Background', 'wp-swiper' ),
-			'fields' => array( 'background', 'background_class', 'art_bg_size', 'art_bg_position', 'background_overlay_color' ),
+			'fields' => array( 'background', 'background_class', 'art_bg_size', 'art_bg_position', 'background_controls', 'background_overlay_color' ),
 		),
 	),
 	'thumbs'   => array(

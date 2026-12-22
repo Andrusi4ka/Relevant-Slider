@@ -158,6 +158,33 @@ trait WP_Swiper_Settings_Layout {
 	}
 
 	/**
+	 * The pagination on each device ('none' where there is none; an empty
+	 * tablet or mobile value takes the larger screen's).
+	 *
+	 * @param array $settings Slider settings.
+	 * @return array device => none|bullets|fraction|progress
+	 */
+	public static function pagination_types( $settings ) {
+		return self::responsive( $settings, 'pagination' );
+	}
+
+	/**
+	 * A pagination on some device; of this type, if one is given.
+	 *
+	 * @param array  $settings Slider settings.
+	 * @param string $type     bullets|fraction|progress, or '' for any.
+	 * @return bool
+	 */
+	public static function has_pagination( $settings, $type = '' ) {
+		foreach ( self::pagination_types( $settings ) as $value ) {
+			if ( '' === $type ? 'none' !== $value : $type === $value ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Slide effect with "Continuous scroll".
 	 *
 	 * @param array $settings Slider settings.

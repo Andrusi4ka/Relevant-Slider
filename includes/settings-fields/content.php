@@ -254,7 +254,7 @@ return array(
 		'label'   => __( 'Use as background', 'wp-swiper' ),
 		'type'    => 'checkbox',
 		'default' => false,
-		'help'    => __( 'The slider fills the block with the class below, behind its content, and plays on its own: Autoplay and Infinite loop are on; arrows, pagination, keyboard, slide links, captions, descriptions, the lightbox and Height are not used, the images are cropped to fill.', 'wp-swiper' ),
+		'help'    => __( 'The slider fills the block with the class below, behind its content, and plays on its own: Autoplay and Infinite loop are on; arrows, pagination and keyboard only with Show arrows and pagination (Slide, Fade); slide links, captions, descriptions, the lightbox and Height are not used, the images are cropped to fill.', 'wp-swiper' ),
 	),
 	'background_class'      => array(
 		'section'     => 'advanced',
@@ -265,6 +265,19 @@ return array(
 		'default'     => '',
 		'placeholder' => 'hero-block',
 		'help'        => __( 'Give this class to the row or column the slider is in (WPBakery: “Extra class name”) and enter it here. The nearest block around the slider with it is used; without one, the slider shows as usual.', 'wp-swiper' ),
+	),
+	// A background slider's arrows, pagination and keyboard, as set under
+	// Controls, over the block's content (frontend.js background(): a layer of
+	// their own). Off (the default): none, as before. Slide and Fade only (the others
+	// have no controls).
+	'background_controls'   => array(
+		'section' => 'advanced',
+		'panel'   => 'layout',
+		'effects' => array( 'slide', 'fade' ),
+		'label'   => __( 'Show arrows and pagination', 'wp-swiper' ),
+		'type'    => 'checkbox',
+		'default' => false,
+		'help'    => __( 'The arrows, pagination and keyboard set under Controls, over the block\'s content; the pagination over the slides. Off: the background has no controls. Dragging the slides stays off: the content is over them.', 'wp-swiper' ),
 	),
 	// The color with its opacity (how dark); opacity 0 = none. Until 3.0 the
 	// opacity was a field of its own (background_overlay_opacity, get()).

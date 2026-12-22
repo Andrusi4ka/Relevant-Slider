@@ -896,6 +896,36 @@
 			block.classList.add( 'wp-swiper-bg-host--static' );
 		}
 		block.insertBefore( wrapper, block.firstChild );
+		if ( wrapper.classList.contains( 'wp-swiper--bg-controls' ) ) {
+			controlsLayer( wrapper, block );
+		}
+	}
+
+	// The slider's classes the arrows' and the pagination's CSS reads: their
+	// place, direction and look (slider.css).
+	var LAYER_CLASSES = /^wp-swiper(--(pagv?-[a-z-]+|vertical|horizontal|fraction-size))?$/;
+
+	/**
+	 * "Show arrows and pagination" on a background (render.php
+	 * background_settings()): the background lies under the block's content,
+	 * which would take every click; its arrows and pagination move to a layer
+	 * of their own over the content, last in the block, with the slider's
+	 * classes and style (their colours, sizes, offset). slider.js finds them
+	 * there (arrow(), pagerOf()).
+	 */
+	function controlsLayer( wrapper, block ) {
+		var layer = document.createElement( 'div' );
+		layer.className = [].filter.call( wrapper.classList, function ( name ) {
+			return LAYER_CLASSES.test( name );
+		} ).concat( 'wp-swiper-bg-controls' ).join( ' ' );
+		if ( wrapper.hasAttribute( 'style' ) ) {
+			layer.setAttribute( 'style', wrapper.getAttribute( 'style' ) );
+		}
+		[].forEach.call( wrapper.querySelectorAll( '.swiper > .swiper-button-prev, .swiper > .swiper-button-next, .swiper-pagination' ), function ( node ) {
+			layer.appendChild( node );
+		} );
+		block.appendChild( layer );
+		wrapper.wpSwiperControls = layer;
 	}
 
 	function init( root ) {
