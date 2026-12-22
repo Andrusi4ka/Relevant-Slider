@@ -19,6 +19,7 @@ require_once __DIR__ . '/trait-wp-swiper-render-style.php';
 require_once __DIR__ . '/trait-wp-swiper-render-prepare.php';
 require_once __DIR__ . '/trait-wp-swiper-render-slide.php';
 require_once __DIR__ . '/trait-wp-swiper-render-progress.php';
+require_once __DIR__ . '/trait-wp-swiper-render-pagination.php';
 require_once __DIR__ . '/trait-wp-swiper-render-sweep.php';
 
 class WP_Swiper_Render {
@@ -35,6 +36,7 @@ class WP_Swiper_Render {
 	use WP_Swiper_Render_Prepare;
 	use WP_Swiper_Render_Slide;
 	use WP_Swiper_Render_Progress;
+	use WP_Swiper_Render_Pagination;
 	use WP_Swiper_Render_Sweep;
 
 	const SHORTCODE = 'wp_swiper';
@@ -242,6 +244,8 @@ class WP_Swiper_Render {
 		$config['descriptions'] = '' !== $descriptions;
 		// Progress bars: the kind of label and each slide's own (slider.js pagination()).
 		$config['progress'] = $config['pagination'] ? self::progress_config( $settings, $slides ) : false;
+		// Its place on tablet or mobile, where not desktop's (slider.js paginationPlace()).
+		$config['paginationPlace'] = self::pagination_place_config( $settings );
 		if ( $config['lightbox'] ) {
 			$config['lightbox']['descriptions'] = $config['descriptions'] && $settings['description_lightbox'];
 			// Under the image (frontend.js fitLightboxText()): the text's width per

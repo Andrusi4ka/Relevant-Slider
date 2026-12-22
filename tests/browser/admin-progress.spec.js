@@ -87,3 +87,27 @@ test( 'Sweep\'s fields only with Fade and Sweep', async ( { page } ) => {
 	}
 	expect( errors ).toEqual( [] );
 } );
+
+test( 'Pagination place per device: its fields by device, the preview on mobile', async ( { page } ) => {
+	const errors = await edit( page, 'pagination-place' );
+	await openFieldPage( page, 'pagination_placement' );
+	// Position, placement and offset each with the device icons; mobile's own kept.
+	for ( const key of [ 'pagination_position', 'pagination_placement', 'pagination_offset' ] ) {
+		await expect( page.locator( '[data-field="' + key + '"] .wp-swiper-devices__btn[data-device="mobile"]' ) ).toBeVisible();
+	}
+	await expect( page.locator( '#wp-swiper-pagination_placement_mobile' ) ).toHaveValue( 'outside' );
+	await expect( page.locator( '#wp-swiper-pagination_placement_tablet' ) ).toHaveValue( '' );
+	await expect( page.locator( '#wp-swiper-pagination_offset_mobile' ) ).toHaveValue( '6' );
+	// The preview on a phone: the bullets below the slides.
+	await page.click( '.wp-swiper-preview__devices [data-device="mobile"]' );
+	await expect( page.locator( '[data-field="pagination_placement"] .wp-swiper-devices__btn[data-device="mobile"]' ) ).toHaveClass( /is-active/ );
+	await expect( page.locator( '#wp-swiper-pagination_placement_mobile' ) ).toBeVisible();
+	await expect.poll( () => frame( page ).locator( '.wp-swiper' ).first().evaluate( ( root ) => root.querySelector( '.swiper-pagination' ).parentNode === root ) ).toBe( true );
+	if ( process.env.WP_SWIPER_SHOTS ) {
+		await page.locator( '[data-field="pagination_position"]' ).locator( 'xpath=..' ).screenshot( { path: process.env.WP_SWIPER_SHOTS + '/pagination-place-fields.png' } );
+		await page.locator( '.wp-swiper-preview__frame' ).screenshot( { path: process.env.WP_SWIPER_SHOTS + '/pagination-place-mobile.png' } );
+	}
+	await page.click( '.wp-swiper-preview__devices [data-device="desktop"]' );
+	await expect.poll( () => frame( page ).locator( '.wp-swiper .swiper' ).first().evaluate( ( swiper ) => swiper.querySelector( ':scope > .swiper-pagination' ) !== null ) ).toBe( true );
+	expect( errors ).toEqual( [] );
+} );

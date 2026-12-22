@@ -139,22 +139,12 @@ trait WP_Swiper_Render_Classes {
 	 * @return array
 	 */
 	private static function pagination_classes( $settings ) {
-		$classes = array();
 		if ( 'none' === $settings['pagination'] ) {
-			return $classes;
+			return array();
 		}
-		if ( 'horizontal' === $settings['direction'] ) {
-			list( $edge, $align ) = explode( '-', $settings['pagination_position'] );
-
-			$classes[] = 'wp-swiper--pag-' . $edge;  // top | bottom
-			$classes[] = 'wp-swiper--pag-' . $align; // left | center | right
-		} else {
-			list( $side, $align ) = explode( '-', $settings['pagination_position_vertical'] );
-
-			$classes[] = 'wp-swiper--pagv-' . $side;  // left | right
-			$classes[] = 'wp-swiper--pagv-' . $align; // top | center | bottom
-		}
-		$classes[] = 'wp-swiper--pag-' . $settings['pagination_placement'];
+		// Its place: desktop's in the markup; slider.js sets tablet's and
+		// mobile's own (pagination_place_config()).
+		$classes = self::pagination_places( $settings )['desktop'];
 		// Its own colours, over the white / text colour ones.
 		if ( $settings['pagination_colors'] ) {
 			$classes[] = 'wp-swiper--pag-colors';

@@ -62,6 +62,31 @@ return array(
 		'photos'   => 4,
 		'labels'   => true,
 	),
+	// The pagination's place per device (pagination-place.spec.js, no snapshots):
+	// desktop over the bottom right, tablet over the top, mobile below the slides.
+	'pagination-place' => array(
+		'settings' => $slider + array(
+			'effect'                      => 'slide',
+			'pagination_position'         => 'bottom-right',
+			'pagination_position_tablet'  => 'top-center',
+			'pagination_position_mobile'  => 'bottom-center',
+			'pagination_placement_mobile' => 'outside',
+			'pagination_offset'           => '30',
+			'pagination_offset_mobile'    => '6',
+		),
+		'photos'   => 4,
+	),
+	'pagination-place-progress' => array(
+		'settings' => array( 'pagination' => 'progress' ) + $slider + array(
+			'effect'                      => 'slide',
+			'pagination_placement'        => 'outside',
+			'pagination_position'         => 'top-left',
+			'pagination_placement_mobile' => 'inside',
+			'pagination_position_mobile'  => 'bottom-center',
+		),
+		'photos'   => 4,
+		'labels'   => true,
+	),
 	'fade-sweep'       => array( 'settings' => $slider + array( 'effect' => 'fade', 'fade_transition' => 'sweep', 'fade_sweep_from' => 'right', 'fade_sweep_soft' => '40', 'speed' => '1200' ) ),
 	// Each corner and side its own (box.spec.js, no snapshots).
 	'thumbs-box'       => array( 'settings' => $slider + array( 'effect' => 'thumbs', 'thumbs_border' => '1', 'thumbs_rounded' => '1', 'thumbs_radius_linked' => '0', 'thumbs_radius' => '12', 'thumbs_radius_tr' => '0', 'thumbs_radius_br' => '12', 'thumbs_radius_bl' => '0', 'lightbox_thumbs' => '1' ) ),

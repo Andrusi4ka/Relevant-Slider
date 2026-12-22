@@ -588,6 +588,44 @@
 	}
 
 	/**
+	 * The pagination's place on the device in view, when tablet or mobile
+	 * has its own (config.paginationPlace, render-pagination.php): the
+	 * block's classes of that device, and the pagination over the slides
+	 * (in .swiper) or outside them (last in the block, as the markup puts
+	 * it). Before Swiper and the heights measure the slider; again on
+	 * another device.
+	 */
+	function paginationPlace( wrapper, el, config ) {
+		var places = config.paginationPlace;
+		var pager = places && wrapper.querySelector( '.swiper-pagination' );
+		if ( ! pager ) {
+			return;
+		}
+		var all = places.desktop.concat( places.tablet, places.mobile );
+		var last = '';
+
+		function apply() {
+			var current = device();
+			if ( current === last ) {
+				return;
+			}
+			last = current;
+			all.forEach( function ( name ) {
+				wrapper.classList.remove( name );
+			} );
+			places[ current ].forEach( function ( name ) {
+				wrapper.classList.add( name );
+			} );
+			var home = places[ current ].indexOf( 'wp-swiper--pag-inside' ) !== -1 ? el : wrapper;
+			if ( pager.parentNode !== home ) {
+				home.appendChild( pager );
+			}
+		}
+		apply();
+		window.addEventListener( 'resize', apply );
+	}
+
+	/**
 	 * Pagination over real slides (Swiper's own would count repeated copies
 	 * and knows nothing about the expand layout's current slide).
 	 */
@@ -2076,6 +2114,7 @@
 		// slides take their width from a set height.
 		var wrapper = el.parentNode;
 		background( wrapper );
+		paginationPlace( wrapper, el, config );
 		var needsFixed = config.direction === 'vertical' || !! config.expand || !! config.autoWidth || !! carouselOf( config );
 		// Height "Auto" on the device in view (fitHeight()); a set Height
 		// capped for "Contain" on the others (capHeight(): not where "Auto").

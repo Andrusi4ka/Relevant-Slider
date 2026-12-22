@@ -215,8 +215,28 @@
 	overflow: visible;
 }
 
+/* Pagination offset on the device in view: tablet's and mobile's own where
+   set, else the larger screen's (render-pagination.php). */
+.wp-swiper {
+	--wp-swiper-pag-offset: var(--wp-swiper-pagination-offset, 16px);
+}
+
+@media (max-width: 1024px) {
+	.wp-swiper {
+		--wp-swiper-pag-offset: var(--wp-swiper-pagination-offset-tablet, var(--wp-swiper-pagination-offset, 16px));
+	}
+}
+
+@media (max-width: 767px) {
+	.wp-swiper {
+		--wp-swiper-pag-offset: var(--wp-swiper-pagination-offset-mobile, var(--wp-swiper-pagination-offset-tablet, var(--wp-swiper-pagination-offset, 16px)));
+	}
+}
+
 /* Pagination position (horizontal sliders): over the slides (inside .swiper,
-   so measured from them) or above/below them (in .wp-swiper, outside). */
+   so measured from them) or above/below them (in .wp-swiper, outside). The
+   classes are desktop's in the markup; slider.js paginationPlace() sets the
+   device's. */
 .wp-swiper .swiper-pagination.swiper-pagination-horizontal {
 	right: 0;
 	left: 0;
@@ -237,11 +257,11 @@
 /* Inside: over the slides, `offset` from the edge. */
 .wp-swiper--pag-inside.wp-swiper--pag-bottom .swiper-pagination {
 	top: auto;
-	bottom: var(--wp-swiper-pagination-offset, 16px);
+	bottom: var(--wp-swiper-pag-offset, 16px);
 }
 
 .wp-swiper--pag-inside.wp-swiper--pag-top .swiper-pagination {
-	top: var(--wp-swiper-pagination-offset, 16px);
+	top: var(--wp-swiper-pag-offset, 16px);
 	bottom: auto;
 }
 
@@ -263,7 +283,7 @@
 
 .wp-swiper--pag-outside .swiper-pagination.swiper-pagination-horizontal {
 	position: static;
-	margin-top: var(--wp-swiper-pagination-offset, 16px);
+	margin-top: var(--wp-swiper-pag-offset, 16px);
 	transform: none;
 	--swiper-pagination-fraction-color: inherit;
 }
@@ -271,7 +291,7 @@
 .wp-swiper--pag-outside.wp-swiper--pag-top .swiper-pagination {
 	order: -1;
 	margin-top: 0;
-	margin-bottom: var(--wp-swiper-pagination-offset, 16px);
+	margin-bottom: var(--wp-swiper-pag-offset, 16px);
 }
 
 /* Bullets keep their own spacing; no room needed under the caption text. */
@@ -288,17 +308,17 @@
 }
 
 .wp-swiper--pag-inside.wp-swiper--pagv-right .swiper-pagination {
-	right: var(--wp-swiper-pagination-offset, 16px);
+	right: var(--wp-swiper-pag-offset, 16px);
 	left: auto;
 }
 
 .wp-swiper--pag-inside.wp-swiper--pagv-left .swiper-pagination {
 	right: auto;
-	left: var(--wp-swiper-pagination-offset, 16px);
+	left: var(--wp-swiper-pag-offset, 16px);
 }
 
 .wp-swiper--pag-inside.wp-swiper--pagv-top .swiper-pagination {
-	top: var(--wp-swiper-pagination-offset, 16px);
+	top: var(--wp-swiper-pag-offset, 16px);
 	bottom: auto;
 	transform: none;
 }
@@ -311,7 +331,7 @@
 
 .wp-swiper--pag-inside.wp-swiper--pagv-bottom .swiper-pagination {
 	top: auto;
-	bottom: var(--wp-swiper-pagination-offset, 16px);
+	bottom: var(--wp-swiper-pag-offset, 16px);
 	transform: none;
 }
 
@@ -328,14 +348,14 @@
 .wp-swiper--pag-outside .swiper-pagination.swiper-pagination-vertical {
 	position: static;
 	flex: 0 0 auto;
-	margin-left: var(--wp-swiper-pagination-offset, 16px);
+	margin-left: var(--wp-swiper-pag-offset, 16px);
 	transform: none;
 	--swiper-pagination-fraction-color: inherit;
 }
 
 .wp-swiper--pag-outside.wp-swiper--pagv-left .swiper-pagination {
 	order: -1;
-	margin-right: var(--wp-swiper-pagination-offset, 16px);
+	margin-right: var(--wp-swiper-pag-offset, 16px);
 	margin-left: 0;
 }
 

@@ -59,12 +59,13 @@ return array(
 		),
 	),
 	'pagination_position'   => array(
-		'section' => 'advanced',
-		'panel'   => 'controls',
-		'label'   => __( 'Pagination position', 'wp-swiper' ),
-		'type'    => 'select',
-		'default' => 'bottom-center',
-		'choices' => array(
+		'section'    => 'advanced',
+		'panel'      => 'controls',
+		'label'      => __( 'Pagination position', 'wp-swiper' ),
+		'type'       => 'select',
+		'responsive' => true,
+		'default'    => 'bottom-center',
+		'choices'    => array(
 			'bottom-left'   => __( 'Bottom left', 'wp-swiper' ),
 			'bottom-center' => __( 'Bottom center', 'wp-swiper' ),
 			'bottom-right'  => __( 'Bottom right', 'wp-swiper' ),
@@ -75,12 +76,13 @@ return array(
 	),
 	// Shown instead of pagination_position for vertical sliders.
 	'pagination_position_vertical' => array(
-		'section' => 'advanced',
-		'panel'   => 'controls',
-		'label'   => __( 'Pagination position', 'wp-swiper' ),
-		'type'    => 'select',
-		'default' => 'right-center',
-		'choices' => array(
+		'section'    => 'advanced',
+		'panel'      => 'controls',
+		'label'      => __( 'Pagination position', 'wp-swiper' ),
+		'type'       => 'select',
+		'responsive' => true,
+		'default'    => 'right-center',
+		'choices'    => array(
 			'left-top'     => __( 'Left top', 'wp-swiper' ),
 			'left-center'  => __( 'Left center', 'wp-swiper' ),
 			'left-bottom'  => __( 'Left bottom', 'wp-swiper' ),
@@ -90,26 +92,28 @@ return array(
 		),
 	),
 	'pagination_placement'  => array(
-		'section' => 'advanced',
-		'panel'   => 'controls',
-		'label'   => __( 'Pagination placement', 'wp-swiper' ),
-		'type'    => 'select',
-		'default' => 'inside',
-		'choices' => array(
+		'section'    => 'advanced',
+		'panel'      => 'controls',
+		'label'      => __( 'Pagination placement', 'wp-swiper' ),
+		'type'       => 'select',
+		'responsive' => true,
+		'default'    => 'inside',
+		'choices'    => array(
 			'inside'  => __( 'Over the slider', 'wp-swiper' ),
 			'outside' => __( 'Outside the slider', 'wp-swiper' ),
 		),
 	),
 	'pagination_offset'     => array(
-		'section' => 'advanced',
-		'panel'   => 'controls',
-		'label'   => __( 'Pagination offset (px)', 'wp-swiper' ),
-		'type'    => 'number',
-		'default' => 16,
-		'min'     => 0,
-		'max'     => 200,
-		'step'    => 1,
-		'help'    => __( 'Distance from the slider edge (over the slider) or gap to the slider (outside).', 'wp-swiper' ),
+		'section'    => 'advanced',
+		'panel'      => 'controls',
+		'label'      => __( 'Pagination offset (px)', 'wp-swiper' ),
+		'type'       => 'number',
+		'responsive' => true,
+		'default'    => 16,
+		'min'        => 0,
+		'max'        => 200,
+		'step'       => 1,
+		'help'       => __( 'Distance from the slider edge (over the slider) or gap to the slider (outside). Tablet and mobile can have their own.', 'wp-swiper' ),
 	),
 	// Bullets: their size and shape per device (the CSS custom properties
 	// Swiper reads, see WP_Swiper_Render::markup()). The defaults are the

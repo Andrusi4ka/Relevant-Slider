@@ -47,9 +47,9 @@ trait WP_Swiper_Render_Style {
 		$style = array_merge(
 			array(
 				'--wp-swiper-speed:' . (int) $settings['speed'] . 'ms',
-				'--wp-swiper-pagination-offset:' . (int) $settings['pagination_offset'] . 'px',
 				'--swiper-navigation-color:' . $settings['navigation_color'],
 			),
+			self::pagination_offset_style( $settings ),
 			self::carousel_style( $settings, $slides ),
 			self::sweep_style( $settings )
 		);

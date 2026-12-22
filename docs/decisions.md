@@ -198,6 +198,25 @@
     другого) і `admin-progress.spec.js`. Прев'ю в редакторі, як і для
     підпису, оновлюється кнопкою Update.
 
+- **Місце пагінації по пристроях** (2026-12-22, рішення користувача — для
+  всіх типів пагінації, не лише Progress bars): Pagination position (і
+  вертикальна), Pagination placement та Pagination offset — `responsive`,
+  порожнє на планшеті / телефоні = більший екран.
+  - Offset — лише CSS: PHP пише `--wp-swiper-pagination-offset(-tablet /
+    -mobile)` (останні два — коли задані), `slider.css` у media-запитах
+    обирає `--wp-swiper-pag-offset`; правила читають тільки її.
+  - Position / placement — класи `--pag-*` / `--pagv-*` у розмітці від
+    десктопа; коли планшет або телефон має своє, у конфіг іде
+    `paginationPlace` (класи кожного пристрою, `render-pagination.php`), а
+    `slider.js paginationPlace()` до запуску Swiper і на `resize` міняє
+    класи й переносить `.swiper-pagination` у `.swiper` (over) або в кінець
+    блока (outside). Не CSS-правилами на кожен пристрій: правил ~35 і вони
+    залежать одне від одного (inside × edge × align) — довелось би
+    потроїти й скасовувати десктопні. Без змін на пристроях —
+    `paginationPlace: false`, JS нічого не робить.
+  - Тести: `test-pagination-place.php`; браузер — `pagination-place.spec.js`
+    (випадки `pagination-place`, `pagination-place-progress`, без знімків).
+
 - **Layout однаковий для всіх ефектів** (2026-11-05): головний блок ефекту
   (Effect / Arrangement / Art чи Text mask) → **Size** → власні блоки
   ефекту (Content…, Slides, Letters, Strips) → Look → Zoom → Background.
