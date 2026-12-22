@@ -27,7 +27,6 @@ trait WP_Swiper_Render_Progress {
 		$sizes = array(
 			'progress-height' => 'pagination_progress_height',
 			'progress-gap'    => 'pagination_progress_gap',
-			'progress-width'  => 'pagination_progress_width',
 			'progress-font'   => 'pagination_progress_font_size',
 		);
 		foreach ( $sizes as $name => $key ) {
@@ -35,6 +34,14 @@ trait WP_Swiper_Render_Progress {
 				if ( '' !== $value ) {
 					$style[] = '--wp-swiper-' . $name . self::SUFFIX[ $device ] . ':' . (int) $value . 'px';
 				}
+			}
+		}
+		// Bar width: px or % (of the slider's width, up to 100), each device its own unit.
+		$units = WP_Swiper_Settings::responsive( $settings, 'pagination_progress_width_unit' );
+		foreach ( WP_Swiper_Settings::responsive( $settings, 'pagination_progress_width' ) as $device => $value ) {
+			if ( '' !== $value ) {
+				$percent = '%' === $units[ $device ];
+				$style[] = '--wp-swiper-progress-width' . self::SUFFIX[ $device ] . ':' . ( $percent ? min( 100, (int) $value ) . '%' : (int) $value . 'px' );
 			}
 		}
 		return $style;

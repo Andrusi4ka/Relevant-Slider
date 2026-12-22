@@ -32,6 +32,26 @@ function bars( page ) {
 test.describe( 'progress bars', () => {
 	test.use( { contextOptions: { reducedMotion: 'no-preference' } } );
 
+	// The bars are buttons: a theme's button style (as WoodMart's: centred,
+	// uppercase, a fixed height) must not squeeze them or change their labels.
+	test( 'a theme\'s button style changes nothing', async ( { page } ) => {
+		await page.addInitScript( () => {
+			document.addEventListener( 'DOMContentLoaded', () => {
+				const style = document.createElement( 'style' );
+				style.textContent = 'button { align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 2px; height: 42px; min-height: 42px; padding: 5px 20px; border-radius: 35px; background: #f57662; box-shadow: 0 0 4px #000; }';
+				document.head.appendChild( style );
+			} );
+		} );
+		await open( page, 'progress' );
+		const look = await page.$$eval( '.wp-swiper-progress__item', ( list ) => list.map( ( item ) => ( {
+			bar: Math.round( item.querySelector( '.wp-swiper-progress__bar' ).getBoundingClientRect().width / item.getBoundingClientRect().width * 100 ),
+			transform: getComputedStyle( item ).textTransform,
+			background: getComputedStyle( item ).backgroundColor,
+			padding: getComputedStyle( item ).paddingLeft,
+		} ) ) );
+		look.forEach( ( item ) => expect( item ).toEqual( { bar: 100, transform: 'none', background: 'rgba(0, 0, 0, 0)', padding: '0px' } ) );
+	} );
+
 	test( 'a bar per slide, number and title, a click goes to its slide', async ( { page } ) => {
 		const errors = await open( page, 'progress' );
 		expect( errors ).toEqual( [] );
@@ -74,6 +94,35 @@ test.describe( 'progress bars', () => {
 		await expect.poll( async () => ( await bars( page ) )[ 1 ].current, { timeout: 4000 } ).toBe( true );
 		expect( ( await bars( page ) )[ 0 ].fill ).toBe( 1 );
 	} );
+
+	test( 'own colors: the others color with its opacity on the track, the labels solid', async ( { page } ) => {
+		const errors = await open( page, 'progress-colors' );
+		const look = await page.$eval( '.wp-swiper-progress__item:not(.is-current)', ( item ) => {
+			const track = getComputedStyle( item.querySelector( '.wp-swiper-progress__bar' ), '::before' );
+			return { track: track.backgroundColor, opacity: track.opacity, label: getComputedStyle( item.querySelector( '.wp-swiper-progress__label' ) ).color };
+		} );
+		expect( look ).toEqual( { track: 'rgb(245, 118, 98)', opacity: '0.3', label: 'rgb(245, 118, 98)' } );
+		expect( errors ).toEqual( [] );
+	} );
+
+	// Bar width in %: in a row, of the row (the slider less the offsets); in
+	// the column beside a vertical slider, of the slider (not of a column as
+	// wide as its bars).
+	for ( const [ name, of ] of [ [ 'progress-percent', '.swiper-pagination' ], [ 'progress-percent-vertical', '.swiper' ] ] ) {
+		test( 'Bar width 20% (' + name + ')', async ( { page } ) => {
+			const errors = await open( page, name );
+			const widths = await page.$eval( '.wp-swiper', ( slider, box ) => ( {
+				// The box's content: without its padding (the row's offsets).
+				slider: ( ( el ) => el.clientWidth - parseFloat( getComputedStyle( el ).paddingLeft ) - parseFloat( getComputedStyle( el ).paddingRight ) )( slider.querySelector( box ) ),
+				bars: [ ...slider.querySelectorAll( '.wp-swiper-progress__item' ) ].map( ( item ) => item.getBoundingClientRect().width ),
+			} ), of );
+			expect( widths.bars.length ).toBe( 4 );
+			for ( const width of widths.bars ) {
+				expect( Math.abs( width - widths.slider * 0.2 ) ).toBeLessThan( 2 );
+			}
+			expect( errors ).toEqual( [] );
+		} );
+	}
 } );
 
 test.describe( 'fade sweep', () => {

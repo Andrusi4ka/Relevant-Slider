@@ -241,16 +241,31 @@ return array(
 	'pagination_progress_width' => array(
 		'section'     => 'advanced',
 		'panel'       => 'controls',
-		'label'       => __( 'Bar width (px)', 'wp-swiper' ),
+		'label'       => __( 'Bar width', 'wp-swiper' ),
 		'type'        => 'number',
 		'responsive'  => true,
+		'unit'        => 'pagination_progress_width_unit',
 		'empty'       => true,
 		'default'     => '',
-		'min'         => 20,
-		'max'         => 600,
+		'min'         => 1,
+		// No limit of its own (was 600): a number field needs one, so a big one.
+		'max'         => 9999,
 		'step'        => 1,
 		'placeholder' => __( 'Full width', 'wp-swiper' ),
-		'help'        => __( 'Empty: the bars share the width of the slider (beside a vertical slider, 120px each).', 'wp-swiper' ),
+		'help'        => __( 'Empty: the bars share the width of the slider (beside a vertical slider, 120px each). %: of the slider’s width (in a row, less the offsets), up to 100.', 'wp-swiper' ),
+	),
+	'pagination_progress_width_unit' => array(
+		'section'    => 'advanced',
+		'panel'      => 'controls',
+		'label'      => __( 'Bar width unit', 'wp-swiper' ),
+		'type'       => 'select',
+		'responsive' => true,
+		'inline_in'  => 'pagination_progress_width',
+		'default'    => 'px',
+		'choices'    => array(
+			'px' => 'px',
+			'%'  => '%',
+		),
 	),
 	'pagination_progress_font_size' => array(
 		'section'     => 'advanced',
@@ -274,7 +289,7 @@ return array(
 		'default' => false,
 		'help'    => __( 'Off: white over the slider; outside it, the colour of the page’s text.', 'wp-swiper' ),
 	),
-	// One row: the current one, the others and how see-through they are.
+	// One row: the current one and the others (their opacity in their color).
 	'pagination_color'      => array(
 		'section' => 'advanced',
 		'panel'   => 'controls',
@@ -288,19 +303,8 @@ return array(
 		'panel'   => 'controls',
 		'group'   => 'pagination_colors',
 		'label'   => __( 'Others', 'wp-swiper' ),
-		'type'    => 'color',
-		'default' => '#ffffff',
-	),
-	'pagination_inactive_opacity' => array(
-		'section' => 'advanced',
-		'panel'   => 'controls',
-		'group'   => 'pagination_colors',
-		'label'   => __( 'Others’ opacity (%)', 'wp-swiper' ),
-		'type'    => 'number',
-		'default' => 50,
-		'min'     => 0,
-		'max'     => 100,
-		'step'    => 5,
+		'type'    => 'alpha_color',
+		'default' => 'rgba(255,255,255,0.5)',
 	),
 	'keyboard'              => array(
 		'section' => 'advanced',

@@ -177,6 +177,17 @@ class Test_WP_Swiper_Migrations extends WP_Swiper_TestCase {
 		$this->assertSame( 30, $settings['lightbox_radius'] );
 	}
 
+	public function test_pagination_others_opacity_becomes_the_colors_own() {
+		$settings = $this->saved( array( 'pagination_inactive_opacity' => 30, 'pagination_inactive_color' => '#f57662' ) );
+		$this->assertSame( 'rgba(245,118,98,0.3)', $settings['pagination_inactive_color'] );
+		$this->assertArrayNotHasKey( 'pagination_inactive_opacity', $settings );
+		// Full: the plain color; none saved: white, as before.
+		$this->assertSame( '#f57662', $this->saved( array( 'pagination_inactive_opacity' => 100, 'pagination_inactive_color' => '#f57662' ) )['pagination_inactive_color'] );
+		$this->assertSame( 'rgba(255,255,255,0.5)', $this->saved( array( 'pagination_inactive_opacity' => 50 ) )['pagination_inactive_color'] );
+		// Saved since: as it is.
+		$this->assertSame( 'rgba(1,2,3,0.5)', $this->saved( array( 'pagination_inactive_color' => 'rgba(1,2,3,0.5)' ) )['pagination_inactive_color'] );
+	}
+
 	public function test_caption_bg_opacity_becomes_the_colors_own() {
 		$settings = $this->saved( array( 'caption_bg_opacity' => 40, 'caption_bg_color' => '#102030' ) );
 		$this->assertSame( 'rgba(16,32,48,0.4)', $settings['caption_bg_color'] );

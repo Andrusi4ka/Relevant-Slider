@@ -57,6 +57,22 @@ test( 'the bars\' fields only with Progress bars', async ( { page } ) => {
 	await expect( page.locator( '[data-field="pagination_fraction_size"]' ) ).toBeHidden();
 	await expect( frame( page ).locator( '.wp-swiper-progress__item' ) ).toHaveCount( 4 );
 
+	// Bar width: its unit on the same row, px by default, % to choose.
+	const unit = page.locator( '[data-field="pagination_progress_width"] #wp-swiper-pagination_progress_width_unit' );
+	await expect( unit ).toBeVisible();
+	await expect( unit ).toHaveValue( 'px' );
+	await expect( unit.locator( 'option' ) ).toHaveText( [ 'px', '%' ] );
+
+	// Own colors: Others with its opacity in the color, no opacity field.
+	await page.locator( '#wp-swiper-pagination_colors' ).check();
+	const others = page.locator( '[data-field="pagination_inactive_color"]' );
+	await expect( others ).toBeVisible();
+	await expect( others.locator( '.wp-swiper-color-pick__value' ) ).toHaveValue( 'rgba(255,255,255,0.5)' );
+	await expect( page.locator( '[data-field="pagination_inactive_opacity"]' ) ).toHaveCount( 0 );
+	await others.locator( '.wp-swiper-color-pick__swatch' ).click();
+	await expect( page.locator( '.pcr-app.visible .pcr-color-opacity' ) ).toBeVisible();
+	await page.keyboard.press( 'Escape' );
+
 	// No labels: no font size.
 	await page.selectOption( '#wp-swiper-pagination_progress_labels', 'none' );
 	await expect( page.locator( '[data-field="pagination_progress_font_size"]' ) ).toBeHidden();

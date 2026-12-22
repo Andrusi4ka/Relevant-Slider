@@ -47,7 +47,6 @@ return array(
 				'pagination_colors',
 				'pagination_color',
 				'pagination_inactive_color',
-				'pagination_inactive_opacity',
 			),
 		),
 	),

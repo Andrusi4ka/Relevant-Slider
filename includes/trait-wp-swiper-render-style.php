@@ -180,8 +180,11 @@ trait WP_Swiper_Render_Style {
 		}
 		if ( $settings['pagination_colors'] ) {
 			$style[] = '--wp-swiper-pag-color:' . $settings['pagination_color'];
-			$style[] = '--wp-swiper-pag-inactive-color:' . $settings['pagination_inactive_color'];
-			$style[] = '--wp-swiper-pag-inactive-opacity:' . max( 0, min( 100, (int) $settings['pagination_inactive_opacity'] ) ) / 100;
+			// The others' color in two, as the CSS uses them: solid (the labels'
+			// own opacity is on top) and its opacity (the bullets', the bars').
+			list( $solid, $alpha ) = WP_Swiper_Settings::solid_and_alpha( $settings['pagination_inactive_color'] );
+			$style[]                = '--wp-swiper-pag-inactive-color:' . $solid;
+			$style[]                = '--wp-swiper-pag-inactive-opacity:' . $alpha;
 		}
 		return $style;
 	}

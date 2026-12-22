@@ -267,6 +267,20 @@ trait WP_Swiper_Settings_Text {
 	}
 
 	/**
+	 * A color with its opacity in two: the solid color and the opacity.
+	 *
+	 * @param string $color "#rrggbb" or "rgba(r,g,b,a)" (unclear: white).
+	 * @return string[] [ "#rrggbb", "0.5" ].
+	 */
+	public static function solid_and_alpha( $color ) {
+		$color = self::sanitize_slide_color( $color );
+		if ( preg_match( '/^rgba\((\d+),(\d+),(\d+),([\d.]+)\)$/', $color, $m ) ) {
+			return array( sprintf( '#%02x%02x%02x', $m[1], $m[2], $m[3] ), self::alpha_text( $m[4] ) );
+		}
+		return array( '' !== $color ? $color : '#ffffff', '1' );
+	}
+
+	/**
 	 * The captions' own gradient (Background style "Custom gradient"): its
 	 * CSS, '' without a background, with another style, or a value that is
 	 * not one.

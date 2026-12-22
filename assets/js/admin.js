@@ -499,7 +499,7 @@
 		// Their own class, .is-unused: .is-disabled belongs to the locks above,
 		// which run first (syncFields) and may enable a control this then disables again.
 		var $controlsBox = $( '#wp-swiper-page-controls' );
-		var $controlsUnused = $controlsBox.find( [ 'pagination', 'pagination_position', 'pagination_position_vertical', 'pagination_placement', 'pagination_offset', 'pagination_bullet_width', 'pagination_bullet_height', 'pagination_bullet_radius', 'pagination_bullet_gap', 'pagination_bullet_active', 'pagination_fraction_size', 'pagination_progress_labels', 'pagination_progress_height', 'pagination_progress_gap', 'pagination_progress_width', 'pagination_progress_font_size', 'pagination_colors', 'pagination_color', 'pagination_inactive_color', 'pagination_inactive_opacity', 'keyboard' ].map( function ( name ) {
+		var $controlsUnused = $controlsBox.find( [ 'pagination', 'pagination_position', 'pagination_position_vertical', 'pagination_placement', 'pagination_offset', 'pagination_bullet_width', 'pagination_bullet_height', 'pagination_bullet_radius', 'pagination_bullet_gap', 'pagination_bullet_active', 'pagination_fraction_size', 'pagination_progress_labels', 'pagination_progress_height', 'pagination_progress_gap', 'pagination_progress_width', 'pagination_progress_font_size', 'pagination_colors', 'pagination_color', 'pagination_inactive_color', 'keyboard' ].map( function ( name ) {
 			return '.wp-swiper-field[data-field="' + name + '"]';
 		} ).join( ', ' ) );
 		var controlsLocked = false;
@@ -911,7 +911,6 @@
 			field( 'pagination_color' ).toggle( ownColors );
 			// The others' colour: the bullets' and the bars' (their track and labels).
 			field( 'pagination_inactive_color' ).toggle( ownColors && ( bullets || progress ) );
-			field( 'pagination_inactive_opacity' ).toggle( ownColors && ( bullets || progress ) );
 		}
 
 		// Collage: the Style of the device being edited and the preview's

@@ -794,28 +794,61 @@
 	flex-direction: column;
 }
 
+/* A <button>: everything a theme gives buttons set back (WoodMart's centred
+   content left the bar 0px wide, its text uppercase, its height fixed). */
 .wp-swiper .wp-swiper-progress__item {
 	display: flex;
 	flex: 1 1 0;
 	flex-direction: column;
+	align-items: stretch;
+	justify-content: flex-start;
 	gap: 8px;
+	box-sizing: border-box;
+	width: auto;
 	min-width: 0;
 	max-width: var(--wp-swiper-progress-w);
+	height: auto;
+	min-height: 0;
 	margin: 0;
 	padding: 6px 0;
 	border: 0;
+	border-radius: 0;
 	background: none;
+	box-shadow: none;
 	color: inherit;
 	font: inherit;
+	letter-spacing: normal;
 	text-align: left;
+	text-decoration: none;
+	text-shadow: none;
+	text-transform: none;
+	white-space: normal;
+	opacity: 1;
+	transition: none;
 	cursor: pointer;
 	-webkit-appearance: none;
 	appearance: none;
 }
 
+.wp-swiper .wp-swiper-progress__item:hover,
+.wp-swiper .wp-swiper-progress__item:focus,
+.wp-swiper .wp-swiper-progress__item:active {
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+}
+
+/* The column's width on the column itself: a % of it is then the slider's
+   width (over the slides: .swiper's; outside: .wp-swiper's), not of a box
+   as wide as its bars. */
+.wp-swiper .swiper-pagination.wp-swiper-progress.swiper-pagination-vertical {
+	width: var(--wp-swiper-progress-v);
+}
+
 .wp-swiper .swiper-pagination-vertical .wp-swiper-progress__item {
 	flex: 0 0 auto;
-	width: var(--wp-swiper-progress-v);
+	width: 100%;
 	max-width: none;
 }
 

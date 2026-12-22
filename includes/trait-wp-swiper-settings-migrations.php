@@ -47,20 +47,32 @@ trait WP_Swiper_Settings_Migrations {
 	}
 
 	/**
+	 * Until 3.15 the others' pagination color had its Others' opacity (%)
+	 * beside it: one color with its opacity now (no color saved: white).
+	 *
+	 * @param array $saved A slider's saved settings.
+	 * @return array
+	 */
+	public static function merge_pagination_inactive_opacity( $saved ) {
+		return self::merge_opacity( $saved, 'pagination_inactive_opacity', 'pagination_inactive_color', '#ffffff' );
+	}
+
+	/**
 	 * An opacity field (%) and a plain color beside it as one color with its
-	 * opacity (no color saved: black, as both had by default).
+	 * opacity (no color saved: black, as both had by default, or $none).
 	 *
 	 * @param array  $saved   A slider's saved settings.
 	 * @param string $opacity The opacity's key (dropped).
 	 * @param string $color   The color's key.
+	 * @param string $none    The color where none was saved.
 	 * @return array
 	 */
-	private static function merge_opacity( $saved, $opacity, $color ) {
+	private static function merge_opacity( $saved, $opacity, $color, $none = '#000000' ) {
 		if ( ! isset( $saved[ $opacity ] ) ) {
 			return $saved;
 		}
 		$hex = isset( $saved[ $color ] ) ? sanitize_hex_color( (string) $saved[ $color ] ) : '';
-		$hex = $hex ? strtolower( $hex ) : '#000000';
+		$hex = $hex ? strtolower( $hex ) : $none;
 		if ( 4 === strlen( $hex ) ) {
 			$hex = '#' . $hex[1] . $hex[1] . $hex[2] . $hex[2] . $hex[3] . $hex[3];
 		}

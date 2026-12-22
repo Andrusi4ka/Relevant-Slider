@@ -62,6 +62,23 @@ return array(
 		'photos'   => 4,
 		'labels'   => true,
 	),
+	// Bar width 20%: of the bars' row (the slider less the offsets); beside a vertical slider, of the slider.
+	'progress-percent' => array(
+		'settings' => array( 'pagination' => 'progress' ) + $slider + array( 'effect' => 'slide', 'pagination_progress_width' => '20', 'pagination_progress_width_unit' => '%' ),
+		'photos'   => 4,
+		'labels'   => true,
+	),
+	// Own colors: the others' one with its opacity (the bars' track at it, the labels solid).
+	'progress-colors'  => array(
+		'settings' => array( 'pagination' => 'progress' ) + $slider + array( 'effect' => 'slide', 'pagination_colors' => '1', 'pagination_color' => '#112233', 'pagination_inactive_color' => 'rgba(245,118,98,0.3)' ),
+		'photos'   => 4,
+		'labels'   => true,
+	),
+	'progress-percent-vertical' => array(
+		'settings' => array( 'pagination' => 'progress' ) + $slider + array( 'effect' => 'slide', 'direction' => 'vertical', 'pagination_progress_width' => '20', 'pagination_progress_width_unit' => '%' ),
+		'photos'   => 4,
+		'labels'   => true,
+	),
 	// The pagination's place per device (pagination-place.spec.js, no snapshots):
 	// desktop over the bottom right, tablet over the top, mobile below the slides.
 	'pagination-place' => array(

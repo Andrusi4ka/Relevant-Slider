@@ -77,6 +77,8 @@ trait WP_Swiper_Settings_Upgrade {
 		$saved = self::merge_caption_bg_opacity( $saved );
 		// The cube's shadow: its opacity in a color of its own.
 		$saved = self::merge_cube_shadow_opacity( $saved );
+		// The others' pagination color: its opacity in it (Others' opacity until 3.15).
+		$saved = self::merge_pagination_inactive_opacity( $saved );
 		// Rounded corners: on where a radius was saved.
 		$saved = self::merge_rounded( $saved );
 		// The thumbnails' Rounded corners and Frame: on where they had them.

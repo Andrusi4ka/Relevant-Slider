@@ -469,8 +469,7 @@ class Test_WP_Swiper_Render extends WP_Swiper_TestCase {
 				'pagination'                  => 'fraction',
 				'pagination_colors'           => true,
 				'pagination_color'            => '#ff0000',
-				'pagination_inactive_color'   => '#00ff00',
-				'pagination_inactive_opacity' => 30,
+				'pagination_inactive_color'   => 'rgba(0,255,0,0.3)',
 				'pagination_fraction_size_mobile' => 12,
 			)
 		);
@@ -483,6 +482,21 @@ class Test_WP_Swiper_Render extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( '--wp-swiper-pag-inactive-opacity:0.3', $style );
 		$this->assertStringContainsString( '--wp-swiper-fraction-size-mobile:12px', $style );
 		$this->assertStringNotContainsString( '--wp-swiper-fraction-size:', $style );
+	}
+
+	public function test_pagination_others_color_has_its_opacity() {
+		$fields = WP_Swiper_Settings::fields();
+		$this->assertSame( 'alpha_color', $fields['pagination_inactive_color']['type'] );
+		$this->assertSame( 'rgba(255,255,255,0.5)', $fields['pagination_inactive_color']['default'] );
+		$this->assertArrayNotHasKey( 'pagination_inactive_opacity', $fields );
+		// Solid: opacity 1; by default: white at half, as before.
+		$style = $this->root_style( $this->render( array( 'pagination_colors' => true, 'pagination_inactive_color' => '#123456' ) ) );
+		$this->assertStringContainsString( '--wp-swiper-pag-inactive-color:#123456', $style );
+		$this->assertStringContainsString( '--wp-swiper-pag-inactive-opacity:1', $style );
+		$style = $this->root_style( $this->render( array( 'pagination_colors' => true ) ) );
+		$this->assertStringContainsString( '--wp-swiper-pag-inactive-color:#ffffff', $style );
+		$this->assertStringContainsString( '--wp-swiper-pag-inactive-opacity:0.5', $style );
+		$this->assertSame( array( '#ffffff', '0' ), WP_Swiper_Settings::solid_and_alpha( 'rgba(255,255,255,0)' ) );
 	}
 
 	public function test_no_pagination_look_without_pagination() {
