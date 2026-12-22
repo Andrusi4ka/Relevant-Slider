@@ -19,6 +19,32 @@ class Test_WP_Swiper_Pagination_Place extends WP_Swiper_TestCase {
 		}
 	}
 
+	public function test_pagination_width_in_px_or_percent_per_device() {
+		$fields = WP_Swiper_Settings::fields();
+		$this->assertSame( 'pagination_width_unit', $fields['pagination_width']['unit'] );
+		$this->assertSame( array( 'px', '%' ), array_keys( $fields['pagination_width_unit']['choices'] ) );
+		$this->assertTrue( $fields['pagination_width_unit']['responsive'] );
+		$this->assertContains( 'pagination_width', WP_Swiper_Settings::blocks()['controls']['pagination']['fields'] );
+
+		$html = $this->render(
+			array(
+				'pagination_width'             => 80,
+				'pagination_width_tablet'      => 600,
+				'pagination_width_unit_tablet' => 'px',
+				'pagination_width_mobile'      => 140,
+			)
+		);
+		// The phone inherits the tablet's px.
+		foreach ( array( '--wp-swiper-pagination-width:80%', '--wp-swiper-pagination-width-tablet:600px', '--wp-swiper-pagination-width-mobile:140px' ) as $property ) {
+			$this->assertStringContainsString( $property, $html, $property );
+		}
+		// % at most 100; none set, none in the style; a vertical slider or no pagination: none.
+		$this->assertStringContainsString( '--wp-swiper-pagination-width:100%', $this->render( array( 'pagination_width' => 140 ) ) );
+		$this->assertStringNotContainsString( '--wp-swiper-pagination-width', $this->render() );
+		$this->assertStringNotContainsString( '--wp-swiper-pagination-width', $this->render( array( 'pagination_width' => 50, 'direction' => 'vertical' ) ) );
+		$this->assertStringNotContainsString( '--wp-swiper-pagination-width', $this->render( array( 'pagination_width' => 50, 'pagination' => 'none' ) ) );
+	}
+
 	public function test_a_device_value_is_sanitized() {
 		$clean = WP_Swiper_Settings::sanitize(
 			array(

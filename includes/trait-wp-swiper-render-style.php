@@ -50,6 +50,7 @@ trait WP_Swiper_Render_Style {
 				'--swiper-navigation-color:' . $settings['navigation_color'],
 			),
 			self::pagination_offset_style( $settings ),
+			self::pagination_width_style( $settings ),
 			self::carousel_style( $settings, $slides ),
 			self::sweep_style( $settings )
 		);

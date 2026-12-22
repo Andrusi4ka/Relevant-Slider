@@ -105,24 +105,36 @@ test.describe( 'progress bars', () => {
 		expect( errors ).toEqual( [] );
 	} );
 
-	// Bar width in %: in a row, of the row (the slider less the offsets); in
-	// the column beside a vertical slider, of the slider (not of a column as
-	// wide as its bars).
-	for ( const [ name, of ] of [ [ 'progress-percent', '.swiper-pagination' ], [ 'progress-percent-vertical', '.swiper' ] ] ) {
-		test( 'Bar width 20% (' + name + ')', async ( { page } ) => {
-			const errors = await open( page, name );
-			const widths = await page.$eval( '.wp-swiper', ( slider, box ) => ( {
-				// The box's content: without its padding (the row's offsets).
-				slider: ( ( el ) => el.clientWidth - parseFloat( getComputedStyle( el ).paddingLeft ) - parseFloat( getComputedStyle( el ).paddingRight ) )( slider.querySelector( box ) ),
-				bars: [ ...slider.querySelectorAll( '.wp-swiper-progress__item' ) ].map( ( item ) => item.getBoundingClientRect().width ),
-			} ), of );
-			expect( widths.bars.length ).toBe( 4 );
-			for ( const width of widths.bars ) {
-				expect( Math.abs( width - widths.slider * 0.2 ) ).toBeLessThan( 2 );
-			}
-			expect( errors ).toEqual( [] );
+	// Pagination width: the whole row, at its Position's side (desktop 50% in
+	// the center over the slides, the phone 200px at the left below them).
+	test( 'Pagination width: 50% centered; on a phone 200px at the left', async ( { page }, info ) => {
+		const errors = await open( page, 'pagination-width' );
+		const box = await page.$eval( '.wp-swiper', ( slider ) => {
+			const s = slider.querySelector( '.swiper' ).getBoundingClientRect();
+			const p = slider.querySelector( '.wp-swiper-progress' ).getBoundingClientRect();
+			return { left: p.left - s.left, right: s.right - p.right, width: p.width, slider: s.width, bars: slider.querySelectorAll( '.wp-swiper-progress__item' ).length };
 		} );
-	}
+		expect( box.bars ).toBe( 4 );
+		if ( 'mobile' === info.project.name ) {
+			expect( Math.abs( box.width - 200 ) ).toBeLessThan( 1 );
+			expect( Math.abs( box.left ) ).toBeLessThan( 1 );
+		} else {
+			expect( Math.abs( box.width - box.slider / 2 ) ).toBeLessThan( 1 );
+			expect( Math.abs( box.left - box.right ) ).toBeLessThan( 1 );
+		}
+		expect( errors ).toEqual( [] );
+	} );
+
+	// Bar width beside a vertical slider: the column's width, in px.
+	test( 'Bar width beside a vertical slider: the column 90px', async ( { page } ) => {
+		const errors = await open( page, 'progress-width-vertical' );
+		const widths = await page.$$eval( '.wp-swiper-progress__item', ( list ) => list.map( ( item ) => item.getBoundingClientRect().width ) );
+		expect( widths.length ).toBe( 4 );
+		for ( const width of widths ) {
+			expect( Math.abs( width - 90 ) ).toBeLessThan( 1 );
+		}
+		expect( errors ).toEqual( [] );
+	} );
 } );
 
 test.describe( 'fade sweep', () => {

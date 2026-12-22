@@ -117,6 +117,35 @@ return array(
 		'step'       => 1,
 		'help'       => __( 'Distance from the slider edge (over the slider) or gap to the slider (outside). Tablet and mobile can have their own.', 'wp-swiper' ),
 	),
+	// The whole pagination's width (horizontal sliders), placed by its Position.
+	'pagination_width'      => array(
+		'section'     => 'advanced',
+		'panel'       => 'controls',
+		'label'       => __( 'Pagination width', 'wp-swiper' ),
+		'type'        => 'number',
+		'responsive'  => true,
+		'unit'        => 'pagination_width_unit',
+		'empty'       => true,
+		'default'     => '',
+		'min'         => 1,
+		'max'         => 9999,
+		'step'        => 1,
+		'placeholder' => __( 'Full width', 'wp-swiper' ),
+		'help'        => __( 'Empty: the slider’s full width. %: of the slider’s width, up to 100. Placed left, in the center or right by its Position.', 'wp-swiper' ),
+	),
+	'pagination_width_unit' => array(
+		'section'    => 'advanced',
+		'panel'      => 'controls',
+		'label'      => __( 'Pagination width unit', 'wp-swiper' ),
+		'type'       => 'select',
+		'responsive' => true,
+		'inline_in'  => 'pagination_width',
+		'default'    => '%',
+		'choices'    => array(
+			'px' => 'px',
+			'%'  => '%',
+		),
+	),
 	// Bullets: their size and shape per device (the CSS custom properties
 	// Swiper reads, see WP_Swiper_Render::markup()). The defaults are the
 	// look the bullets always had.
@@ -241,31 +270,17 @@ return array(
 	'pagination_progress_width' => array(
 		'section'     => 'advanced',
 		'panel'       => 'controls',
-		'label'       => __( 'Bar width', 'wp-swiper' ),
+		'label'       => __( 'Bar width (px)', 'wp-swiper' ),
 		'type'        => 'number',
 		'responsive'  => true,
-		'unit'        => 'pagination_progress_width_unit',
 		'empty'       => true,
 		'default'     => '',
-		'min'         => 1,
+		'min'         => 20,
 		// No limit of its own (was 600): a number field needs one, so a big one.
 		'max'         => 9999,
 		'step'        => 1,
 		'placeholder' => __( 'Full width', 'wp-swiper' ),
-		'help'        => __( 'Empty: the bars share the width of the slider (beside a vertical slider, 120px each). %: of the slider’s width (in a row, less the offsets), up to 100.', 'wp-swiper' ),
-	),
-	'pagination_progress_width_unit' => array(
-		'section'    => 'advanced',
-		'panel'      => 'controls',
-		'label'      => __( 'Bar width unit', 'wp-swiper' ),
-		'type'       => 'select',
-		'responsive' => true,
-		'inline_in'  => 'pagination_progress_width',
-		'default'    => 'px',
-		'choices'    => array(
-			'px' => 'px',
-			'%'  => '%',
-		),
+		'help'        => __( 'The widest each bar may be. Empty: the bars share the pagination’s width (beside a vertical slider, 120px each).', 'wp-swiper' ),
 	),
 	'pagination_progress_font_size' => array(
 		'section'     => 'advanced',

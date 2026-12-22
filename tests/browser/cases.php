@@ -62,20 +62,30 @@ return array(
 		'photos'   => 4,
 		'labels'   => true,
 	),
-	// Bar width 20%: of the bars' row (the slider less the offsets); beside a vertical slider, of the slider.
-	'progress-percent' => array(
-		'settings' => array( 'pagination' => 'progress' ) + $slider + array( 'effect' => 'slide', 'pagination_progress_width' => '20', 'pagination_progress_width_unit' => '%' ),
+	// Pagination width: 50% in the center over the slides; on a phone 200px at the left, below them.
+	'pagination-width' => array(
+		'settings' => array( 'pagination' => 'progress' ) + $slider + array(
+			'effect'                       => 'slide',
+			'pagination_position'          => 'bottom-center',
+			'pagination_width'             => '50',
+			'pagination_width_unit'        => '%',
+			'pagination_position_mobile'   => 'bottom-left',
+			'pagination_placement_mobile'  => 'outside',
+			'pagination_width_mobile'      => '200',
+			'pagination_width_unit_mobile' => 'px',
+		),
+		'photos'   => 4,
+		'labels'   => true,
+	),
+	// Bar width beside a vertical slider: the column's width.
+	'progress-width-vertical' => array(
+		'settings' => array( 'pagination' => 'progress' ) + $slider + array( 'effect' => 'slide', 'direction' => 'vertical', 'pagination_progress_width' => '90' ),
 		'photos'   => 4,
 		'labels'   => true,
 	),
 	// Own colors: the others' one with its opacity (the bars' track at it, the labels solid).
 	'progress-colors'  => array(
 		'settings' => array( 'pagination' => 'progress' ) + $slider + array( 'effect' => 'slide', 'pagination_colors' => '1', 'pagination_color' => '#112233', 'pagination_inactive_color' => 'rgba(245,118,98,0.3)' ),
-		'photos'   => 4,
-		'labels'   => true,
-	),
-	'progress-percent-vertical' => array(
-		'settings' => array( 'pagination' => 'progress' ) + $slider + array( 'effect' => 'slide', 'direction' => 'vertical', 'pagination_progress_width' => '20', 'pagination_progress_width_unit' => '%' ),
 		'photos'   => 4,
 		'labels'   => true,
 	),

@@ -47,6 +47,25 @@ trait WP_Swiper_Settings_Migrations {
 	}
 
 	/**
+	 * 3.15.1 had Bar width in px or %: px only again (the whole row's width
+	 * is Pagination width). A device's width in % is none: the bars share
+	 * the row, as they did then (a bar's % of the row seldom limited them).
+	 *
+	 * @param array $saved A slider's saved settings.
+	 * @return array
+	 */
+	public static function merge_bar_width_unit( $saved ) {
+		foreach ( array( '', '_tablet', '_mobile' ) as $suffix ) {
+			$unit = 'pagination_progress_width_unit' . $suffix;
+			if ( isset( $saved[ $unit ] ) && '%' === $saved[ $unit ] ) {
+				$saved[ 'pagination_progress_width' . $suffix ] = '';
+			}
+			unset( $saved[ $unit ] );
+		}
+		return $saved;
+	}
+
+	/**
 	 * Until 3.15 the others' pagination color had its Others' opacity (%)
 	 * beside it: one color with its opacity now (no color saved: white).
 	 *

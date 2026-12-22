@@ -79,6 +79,8 @@ trait WP_Swiper_Settings_Upgrade {
 		$saved = self::merge_cube_shadow_opacity( $saved );
 		// The others' pagination color: its opacity in it (Others' opacity until 3.15).
 		$saved = self::merge_pagination_inactive_opacity( $saved );
+		// Bar width in % (3.15.1): none, px only again.
+		$saved = self::merge_bar_width_unit( $saved );
 		// Rounded corners: on where a radius was saved.
 		$saved = self::merge_rounded( $saved );
 		// The thumbnails' Rounded corners and Frame: on where they had them.

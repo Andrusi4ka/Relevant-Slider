@@ -57,11 +57,16 @@ test( 'the bars\' fields only with Progress bars', async ( { page } ) => {
 	await expect( page.locator( '[data-field="pagination_fraction_size"]' ) ).toBeHidden();
 	await expect( frame( page ).locator( '.wp-swiper-progress__item' ) ).toHaveCount( 4 );
 
-	// Bar width: its unit on the same row, px by default, % to choose.
-	const unit = page.locator( '[data-field="pagination_progress_width"] #wp-swiper-pagination_progress_width_unit' );
+	// Bar width: px only, right after Bar height.
+	await expect( page.locator( '[data-field="pagination_progress_width"] .wp-swiper-devices__unit' ) ).toHaveCount( 0 );
+	await expect( page.locator( '[data-field="pagination_progress_height"] + [data-field="pagination_progress_width"]' ) ).toHaveCount( 1 );
+	// Pagination width: on the Pagination page, its unit on the same row, % by default.
+	await openFieldPage( page, 'pagination' );
+	const unit = page.locator( '[data-field="pagination_width"] #wp-swiper-pagination_width_unit' );
 	await expect( unit ).toBeVisible();
-	await expect( unit ).toHaveValue( 'px' );
+	await expect( unit ).toHaveValue( '%' );
 	await expect( unit.locator( 'option' ) ).toHaveText( [ 'px', '%' ] );
+	await openFieldPage( page, 'pagination_progress_labels' );
 
 	// Own colors: Others with its opacity in the color, no opacity field.
 	await page.locator( '#wp-swiper-pagination_colors' ).check();

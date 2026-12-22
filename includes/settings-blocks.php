@@ -28,7 +28,7 @@ return array(
 		),
 		'pagination'       => array(
 			'title'  => __( 'Pagination', 'wp-swiper' ),
-			'fields' => array( 'pagination', 'pagination_position', 'pagination_position_vertical', 'pagination_placement', 'pagination_offset' ),
+			'fields' => array( 'pagination', 'pagination_position', 'pagination_position_vertical', 'pagination_placement', 'pagination_offset', 'pagination_width' ),
 		),
 		'pagination_style' => array(
 			'title'  => __( 'Pagination style', 'wp-swiper' ),
@@ -41,8 +41,8 @@ return array(
 				'pagination_fraction_size',
 				'pagination_progress_labels',
 				'pagination_progress_height',
-				'pagination_progress_gap',
 				'pagination_progress_width',
+				'pagination_progress_gap',
 				'pagination_progress_font_size',
 				'pagination_colors',
 				'pagination_color',

@@ -95,4 +95,25 @@ trait WP_Swiper_Render_Pagination {
 		}
 		return $style;
 	}
+
+	/**
+	 * Pagination width per device: px, or % of the slider's width (at most
+	 * 100); none set: nothing (the full width). Horizontal sliders only.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return string[]
+	 */
+	private static function pagination_width_style( $settings ) {
+		$style = array();
+		if ( 'vertical' === $settings['direction'] || ! WP_Swiper_Settings::has_pagination( $settings ) ) {
+			return $style;
+		}
+		$units = WP_Swiper_Settings::responsive( $settings, 'pagination_width_unit' );
+		foreach ( WP_Swiper_Settings::responsive( $settings, 'pagination_width' ) as $device => $value ) {
+			if ( '' !== $value ) {
+				$style[] = '--wp-swiper-pagination-width' . self::SUFFIX[ $device ] . ':' . ( '%' === $units[ $device ] ? min( 100, (int) $value ) . '%' : (int) $value . 'px' );
+			}
+		}
+		return $style;
+	}
 }

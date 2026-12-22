@@ -66,32 +66,34 @@ class Test_WP_Swiper_Progress extends WP_Swiper_TestCase {
 		$this->assertStringNotContainsString( '--wp-swiper-progress', $this->render( array( 'pagination_progress_height' => 5 ) ) );
 	}
 
-	public function test_bar_width_in_px_or_percent() {
+	public function test_bar_width_in_px_after_the_height() {
 		$fields = WP_Swiper_Settings::fields();
-		$this->assertSame( 'pagination_progress_width_unit', $fields['pagination_progress_width']['unit'] );
-		$this->assertSame( 'px', $fields['pagination_progress_width_unit']['default'] );
-		$this->assertSame( array( 'px', '%' ), array_keys( $fields['pagination_progress_width_unit']['choices'] ) );
-		$this->assertTrue( $fields['pagination_progress_width_unit']['responsive'] );
-
-		// Old sliders: px. Tablet's own unit, the phone inherits it; % at most 100.
-		$html = $this->progress(
-			array(
-				'pagination_progress_width'             => 200,
-				'pagination_progress_width_tablet'      => 30,
-				'pagination_progress_width_unit_tablet' => '%',
-				'pagination_progress_width_mobile'      => 250,
-			)
-		);
-		foreach ( array( '--wp-swiper-progress-width:200px', '--wp-swiper-progress-width-tablet:30%', '--wp-swiper-progress-width-mobile:100%' ) as $property ) {
-			$this->assertStringContainsString( $property, $html, $property );
-		}
+		$this->assertArrayNotHasKey( 'unit', $fields['pagination_progress_width'] );
+		$this->assertArrayNotHasKey( 'pagination_progress_width_unit', $fields );
 		// Wider than the old 600px limit: kept.
 		$this->assertSame( 1500, (int) WP_Swiper_Settings::sanitize( array( 'pagination_progress_width' => 1500 ) )['pagination_progress_width'] );
-		// No width, no property, whatever the unit.
-		$this->assertStringNotContainsString( '--wp-swiper-progress-width', $this->progress( array( 'pagination_progress_width_unit' => '%' ) ) );
-		// Something else is no unit: px.
-		$this->assertSame( 'px', WP_Swiper_Settings::sanitize( array( 'pagination_progress_width_unit' => 'em' ) )['pagination_progress_width_unit'] );
+		$block = WP_Swiper_Settings::blocks()['controls']['pagination_style']['fields'];
+		$this->assertSame( array_search( 'pagination_progress_height', $block, true ) + 1, array_search( 'pagination_progress_width', $block, true ) );
+		$this->assertStringContainsString( '--wp-swiper-progress-width-tablet:200px', $this->progress( array( 'pagination_progress_width_tablet' => 200 ) ) );
 	}
+
+	public function test_a_bar_width_saved_in_percent_is_none() {
+		$post = $this->slider(
+			null,
+			array(
+				'pagination'                           => 'progress',
+				'pagination_progress_width'            => 80,
+				'pagination_progress_width_unit'       => '%',
+				'pagination_progress_width_tablet'     => 150,
+				'pagination_progress_width_unit_tablet' => '',
+			)
+		);
+		$settings = WP_Swiper_Settings::get( $post );
+		$this->assertSame( '', $settings['pagination_progress_width'] );
+		$this->assertEquals( 150, $settings['pagination_progress_width_tablet'] );
+		$this->assertArrayNotHasKey( 'pagination_progress_width_unit', $settings );
+	}
+
 	public function test_the_pagination_block_is_there() {
 		$this->assertSame( 1, substr_count( $this->progress(), 'class="swiper-pagination swiper-no-swiping"' ) );
 	}

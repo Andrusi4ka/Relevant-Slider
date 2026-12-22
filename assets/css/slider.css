@@ -253,17 +253,20 @@
    set, else the larger screen's (render-pagination.php). */
 .wp-swiper {
 	--wp-swiper-pag-offset: var(--wp-swiper-pagination-offset, 16px);
+	--wp-swiper-pag-width: var(--wp-swiper-pagination-width, 100%);
 }
 
 @media (max-width: 1024px) {
 	.wp-swiper {
 		--wp-swiper-pag-offset: var(--wp-swiper-pagination-offset-tablet, var(--wp-swiper-pagination-offset, 16px));
+		--wp-swiper-pag-width: var(--wp-swiper-pagination-width-tablet, var(--wp-swiper-pagination-width, 100%));
 	}
 }
 
 @media (max-width: 767px) {
 	.wp-swiper {
 		--wp-swiper-pag-offset: var(--wp-swiper-pagination-offset-mobile, var(--wp-swiper-pagination-offset-tablet, var(--wp-swiper-pagination-offset, 16px)));
+		--wp-swiper-pag-width: var(--wp-swiper-pagination-width-mobile, var(--wp-swiper-pagination-width-tablet, var(--wp-swiper-pagination-width, 100%)));
 	}
 }
 
@@ -274,10 +277,24 @@
 .wp-swiper .swiper-pagination.swiper-pagination-horizontal {
 	right: 0;
 	left: 0;
-	width: auto;
+	box-sizing: border-box;
+	width: var(--wp-swiper-pag-width, 100%);
+	max-width: 100%;
+	margin-right: auto;
+	margin-left: auto;
 	padding: 0 16px;
 	text-align: center;
 	--swiper-pagination-fraction-color: #fff;
+}
+
+/* Pagination width: at its Position's side (over the slides and outside
+   alike: auto margins in a positioned box and in a flex column). */
+.wp-swiper--pag-left .swiper-pagination.swiper-pagination-horizontal {
+	margin-left: 0;
+}
+
+.wp-swiper--pag-right .swiper-pagination.swiper-pagination-horizontal {
+	margin-right: 0;
 }
 
 .wp-swiper--pag-left .swiper-pagination.swiper-pagination-horizontal {
