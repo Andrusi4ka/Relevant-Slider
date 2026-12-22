@@ -3,7 +3,7 @@
  * Plugin Name:       Relevant Slider
  * Plugin URI:        https://github.com/Andrusi4ka/Relevant-Slider
  * Description:       Image sliders powered by Swiper. Build a slider from the media library, pick an effect and insert it with a shortcode or the WPBakery element.
- * Version:           3.15.0
+ * Version:           3.15.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WP_SWIPER_VERSION', '3.15.0' );
+define( 'WP_SWIPER_VERSION', '3.15.1' );
 define( 'WP_SWIPER_REPOSITORY', 'https://github.com/Andrusi4ka/Relevant-Slider/' );
 define( 'WP_SWIPER_SWIPER_VERSION', '11.2.10' );
 define( 'WP_SWIPER_FILE', __FILE__ );

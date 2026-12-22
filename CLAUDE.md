@@ -45,9 +45,12 @@
 
 ## Стан
 
-- Останній реліз **v3.15.0** (2026-12-22): Pagination по пристроях (свій
+- Останній реліз **v3.15.1** (2026-12-23): смужки Progress bars захищено
+  від стилів кнопок теми, Bar width у px або % (без межі 600), колір Others
+  з прозорістю замість поля Others' opacity (`docs/decisions.md` «Progress
+  bars і Sweep»). Попередні — **v3.15.0** (2026-12-22): Pagination по пристроях (свій
   тип або None), фон зі стрілками й пагінацією («Show arrows and
-  pagination», `docs/decisions.md`). Попередні — v3.14.1 (2026-12-22):
+  pagination», `docs/decisions.md`); v3.14.1 (2026-12-22):
   виправлено Sweep з Infinite loop (рухався лише раз), кадр відео замість
   іконки в редакторі; **v3.14.0** (2026-12-22): пагінація **Progress bars** і
   Label слайда, Fade — перехід **Sweep**, місце пагінації (position,

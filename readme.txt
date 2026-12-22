@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.15.0
+Stable tag: 3.15.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,11 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.15.1 =
+* Fixed: with some themes (WoodMart among them) the progress bars did not show, only their labels, in capital letters: the theme's button style squeezed them. The bars now keep their own look whatever the theme.
+* Progress bars: Bar width in px or %, per device (% of the slider's width, up to 100), and no longer limited to 600px. Sliders made before keep their px.
+* Own pagination colors: the others' color now has its opacity in it, as every color with opacity in the plugin; the separate Others' opacity field is gone. Sliders made before keep their opacity and look as they did.
 
 = 3.15.0 =
 * Pagination per device: tablet and mobile can have a pagination of their own, or None, say bullets on a computer, progress bars on a tablet and none on a phone. Left empty, a device takes the larger screen's, so sliders made before look as they did.
