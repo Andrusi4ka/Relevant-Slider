@@ -45,9 +45,12 @@
 
 ## Стан
 
-- Останній реліз **v3.13.2** (2026-12-21): анімована іконка `docs/icon.svg`
-  (карусель; `docs/decisions.md` «Назва Relevant Slider»). Попередні —
-  v3.13.1 (2026-12-21): кнопка «Explore All Effects» над
+- Останній реліз **v3.14.0** (2026-12-22): пагінація **Progress bars** і
+  Label слайда, Fade — перехід **Sweep**, місце пагінації (position,
+  placement, offset) по пристроях (`docs/decisions.md` «Progress bars і
+  Sweep», «Місце пагінації по пристроях»). Попередні — v3.13.2
+  (2026-12-21): анімована іконка `docs/icon.svg`
+  (карусель; `docs/decisions.md` «Назва Relevant Slider»); v3.13.1 (2026-12-21): кнопка «Explore All Effects» над
   Advanced (вітрина ефектів `Relevant-Slider-Showcase`); **v3.13.0** (2026-12-21): ефект **Drift**
   (`docs/decisions.md`), Random mosaic зберігає розрізи прев'ю, підказка
   Height для Lanes / Drift. Попередні — v3.12.1 (2026-12-19): нова адреса

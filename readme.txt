@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.13.2
+Stable tag: 3.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,12 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.14.0 =
+* A new pagination, Progress bars: a bar for each slide that fills while the slide is shown (with the autoplay, or while the slider waits for a video to end), with the slide's label or number under it. A click on a bar goes to its slide. Labels: none, the number, the title (the default) or both; height, gap, width and label size per device; the pagination's own colours. For every effect made with Swiper.
+* Each slide can have a Label (Slide info → Label, up to 60 characters, with its own colour), shown under its bar.
+* Fade: a new Transition, Sweep. The next slide sweeps in over the last one from a side you choose, with a soft or sharp edge; Speed sets how long it takes. No animation where motion is reduced on the device.
+* Pagination position, placement (over or outside the slider) and offset can now be set for tablet and mobile on their own, for every pagination: say over the slides at the bottom right on a computer and under them on a phone. Left empty, a device takes the larger screen's, so sliders made before look as they did.
 
 = 3.13.2 =
 * The plugin's icon (on GitHub and in Plugin Monitor) is now animated: the slides in it turn like a carousel. It stands still if motion is reduced on the device. Nothing changes in your sliders.
