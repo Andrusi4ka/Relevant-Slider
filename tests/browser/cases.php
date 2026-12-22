@@ -88,6 +88,8 @@ return array(
 		'labels'   => true,
 	),
 	'fade-sweep'       => array( 'settings' => $slider + array( 'effect' => 'fade', 'fade_transition' => 'sweep', 'fade_sweep_from' => 'right', 'fade_sweep_soft' => '40', 'speed' => '1200' ) ),
+	// Sweep with Infinite loop: Swiper takes the next move only once the last is over.
+	'fade-sweep-loop'  => array( 'settings' => $slider + array( 'effect' => 'fade', 'fade_transition' => 'sweep', 'loop' => '1', 'speed' => '400' ), 'photos' => 3 ),
 	// Each corner and side its own (box.spec.js, no snapshots).
 	'thumbs-box'       => array( 'settings' => $slider + array( 'effect' => 'thumbs', 'thumbs_border' => '1', 'thumbs_rounded' => '1', 'thumbs_radius_linked' => '0', 'thumbs_radius' => '12', 'thumbs_radius_tr' => '0', 'thumbs_radius_br' => '12', 'thumbs_radius_bl' => '0', 'lightbox_thumbs' => '1' ) ),
 	'slide-box'        => array( 'settings' => $slider + array( 'effect' => 'fade', 'border_rounded' => '1', 'border_radius_linked' => '0', 'border_radius' => '20', 'border_radius_tr' => '0', 'border_radius_br' => '20', 'border_radius_bl' => '0', 'border_radius_tr_mobile' => '10', 'image_border' => '1', 'image_border_linked' => '0', 'image_border_width' => '0', 'image_border_right' => '0', 'image_border_bottom' => '6', 'image_border_left' => '0', 'image_border_style' => 'dashed' ) ),

@@ -112,6 +112,30 @@ test.describe( 'fade sweep', () => {
 		expect( after.filter( ( opacity ) => '1' === opacity ).length ).toBe( 1 );
 	} );
 
+	// Swiper fades on its slides' transitionend, which Sweep turns off: it must
+	// still hear the move is over, or with Infinite loop the arrows stop after one.
+	async function goesRound( page ) {
+		for ( const expected of [ 1, 2, 0, 1 ] ) {
+			await page.locator( '.swiper-button-next' ).first().click();
+			await expect.poll( () => page.$eval( '.swiper', ( node ) => node.swiper.realIndex ), { timeout: 3000 } ).toBe( expected );
+			await expect.poll( () => page.$eval( '.swiper', ( node ) => node.swiper.animating ), { timeout: 3000 } ).toBe( false );
+		}
+	}
+
+	test( 'Sweep with Infinite loop: every arrow click moves on', async ( { page } ) => {
+		const errors = await open( page, 'fade-sweep-loop' );
+		await goesRound( page );
+		expect( errors ).toEqual( [] );
+	} );
+
+	test( 'Sweep with Infinite loop, reduced motion: every arrow click moves on', async ( { browser } ) => {
+		const context = await browser.newContext( { reducedMotion: 'reduce', ignoreHTTPSErrors: true, baseURL: test.info().project.use.baseURL } );
+		const page = await context.newPage();
+		await open( page, 'fade-sweep-loop' );
+		await goesRound( page );
+		await context.close();
+	} );
+
 	test( 'reduced motion: no sweep animation', async ( { browser } ) => {
 		const context = await browser.newContext( { reducedMotion: 'reduce', ignoreHTTPSErrors: true, baseURL: test.info().project.use.baseURL } );
 		const page = await context.newPage();

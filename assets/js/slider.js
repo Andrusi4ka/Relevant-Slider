@@ -1714,14 +1714,35 @@
 	 * fading is turned off there; only the two slides show while it runs.
 	 */
 	function sweep( swiper, el ) {
+		var timer = 0;
+
 		function clear() {
 			swiper.slides.forEach( function ( slide ) {
 				slide.classList.remove( 'wp-swiper-sweep-from', 'wp-swiper-sweep-in' );
 			} );
 		}
+
+		// The move over. Swiper's fade ends on its slides' transitionend, but
+		// Sweep turns that transition off (slider.css): without this Swiper
+		// would stay "animating", and with Infinite loop take no other move
+		// (arrows, pagination, autoplay). Told as its fade tells it: a
+		// transitionend on the wrapper.
+		function done() {
+			clearTimeout( timer );
+			clear();
+			if ( swiper.animating && ! swiper.destroyed ) {
+				swiper.animating = false;
+				swiper.wrapperEl.dispatchEvent( new CustomEvent( 'transitionend', { bubbles: true, cancelable: true } ) );
+			}
+		}
+
 		swiper.on( 'slideChangeTransitionStart', function () {
 			var going = swiper.slides[ swiper.previousIndex ];
 			var coming = swiper.slides[ swiper.activeIndex ];
+			clearTimeout( timer );
+			// No mask animation where motion is reduced (or none ran): over
+			// after the Speed all the same.
+			timer = setTimeout( done, ( Number( swiper.params.speed ) || 600 ) + 50 );
 			if ( ! going || ! coming || going === coming ) {
 				return;
 			}
@@ -1732,7 +1753,7 @@
 		} );
 		el.addEventListener( 'animationend', function ( e ) {
 			if ( e.target.classList && e.target.classList.contains( 'wp-swiper-sweep-in' ) ) {
-				clear();
+				done();
 			}
 		} );
 	}
