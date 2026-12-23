@@ -23,13 +23,21 @@ function setup( test ) {
 	} );
 }
 
+// Console errors that are not the plugin's: a theme's or another plugin's
+// failed request, and Chrome refusing the "unload" listener of WordPress's
+// own TinyMCE (the caption and text editors; the plugin uses beforeunload
+// only). Exactly these: every other error still fails the test.
+function notOurs( text ) {
+	return /Failed to load resource/.test( text ) ||
+		/^Permissions policy violation: unload is not allowed in this document\.$/.test( text );
+}
+
 // The edit screen of a new slider with this case's settings; errors kept.
 async function edit( page, name ) {
 	const errors = [];
 	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
 	page.on( 'console', ( message ) => {
-		// A theme's or another plugin's failed request is not ours.
-		if ( message.type() === 'error' && ! /Failed to load resource/.test( message.text() ) ) {
+		if ( message.type() === 'error' && ! notOurs( message.text() ) ) {
 			errors.push( message.text() );
 		}
 	} );

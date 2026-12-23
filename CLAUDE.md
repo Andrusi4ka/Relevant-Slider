@@ -76,24 +76,34 @@
   Vertical alignment + Background у рядках (ключ схеми `group`) у колажі й
   Art; v3.8.1 (2026-12-01, аудит: `docs/decisions.md` «Аудит
   2026-12-01»), v3.8.0 (ефект **Lanes**, `docs/decisions.md` «Ефект Lanes»).
-- На GitHub є гілка `slide-button` (кнопка в слайді, від 3.8.0) — не злита
-  в `main`; що з нею робити — вирішує користувач.
+- Гілку `slide-button` (кнопка в слайді: лише налаштування, від 3.8.0, у
+  реліз не потрапляла) видалено з GitHub 2026-12-23 (рішення користувача);
+  копія — `wordpress-test.local/_backups/wp-swiper-slide-button-branch-2026-12-23.bundle`
+  (`git fetch <bundle> refs/remotes/origin/slide-button:slide-button`).
 - `reducedMotion: 'reduce'` у `playwright.config.js` (верхній `use`) не діє;
   у тесті, якому він потрібен, — `test.use( { contextOptions: { reducedMotion } } )`.
 - kses у WordPress 7.2 вирізає й вміст `<script>` (до 7.2 текст лишався) і
   пише атрибути в іншому порядку. Тести санітизації не залежать від версії
   (2026-12-23): текст скрипту в очікуванні — `script_text()`, HTML з кількома
   атрибутами — `assertSameHtml()` (`tests/class-wp-swiper-testcase.php`).
-- Тести `admin.spec.js` «Slide info: caption» і «Art: Image size» падають і на
-  чистій 3.7.1: Chrome пише в консоль «Permissions policy violation: unload is
-  not allowed» (сторінка редактора WordPress), а тести ловлять усі помилки
-  консолі. Не через WP Swiper; виправити фільтр у тестах — на прохання.
+- Помилки консолі, що не наші, тести адмінки пропускають лише поіменно
+  (`notOurs()` у `admin-kit.js`): невдалий запит теми і «Permissions policy
+  violation: unload» від TinyMCE WordPress (2026-12-23). Фільтр не розширювати
+  до «будь-яких» — решта помилок має валити тест.
+- CI (`tests.yml`): PHP 7.4 / WP 6.0 і 7.2, PHP 8.3 / WP 7.2 і 7.1. Нова
+  версія ядра на сайтах — і в матрицю CI.
+- Браузерні тести на `wordpress-test.local`: `WP_SWIPER_SITE=https://wordpress-test.local`
+  (за замовчуванням `creativity.local`).
 - Лінія фото за рамкою на кутах у слайдерах (Slide…) — як була в колажі до
   3.7.3; відкладено, `docs/decisions.md` «Відкладено і відхилено».
 - Старі гілки збережено в `Creativity.local/_backups/wp-swiper-old-branches-2026-11-09.bundle`.
 
 ## Наступний реліз (на прохання)
 
+0. **Нова функція чи опція — не в реліз того ж дня** (рішення користувача
+   2026-12-23): спершу день-два на тестовому сайті. Без очікування — лише
+   виправлення поломки. Якщо користувач просить реліз раніше — нагадай про
+   це один раз, вирішує він. Чому — `docs/decisions.md`.
 1. Робота вже в `main`.
 2. Підняти версію в `wp-swiper.php` (`Version:` і `WP_SWIPER_VERSION`) та в
    `readme.txt` (`Stable tag:`), додати changelog.
