@@ -1182,7 +1182,7 @@ class Test_WP_Swiper_Render extends WP_Swiper_TestCase {
 		$slides[0]['description'] = '<p onclick="x()">Hi<script>alert(1)</script></p>';
 		$block                    = $this->descriptions_block( $this->render( array(), $slides ) );
 
-		$this->assertStringContainsString( '<p>Hialert(1)</p>', $block );
+		$this->assertStringContainsString( '<p>Hi' . $this->script_text( 'alert(1)' ) . '</p>', $block );
 		$this->assertStringNotContainsString( '<script', $block );
 		$this->assertStringNotContainsString( 'onclick', $block );
 	}

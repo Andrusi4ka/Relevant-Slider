@@ -218,4 +218,47 @@ abstract class WP_Swiper_TestCase extends WP_UnitTestCase {
 		}
 		return $shown;
 	}
+
+	/**
+	 * What kses leaves of a <script>'s text: until WordPress 7.2 the text
+	 * stayed (only the tag went), from 7.2 it goes too. Found by trying, not
+	 * by the version, so the tests hold on either.
+	 *
+	 * @param string $text The script's text.
+	 * @return string The text, or '' where kses drops it.
+	 */
+	protected function script_text( $text ) {
+		return '' === wp_kses( '<script>x</script>', array() ) ? '' : $text;
+	}
+
+	/**
+	 * The same HTML, whatever the order of each tag's attributes (WordPress
+	 * 7.2's kses writes them in another order than before).
+	 *
+	 * @param string $expected Expected markup.
+	 * @param string $actual   Markup.
+	 * @param string $message  Message on failure.
+	 */
+	protected function assertSameHtml( $expected, $actual, $message = '' ) {
+		$this->assertSame( $this->sort_attributes( $expected ), $this->sort_attributes( $actual ), $message );
+	}
+
+	/**
+	 * Every tag's attributes in alphabetical order.
+	 *
+	 * @param string $html Markup.
+	 * @return string
+	 */
+	private function sort_attributes( $html ) {
+		return preg_replace_callback(
+			'/<([a-z][a-z0-9]*)((?:\s+[a-z-]+="[^"]*")+)\s*(\/?)>/i',
+			function ( $tag ) {
+				preg_match_all( '/[a-z-]+="[^"]*"/i', $tag[2], $attributes );
+				$attributes = $attributes[0];
+				sort( $attributes );
+				return '<' . $tag[1] . ' ' . implode( ' ', $attributes ) . $tag[3] . '>';
+			},
+			(string) $html
+		);
+	}
 }

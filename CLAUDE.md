@@ -80,9 +80,10 @@
   в `main`; що з нею робити — вирішує користувач.
 - `reducedMotion: 'reduce'` у `playwright.config.js` (верхній `use`) не діє;
   у тесті, якому він потрібен, — `test.use( { contextOptions: { reducedMotion } } )`.
-- На WordPress 7.2 (ядро сайту, 2026-12-16) 7 PHPUnit-тестів санітизації
-  описів / підписів падають і на чистому коді (kses 7.2 вирізає вміст
-  `<script>` і міняє порядок атрибутів); CI на 6.0 / 7.1 — зелений.
+- kses у WordPress 7.2 вирізає й вміст `<script>` (до 7.2 текст лишався) і
+  пише атрибути в іншому порядку. Тести санітизації не залежать від версії
+  (2026-12-23): текст скрипту в очікуванні — `script_text()`, HTML з кількома
+  атрибутами — `assertSameHtml()` (`tests/class-wp-swiper-testcase.php`).
 - Тести `admin.spec.js` «Slide info: caption» і «Art: Image size» падають і на
   чистій 3.7.1: Chrome пише в консоль «Permissions policy violation: unload is
   not allowed» (сторінка редактора WordPress), а тести ловлять усі помилки

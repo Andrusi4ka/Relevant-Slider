@@ -136,7 +136,7 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 
 		$this->assertSame( $image, $slides[0]['id'] );
 		// The caption keeps its bold (not the script).
-		$this->assertSame( '<b>Hi</b>x()', $slides[0]['caption'] );
+		$this->assertSame( '<b>Hi</b>' . $this->script_text( 'x()' ), $slides[0]['caption'] );
 		$this->assertSame( '', $slides[0]['link'] );
 		$this->assertTrue( $slides[0]['new_tab'] );
 		// An image has no poster.
@@ -194,7 +194,7 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 				'poster'      => array( '', '', '' ),
 			),
 		);
-		$this->assertSame( array( '<p>Hi <strong>there</strong>x()</p>', '', '' ), wp_list_pluck( WP_Swiper_Admin::posted_slides(), 'description' ) );
+		$this->assertSame( array( '<p>Hi <strong>there</strong>' . $this->script_text( 'x()' ) . '</p>', '', '' ), wp_list_pluck( WP_Swiper_Admin::posted_slides(), 'description' ) );
 
 		// Forms from before descriptions: none.
 		$_POST = array( 'wp_swiper_slides' => $this->one_slide( $image ) );

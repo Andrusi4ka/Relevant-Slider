@@ -486,12 +486,12 @@ class Test_WP_Swiper_Settings extends WP_Swiper_TestCase {
 	}
 
 	public function test_sanitize_description() {
-		$this->assertSame(
+		$this->assertSameHtml(
 			'<p>Hi <strong>you</strong> <em>and</em> <span style="text-decoration: underline">me</span> <a href="https://example.com" target="_blank" rel="noopener">here</a></p><ul><li>One</li></ul>',
 			WP_Swiper_Settings::sanitize_description( ' <p>Hi <strong>you</strong> <em>and</em> <span style="text-decoration: underline;">me</span> <a href="https://example.com" target="_blank" rel="noopener" onclick="x()">here</a></p><ul><li>One</li></ul> ' )
 		);
 		// Other markup goes, its text stays; scripts and unsafe links do not run.
-		$this->assertSame( '<p>Hi alert(1)</p>', WP_Swiper_Settings::sanitize_description( '<p>Hi <img src=x onerror=alert(1)><script>alert(1)</script></p>' ) );
+		$this->assertSame( '<p>Hi ' . $this->script_text( 'alert(1)' ) . '</p>', WP_Swiper_Settings::sanitize_description( '<p>Hi <img src=x onerror=alert(1)><script>alert(1)</script></p>' ) );
 		$this->assertSame( '<a href="alert(1)">x</a>', WP_Swiper_Settings::sanitize_description( '<a href="javascript:alert(1)">x</a>' ) );
 		// No text: none.
 		foreach ( array( '', '<p>&nbsp;</p>', '<p> </p><br>', '<strong></strong>', "<p>\xC2\xA0</p>" ) as $empty ) {
@@ -533,7 +533,7 @@ class Test_WP_Swiper_Settings extends WP_Swiper_TestCase {
 			'<p style="text-align: right">R</p><h3 style="text-align: center">C</h3><h6>Six</h6>',
 			WP_Swiper_Settings::sanitize_caption( '<p class="x" style="color:red; text-align: right" onclick="x()">R</p><h3 style="text-align:center">C</h3><h6 style="position: fixed">Six</h6>' )
 		);
-		$this->assertSame( 'Hi alert(1)', WP_Swiper_Settings::sanitize_caption( 'Hi <script>alert(1)</script>' ) );
+		$this->assertSame( trim( 'Hi ' . $this->script_text( 'alert(1)' ) ), WP_Swiper_Settings::sanitize_caption( 'Hi <script>alert(1)</script>' ) );
 		// Other blocks (pasted) become lines, so no words run together.
 		$this->assertSame( 'a<br>b', WP_Swiper_Settings::sanitize_caption( '<div>a</div><div>b</div>' ) );
 		// No line breaks around the text.

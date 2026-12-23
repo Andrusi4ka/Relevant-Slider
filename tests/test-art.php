@@ -125,7 +125,7 @@ class Test_WP_Swiper_Art extends WP_Swiper_TestCase {
 
 		// Saved as a description is (its markup, links too).
 		$this->assertSame( 'editor', WP_Swiper_Settings::fields()['art_opening_text']['type'] );
-		$this->assertSame( '<h3>Our <a href="https://example.com/shop">shop</a></h3>alert(1)<p>Open daily</p>', WP_Swiper_Settings::sanitize( array( 'art_opening_text' => $text ) )['art_opening_text'] );
+		$this->assertSame( '<h3>Our <a href="https://example.com/shop">shop</a></h3>' . $this->script_text( 'alert(1)' ) . '<p>Open daily</p>', WP_Swiper_Settings::sanitize( array( 'art_opening_text' => $text ) )['art_opening_text'] );
 		$this->assertSame( '', WP_Swiper_Settings::sanitize( array( 'art_opening_text' => '<p>&nbsp;</p>' ) )['art_opening_text'] );
 	}
 
@@ -212,7 +212,7 @@ class Test_WP_Swiper_Art extends WP_Swiper_TestCase {
 		// slider's Tag (until 2.8): in that tag still.
 		$this->assertSame( 1, substr_count( $html, 'class="wp-swiper-art__caption"' ) );
 		$this->assertStringContainsString( '<div class="wp-swiper-art__photo" data-real="0">', $html );
-		$this->assertStringContainsString( '<div class="wp-swiper-art__caption"><div class="wp-swiper-art__caption-text"><h3>Hannah <b>x</b>y</h3></div></div></div>', $html );
+		$this->assertStringContainsString( '<div class="wp-swiper-art__caption"><div class="wp-swiper-art__caption-text"><h3>Hannah <b>x</b>' . $this->script_text( 'y' ) . '</h3></div></div></div>', $html );
 		// Lines of its own: as they are.
 		$own                  = $slides;
 		$own[0]['caption']    = '<h2 style="text-align: right">Own</h2>';
