@@ -1061,6 +1061,37 @@
   (`prefers-reduced-motion` у тестах — false); діє
   `contextOptions: { reducedMotion }` — так у `lanes.spec.js`.
 
+## Swiper 12 (2026-12-24)
+
+Було 11.2.10 — вразливість CVE-2026-27212 (prototype pollution, виправлено в
+12.1.2). Тепер **12.2.0**.
+
+- **Чому не 14**: вимагає Safari 16.4+ і Chrome 110+, старі телефони
+  відвідувачів лишились би без слайдерів.
+- **CSS — розгорнутий.** Заводський CSS 12-ї написано з CSS nesting (Safari
+  до 17.2 і Chrome до 120 його не читають). Наш файл зроблено з
+  `swiper-bundle.css` пакета npm:
+  `npx lightningcss-cli@1.25.1 --minify --targets "safari 14, chrome 87, firefox 78" swiper-bundle.css -o swiper-bundle.min.css`
+  і шапка з версією та ліцензією. JS — заводський `swiper-bundle.min.js`.
+  Стежить `tests/test-arrows.php`.
+- **Стрілки.** Шрифту `swiper-icons` у 12-й немає: Swiper сам додає SVG, але
+  лише у стрілки, якими керує. Expand active і стрічка Thumbnails мають
+  свої (`slider.js`), вони були б порожні. Тому SVG друкує плагін
+  (`WP_Swiper_Render::arrows()`, клас `wp-swiper__arrow`), `viewBox` підібрано
+  під розмір старого шрифту.
+- **Вигляд як був**: ширина кнопки (27/44 висоти) і відступ 10px — у нашому
+  CSS (у 12-й квадрат і 4px); тінь — `filter: drop-shadow`; вертикальні
+  повертає кнопка, не іконка.
+- **Expand active.** 12-та ділить між слайдами ширину без `slidesOffsetAfter`
+  (11-та — усю), а в Infinite loop сам цей параметр зсуває старт на інший
+  слайд. Тому `expandOptions()` рахує `slidesPerView` інакше, а в loop відступу
+  не дає (він там не потрібен) і переміряє слайди на `beforeInit` /
+  `beforeResize`.
+- Перевірено покроково (13 кліків, 44 варіанти ефектів, loop, центрування):
+  положення слайдів ті самі, що з 11.2.10.
+- Тести: `tests/test-arrows.php`, `tests/browser/arrows.spec.js`,
+  `tests/browser/expand.spec.js`.
+
 ## Виправлені пастки
 
 - Перетягування вмісту в прев'ю (Art Content in a window, Collage Content
@@ -1230,7 +1261,7 @@
     (відео, embed, постери), `-collage` (колаж і Content in a place),
     `-pagination` (місце й типи пагінації по пристроях), `-progress`
     (Progress bars), `-sweep` (перехід Sweep), `-lanes` і `-drift` (свої
-    ефекти);
+    ефекти), `-arrows` (стрілки з іконкою);
   - `WP_Swiper_Art` (стилі, `fields()`, `blocks()`) + `-render`
     (`render()` і що для нього треба), `-markup` (класи, CSS, розмітка),
     `trait-wp-swiper-art-cells.php` (Grid shapes, `art_cells`), `-sizes`
@@ -1430,7 +1461,7 @@
 
 **PHPUnit** — див. `tests/README.md`. Треба PHP 7.4+, Composer, WP-CLI і
 окрема база MySQL `wp_swiper_tests`, лише для тестів (тести стирають її
-таблиці). 591 тест (2026-12-24), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
+таблиці). 594 тести (2026-12-24), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
 `main` та на PR.
 
 Вдома (OSPanel): PHP у PATH немає, MySQL на `localhost` не слухає.

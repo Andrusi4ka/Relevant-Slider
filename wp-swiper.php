@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'WP_SWIPER_VERSION', '3.16.0' );
 define( 'WP_SWIPER_REPOSITORY', 'https://github.com/Andrusi4ka/Relevant-Slider/' );
-define( 'WP_SWIPER_SWIPER_VERSION', '11.2.10' );
+define( 'WP_SWIPER_SWIPER_VERSION', '12.2.0' );
 define( 'WP_SWIPER_FILE', __FILE__ );
 define( 'WP_SWIPER_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WP_SWIPER_URL', plugin_dir_url( __FILE__ ) );

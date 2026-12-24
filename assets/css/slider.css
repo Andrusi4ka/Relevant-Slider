@@ -423,12 +423,14 @@
 }
 
 /* Vertical arrows: previous at the top, next at the bottom, pointing up/down
-   (Swiper 11 only styles them for horizontal sliders). */
+   (the button turned, not its icon as Swiper 12 does: a background's arrows
+   have no .swiper-vertical around them). */
 .wp-swiper--vertical .swiper-button-prev,
 .wp-swiper--vertical .swiper-button-next {
 	right: auto;
 	left: 50%;
 	margin-top: 0;
+	margin-left: 0;
 	transform: translateX(-50%) rotate(90deg);
 }
 
@@ -442,11 +444,15 @@
 }
 
 /* Reset theme button styles on the arrows (Woodmart styles every button as
-   strongly as Swiper does and loads later), restoring Swiper's own. */
+   strongly as Swiper does and loads later), restoring Swiper's own; as
+   narrow and as far from the edge as Swiper 11 had
+   them (12: square, 4px). A filter for the shadow: text-shadow does not reach
+   an SVG. */
 .wp-swiper .swiper-button-prev,
 .wp-swiper .swiper-button-next {
 	position: absolute;
 	display: flex;
+	width: calc(var(--swiper-navigation-size) / 44 * 27);
 	color: var(--swiper-navigation-color, var(--swiper-theme-color));
 	min-height: 0;
 	padding: 0;
@@ -454,8 +460,26 @@
 	border-radius: 0;
 	background: none;
 	box-shadow: none;
-	text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+	filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.35));
 	transition: opacity 0.2s;
+}
+
+/* Their icon (render.php arrows()) points to the next slide; right to left,
+   the other way round. */
+.wp-swiper .wp-swiper__arrow {
+	display: block;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.wp-swiper .swiper-button-prev .wp-swiper__arrow,
+.wp-swiper .swiper-rtl .swiper-button-next .wp-swiper__arrow {
+	transform: rotate(180deg);
+}
+
+.wp-swiper .swiper-rtl .swiper-button-prev .wp-swiper__arrow {
+	transform: none;
 }
 
 /* Swiper hides them when there is nothing to scroll; keep that over the display above. */

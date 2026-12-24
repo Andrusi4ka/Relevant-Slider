@@ -21,6 +21,7 @@ require_once __DIR__ . '/trait-wp-swiper-render-slide.php';
 require_once __DIR__ . '/trait-wp-swiper-render-progress.php';
 require_once __DIR__ . '/trait-wp-swiper-render-pagination.php';
 require_once __DIR__ . '/trait-wp-swiper-render-sweep.php';
+require_once __DIR__ . '/trait-wp-swiper-render-arrows.php';
 
 class WP_Swiper_Render {
 
@@ -38,6 +39,7 @@ class WP_Swiper_Render {
 	use WP_Swiper_Render_Progress;
 	use WP_Swiper_Render_Pagination;
 	use WP_Swiper_Render_Sweep;
+	use WP_Swiper_Render_Arrows;
 
 	const SHORTCODE = 'wp_swiper';
 
@@ -293,8 +295,7 @@ class WP_Swiper_Render {
 				</div>
 
 				<?php if ( $config['navigation'] ) : ?>
-					<button type="button" class="swiper-button-prev" aria-label="<?php esc_attr_e( 'Previous slide', 'wp-swiper' ); ?>"></button>
-					<button type="button" class="swiper-button-next" aria-label="<?php esc_attr_e( 'Next slide', 'wp-swiper' ); ?>"></button>
+					<?php self::arrows(); ?>
 				<?php endif; ?>
 				<?php
 				// Over the slides: inside .swiper, so its position and offset are
@@ -342,8 +343,7 @@ class WP_Swiper_Render {
 						<?php endforeach; ?>
 					</div>
 					<?php if ( $config['thumbs']['arrows'] ) : ?>
-						<button type="button" class="swiper-button-prev" aria-label="<?php esc_attr_e( 'Previous slide', 'wp-swiper' ); ?>"></button>
-						<button type="button" class="swiper-button-next" aria-label="<?php esc_attr_e( 'Next slide', 'wp-swiper' ); ?>"></button>
+						<?php self::arrows(); ?>
 					<?php endif; ?>
 				</div>
 			<?php

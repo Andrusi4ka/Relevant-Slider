@@ -9,6 +9,7 @@
 	/* "Arrow height" per device (render.php sets those given, inheritance
 	   resolved): 32px without one. */
 	--swiper-navigation-size: var(--wp-swiper-arrow-size, 32px);
+	--swiper-navigation-sides-offset: 10px;
 	--swiper-pagination-color: #fff;
 	--swiper-pagination-bullet-inactive-color: #fff;
 	--swiper-pagination-bullet-inactive-opacity: 0.5;

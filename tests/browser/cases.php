@@ -41,6 +41,10 @@ return array(
 		'captions' => true,
 	),
 	'expand'           => array( 'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5' ) ),
+	// Its loop, another number of slides on a phone (expand.spec.js, no snapshots).
+	'expand-loop'      => array(
+		'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5', 'slides_per_view_mobile' => '3', 'space_between' => '20', 'space_between_mobile' => '8', 'active_width' => '40', 'active_width_mobile' => '60', 'loop' => '1' ),
+	),
 	// Image shadow on a strip: its room shows no neighbour (slider.js hideOutside()).
 	'expand-shadow'    => array(
 		'settings' => $slider + $shadow + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5', 'space_between' => '6', 'active_width' => '50', 'active_width_mobile' => '70', 'loop' => '1', 'border_radius' => '10' ),

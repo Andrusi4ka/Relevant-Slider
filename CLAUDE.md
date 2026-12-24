@@ -194,6 +194,9 @@
 
 ## Пастки
 
+- **Swiper — 12.2.0**, його CSS лежить розгорнутим (без CSS nesting), не
+  заводський: просто скопіювати новий файл не можна, старі Safari й Chrome
+  його не прочитають. Як оновлювати — `docs/decisions.md` «Swiper 12».
 - Іконки-малюнки користувача з Illustrator: переписати на `currentColor`
   без `<style>` / `class` (інакше `.st0` потрапить у сторінку адмінки).
 - Рамку в CSS задавати `border-width` / `border-style` / `border-color`
@@ -293,7 +296,7 @@
 **PHPUnit** — `tests/README.md`. PHP 7.4+, Composer, окрема база MySQL
 `wp_swiper_tests` лише для тестів (тести стирають її таблиці), `WP_CORE_DIR` —
 копія ядра WordPress (можна скопіювати ядро сайту без `wp-content`,
-`wp-config.php` і `_backups`). 591 тест (2026-12-24); CI ганяє їх на PHP
+`wp-config.php` і `_backups`). 594 тести (2026-12-24); CI ганяє їх на PHP
 7.4 / 8.3 при push у `main` та на PR.
 
 - **Вдома** (OSPanel): PHP `C:/OSPanel/modules/PHP-8.3/PHP/php.exe` (і

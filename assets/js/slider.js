@@ -323,7 +323,8 @@
 	 *
 	 * Swiper's translate stays exact because every slide before the first
 	 * visible one is narrow. The current slide's extra width is added after
-	 * the last slide (slidesOffsetAfter) so the strip can reach the end.
+	 * the last slide (slidesOffsetAfter) so the strip can reach the end; a loop
+	 * has none, and Swiper (12 on) starts one with an offset at another slide.
 	 * ------------------------------------------------------------------ */
 
 	function expandOptions( options, config, el ) {
@@ -337,13 +338,14 @@
 			var active = width * expand.active[ current ] / 100;
 			var others = expand.visible[ current ] - 1;
 			var narrow = Math.max( 1, ( width - active - others * gap ) / others );
+			var after = config.loop ? 0 : Math.max( 0, active - narrow );
 
 			return {
-				active: active,
-				narrow: narrow,
-				// slidesPerView that makes Swiper size every slide `narrow` px.
-				perView: ( width + gap ) / ( narrow + gap ),
-				gap: gap
+				// slidesPerView that makes Swiper size every slide `narrow` px: Swiper
+				// (12 on) shares out the width less slidesOffsetAfter.
+				perView: ( width - after + gap ) / ( narrow + gap ),
+				gap: gap,
+				after: after
 			};
 		}
 
@@ -354,15 +356,29 @@
 		options.slidesPerView = start.perView;
 		options.spaceBetween = start.gap;
 
-		options.slidesOffsetAfter = function () {
-			// Called by Swiper at the start of every layout pass, after the
-			// container was measured and before slidesPerView and spaceBetween are
-			// read, so the narrow width and the gap follow the device on resize.
-			var sizes = layout( this.size ); // Swiper's size along its axis.
-			this.params.slidesPerView = sizes.perView;
-			this.params.spaceBetween = sizes.gap;
-			return Math.max( 0, sizes.active - sizes.narrow );
-		};
+		// The narrow width and the gap follow the device on resize.
+		function measure( swiper ) {
+			var sizes = layout( swiper.size ); // Swiper's size along its axis.
+			swiper.params.slidesPerView = sizes.perView;
+			swiper.params.spaceBetween = sizes.gap;
+			return sizes.after;
+		}
+
+		if ( config.loop ) {
+			// Before Swiper lays the slides out: the container measured first.
+			var remeasure = function ( swiper ) {
+				swiper.updateSize();
+				measure( swiper );
+			};
+			options.on = { beforeInit: remeasure, beforeResize: remeasure };
+		} else {
+			options.slidesOffsetAfter = function () {
+				// Called by Swiper at the start of every layout pass, after the
+				// container was measured and before slidesPerView and spaceBetween
+				// are read.
+				return measure( this );
+			};
+		}
 
 		// Driven by the controller below instead of Swiper.
 		delete options.navigation;
@@ -2208,7 +2224,8 @@
 		var refitThumbs = side && ( side.desktop || side.tablet || side.mobile ) ? thumbsBeside( wrapper, el, config ) : null;
 
 		var options = buildOptions( el, config );
-		options.on = {
+		// Expand active's own (expandOptions()) with them.
+		options.on = Object.assign( options.on || {}, {
 			init: function ( swiper ) {
 				setupControls( swiper, el, config );
 				// Image shadow on a strip of slides (Slide, Thumbnails sliding):
@@ -2262,7 +2279,7 @@
 					swiper.on( 'resize breakpoint update', refitThumbs );
 				}
 			}
-		};
+		} );
 
 		new window.Swiper( el, options );
 	}
