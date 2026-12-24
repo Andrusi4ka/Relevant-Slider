@@ -11,7 +11,7 @@
 
 ## Running them
 
-Needs Node 18+, Google Chrome (the installed one is used, nothing else is downloaded) and the site with some images (and a video) in its media library.
+Needs Node 18+, Google Chrome (the installed one is used, nothing else is downloaded) and a local site with this plugin active. The photos and the video are the tests' own (below).
 
 ```
 cd tests/browser
@@ -27,11 +27,11 @@ After a change that is meant to move the photos or load other files, record the 
 npx playwright test --update-snapshots
 ```
 
-The snapshots depend on the media library's images: on another site record them first.
+The snapshots are the same on every site: they show the tests' own photos, not the media library's.
 
 ## The edit screen (admin*.spec.js)
 
-Smoke tests of the slider's edit screen (admin.js and its parts): it opens without errors and loads every part; settings pages, another effect and Style (the preview drawn again), a color in Pickr, the gradient, Undo / Redo, the preview's devices, turning, dark screen and Developer mode, a field's device, the Slide info window, an image's position, the Collage's Shuffle, Art's Grid shapes tools, the font list, and a slider saved and read back (`admin.spec.js`, `admin-preview.spec.js`). What is done by hand in the preview, kept by the editor and undone (`admin-hand.spec.js`): Random mosaic's lines, Scattered's edges and ×, Freeform's corners and moves with Undo / Redo, Overlap's layers, Grid shapes joined and split, Art's photos swapped. Desktop only.
+Smoke tests of the slider's edit screen (admin.js and its parts): it opens without errors and loads every part; settings pages, another effect and Style (the preview drawn again), a color in Pickr, the gradient, Undo / Redo, the preview's devices, turning, dark screen and Developer mode, a field's device, the Slide info window, an image's position, the Collage's Shuffle, Art's Grid shapes tools, the font list, and a slider saved and read back (`admin.spec.js`, `admin-preview.spec.js`). Progress bars, Sweep and the pagination per device (`admin-progress.spec.js`); a video's own frame in the slides' list (`admin-video-frame.spec.js`). What is done by hand in the preview, kept by the editor and undone (`admin-hand.spec.js`): Random mosaic's lines, Scattered's edges and ×, Freeform's corners and moves with Undo / Redo, Overlap's layers, Grid shapes joined and split, Art's photos swapped. Desktop only.
 
 `admin-login.php` is their way in, from this machine only (as `fixture.php`, not in the zip): it logs in as the tests' own administrator, `wp-swiper-tests` (made the first time, with a password nobody knows: this page is its only way in), saves a slider with a case's settings (`cases.php`) and the tests' own photos, and opens it. Each test deletes its own slider after it (`?delete=<id>`); `?cleanup=1` deletes any left by a test that stopped half way. `global-setup.js` makes the user's one session before the tests (`?login=1`): tests that logged in at once each with a new session wrote the user's sessions over each other and were logged out.
 

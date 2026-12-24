@@ -10,11 +10,8 @@
 
 ## Стан
 
-- Останній реліз **v3.6.0** (2026-11-10): права за ролями, кути й сторони
-  окремо (радіус слайдів і мініатюр, рамка), Line рамки, Drag with the mouse,
-  перетягування фото за кількість фото, свій розмір екрана прев'ю, піпетка,
-  Developer mode іконкою. Попередній — v3.5.0 (2026-11-06). Що в якому
-  релізі — changelog у `readme.txt`. `.pot` перед релізами генерують WP-CLI
+- Останній реліз — у `CLAUDE.md` («Стан»); що в якому релізі — changelog у
+  `readme.txt`. Нижче — нотатки з часу v3.6.0 (2026-11-10). `.pot` перед релізами генерують WP-CLI
   2.11.0 (phar у тимчасовій теці, SHA-512 звірено; 2026-11-10 — на роботі).
 - Локальні гілки на роботі видалено 2026-11-09 (лишилась `main`); вони
   збережені в `Creativity.local/_backups/wp-swiper-old-branches-2026-11-09.bundle`.
@@ -137,12 +134,13 @@
 2. Підняти версію в `wp-swiper.php` (`Version:` і `WP_SWIPER_VERSION`) та в
    `readme.txt` (`Stable tag:`), додати changelog.
 3. Перегенерувати `.pot`:
-   `wp i18n make-pot . languages/wp-swiper.pot --exclude=vendor,tests`. Якщо
+   `wp i18n make-pot . languages/wp-swiper.pot --exclude=vendor,tests,docs`. Якщо
    тека називається не `wp-swiper-main`, поправ у `.pot` рядок
    `Report-Msgid-Bugs-To`.
 4. Тег `vX.Y.Z` → workflow Release (спершу тести). Він мінімізує наші
    `assets/js/*.js` (terser@5.31.6) і `assets/css/*.css`
    (lightningcss-cli@1.25.1) у копії для zip; у репозиторії файли як є.
+   Додає `update.json`: без нього сайти не побачать оновлення.
 
 ## Рішення користувача (не міняти без прохання)
 
@@ -1229,7 +1227,10 @@
     `-js` (`js_config()`),
     `trait-wp-swiper-render-assets.php` (реєстрація й підключення файлів,
     стилі в `<head>`), `-config` (числа для `js_config()`), `-media`
-    (відео, embed, постери), `-collage` (колаж і Content in a place);
+    (відео, embed, постери), `-collage` (колаж і Content in a place),
+    `-pagination` (місце й типи пагінації по пристроях), `-progress`
+    (Progress bars), `-sweep` (перехід Sweep), `-lanes` і `-drift` (свої
+    ефекти);
   - `WP_Swiper_Art` (стилі, `fields()`, `blocks()`) + `-render`
     (`render()` і що для нього треба), `-markup` (класи, CSS, розмітка),
     `trait-wp-swiper-art-cells.php` (Grid shapes, `art_cells`), `-sizes`
@@ -1429,7 +1430,7 @@
 
 **PHPUnit** — див. `tests/README.md`. Треба PHP 7.4+, Composer, WP-CLI і
 окрема база MySQL `wp_swiper_tests`, лише для тестів (тести стирають її
-таблиці). 512 тестів (2026-12-01), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
+таблиці). 591 тест (2026-12-24), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
 `main` та на PR.
 
 Вдома (OSPanel): PHP у PATH немає, MySQL на `localhost` не слухає.
@@ -1450,17 +1451,14 @@ WP-CLI для тестів не потрібен: досить `WP_CORE_DIR` і 
 
 **У браузері** — `tests/browser/` (Playwright 1.48.2, встановлений Chrome),
 див. `tests/browser/README.md`. Лише локально, у CI не ходять (потрібен сайт).
-Знімки записані на роботі, з її медіатекою. Вдома (2026-10-29) у медіатеці
-немає відео, тож `video` не збігається зі знімком (156 інших проходять);
-знімки вдома не оновлювати. Усі `art-grid-*` записано вдома (2026-10-29),
-на роботі вони теж проходять (2026-10-30). На роботі (2026-10-30)
-`video-layout` теж не збігається: у знімку 4 відео, в медіатеці 3 — так і
-до поділу CSS; `video-layout.txt` не перезаписувати, доки не з'ясується,
-котра медіатека правильна. Видаляючи рядки за номерами (sed), звіряй
+Знімки однакові вдома й на роботі: медіа тестів свої (з 2026-11-12,
+`tests/browser/media/`), медіатека сайту не важлива. Видаляючи рядки за номерами (sed), звіряй
 `git diff` — так одного разу пропав селектор `.wp-swiper.wp-swiper--background`.
 Адмінка (2026-11-05, рішення користувача — раніше лише сайт):
-`admin.spec.js` і `admin-preview.spec.js` (колонка прев'ю; розділено
-2026-11-10), разом 30 «димових» тестів редактора (лише desktop); спільні
+`admin.spec.js`, `admin-preview.spec.js` (колонка прев'ю; розділено
+2026-11-10), `admin-hand.spec.js` (ручні правки в прев'ю),
+`admin-progress.spec.js` і `admin-video-frame.spec.js`, разом 46 тестів
+редактора (2026-12-24, лише desktop); спільні
 налаштування й помічники (`setup( test )`, `edit()`, `frame()`, `shown()`,
 `openPage()`) — `admin-kit.js` (не `*.spec.js`, сам не запускається).
 PHPUnit-тести прев'ю — `tests/test-admin-preview.php` (з `test-admin.php`). Вхід —
@@ -1470,7 +1468,7 @@ PHPUnit-тести прев'ю — `tests/test-admin-preview.php` (з `test-admi
 паралельні входи затирали сесії одне одному й тести вилітали на
 wp-login); кожен тест створює слайдер із `cases.php` і видаляє свій після
 себе, `?cleanup=1` — залишки. Користувача можна видалити — створиться знову.
-`fixture.php` показує слайдер з налаштувань `cases.php` на фото з медіатеки,
+`fixture.php` показує слайдер з налаштувань `cases.php` на власних фото тестів,
 нічого не зберігає, відкривається лише з 127.x. Перевіряє 65 випадків
 (усі ефекти, стилі колажу й Art) на desktop і mobile: без помилок у консолі,
 які файли підключено, де стоять фото (знімки в `snapshots/`), стрілки,
