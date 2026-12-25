@@ -1,37 +1,25 @@
 /**
- * WP Swiper slider edit screen: the settings pages and their menu, the
- * card of what the effect can do, the settings' text editors, the Caption
- * and Description pages' boxes, the per-device values and icons, and the
- * device the whole editor shows. A part of admin.js, run by it (see there).
+ * WP Swiper slider edit screen: the settings' pages and menu, the effect's
+ * notes, the settings' own text editors, the Caption and Description pages
+ * without any. A part of admin.js, run by it (see there).
  */
 ( function ( $ ) {
 	'use strict';
 
 	var parts = ( window.wpSwiperEditor = window.wpSwiperEditor || { parts: {} } ).parts;
 
-	/*
-	 * The settings pages, their menu and the effect's card; the text editors;
-	 * per-device values; the device shown.
-	 */
 	parts.pages = function ( shared ) {
 		// From the parts before this one (shared).
 		var beforeSend = shared.beforeSend;
-		var $modal = shared.$modal;
-		var showFontDevice = shared.showFontDevice;
 		var slidesWith = shared.slidesWith;
 		var startEditor = shared.startEditor;
 		var syncFields = shared.syncFields;
-		// For the parts after it.
+		// For the other parts.
 		shared.showPage = showPage;
 		shared.startSettingsEditors = startSettingsEditors;
 		shared.saveSettingsEditors = saveSettingsEditors;
 		shared.syncCaptions = syncCaptions;
 		shared.syncDescriptions = syncDescriptions;
-		shared.syncResponsive = syncResponsive;
-		shared.showFieldDevice = showFieldDevice;
-		shared.syncTiles = syncTiles;
-		shared.setDevice = setDevice;
-		shared.shareDevice = shareDevice;
 
 		// The settings menu: one page in view beside it, the one chosen last kept
 		// for the next visit (this browser only).
@@ -39,7 +27,6 @@
 		shared.PAGE_KEY = PAGE_KEY;
 		var $menu = $( '.wp-swiper-menu__item' );
 		shared.$menu = $menu;
-
 		function showPage( page ) {
 			if ( ! page ) {
 				return;
@@ -194,203 +181,5 @@
 				} );
 			}
 		} );
-
-		// Responsive fields: desktop / tablet / mobile switcher.
-		function syncResponsive( $field ) {
-			var $inputs = $field.find( '.wp-swiper-devices__input' );
-			var inherited = '';
-			// Devices with a value of their own (a field may keep more than one
-			// value per device: the collage Order its order and mosaic sizes).
-			var owns = {};
-
-			// Empty tablet/mobile inputs show the value they inherit.
-			$inputs.each( function () {
-				var $input = $( this );
-				var device = $input.data( 'device' );
-				// Art's SVG shape: a box per device, its value in the input inside.
-				var value = $input.is( '.wp-swiper-shape-device' ) ? $input.find( 'input[type="hidden"]' ).val() : $input.val();
-				var own = value !== '';
-
-				if ( device !== 'desktop' ) {
-					// Numbers only: a select's empty choice just says "Inherit".
-					if ( ! $input.is( 'select, .wp-swiper-shape-device' ) ) {
-						$input.attr( 'placeholder', inherited );
-					}
-					owns[ device ] = owns[ device ] || own;
-				}
-				if ( own ) {
-					inherited = value;
-				} else if ( device === 'desktop' ) {
-					// An empty desktop value says what it means ("As the slides").
-					inherited = $input.attr( 'placeholder' ) || '';
-				}
-			} );
-			// A dot on the icon: this device has a value of its own.
-			$field.find( '.wp-swiper-devices__btn' ).each( function () {
-				var device = $( this ).data( 'device' );
-				if ( device !== 'desktop' ) {
-					$( this ).toggleClass( 'has-value', !! owns[ device ] );
-				}
-			} );
-			// Its slider at the value now inherited (admin.js).
-			shared.syncRange( $field );
-			// A box of four: its frame drawn as they are (admin-box.js).
-			if ( shared.syncBox ) {
-				shared.syncBox( $field );
-			}
-		}
-
-		$( '.wp-swiper-field--responsive' ).each( function () {
-			syncResponsive( $( this ) );
-		} );
-
-		/*
-		 * Which device's value a field with device icons shows: its icon marked,
-		 * its value (and its unit, where it has one of its own) in view, its
-		 * value focused if asked. A field without icons (sizes side by side,
-		 * all in view) is left as it is.
-		 */
-		function showFieldDevice( $field, device, focus ) {
-			var $btn = $field.find( '.wp-swiper-devices__btn[data-device="' + device + '"]' );
-			if ( ! $btn.length ) {
-				return;
-			}
-			$field.find( '.wp-swiper-devices__btn' ).removeClass( 'is-active' ).attr( 'aria-pressed', 'false' );
-			$btn.addClass( 'is-active' ).attr( 'aria-pressed', 'true' );
-			var $value = $field.find( '.wp-swiper-devices__input' ).prop( 'hidden', true )
-				.filter( '[data-device="' + device + '"]' ).prop( 'hidden', false );
-			if ( focus ) {
-				$value.first().trigger( 'focus' );
-			}
-			// A Style shown as icons (tiles): the choice of that device marked.
-			if ( $field.hasClass( 'wp-swiper-field--tiles' ) && typeof syncTiles === 'function' ) {
-				syncTiles( $field );
-			}
-			// A slider beside the number: at that device's value (admin.js).
-			shared.syncRange( $field );
-		}
-
-		$( '#wp-swiper-settings' )
-			// A field's own device icons: which device's value it shows.
-			// Every field and the preview follow (shareDevice()); then its value takes the focus.
-			.on( 'click', '.wp-swiper-devices__btn', function () {
-				var device = $( this ).data( 'device' );
-				shareDevice( device );
-				showFieldDevice( $( this ).closest( '.wp-swiper-field--responsive' ), device, true );
-			} )
-			.on( 'input change', '.wp-swiper-devices__input', function () {
-				syncResponsive( $( this ).closest( '.wp-swiper-field--responsive' ) );
-			} );
-
-		/*
-		 * A select shown as icons (a field's "tiles": the Collage's and Art's
-		 * Style, Text mask's Strips go): the choice of the device shown is marked; on tablet and mobile
-		 * the Inherit tile too, and while it inherits, the larger screen's choice
-		 * (dashed). A click puts the tile's value into that device's select,
-		 * hidden; a field with one value for every screen (Art's) has one select.
-		 */
-		function tilesSelect( $field, device ) {
-			var $one = $field.find( 'select.wp-swiper-tiles__select' );
-			return $one.length ? $one : $field.find( '.wp-swiper-devices__input[data-device="' + device + '"]' );
-		}
-
-		function syncTiles( $field ) {
-			var device = $field.find( '.wp-swiper-devices__btn.is-active' ).data( 'device' ) || 'desktop';
-			var value = $field.find( 'select.wp-swiper-tiles__select' ).val() || '';
-			var inherited = '';
-			$field.find( '.wp-swiper-devices__input' ).each( function () {
-				if ( $( this ).data( 'device' ) === device ) {
-					value = $( this ).val() || '';
-					return false;
-				}
-				inherited = $( this ).val() || inherited;
-			} );
-			$field.find( '.wp-swiper-tiles__tile' ).each( function () {
-				var tile = $( this ).attr( 'data-value' );
-				var chosen = tile === value;
-				$( this ).toggleClass( 'is-selected', chosen ).attr( 'aria-checked', chosen ? 'true' : 'false' )
-					.toggleClass( 'is-inherited', value === '' && tile !== '' && tile === inherited );
-			} );
-			$field.find( '.wp-swiper-tiles__tile--inherit' ).prop( 'hidden', device === 'desktop' );
-		}
-
-		$( '.wp-swiper-field--tiles' ).each( function () {
-			syncTiles( $( this ) );
-		} );
-
-
-		$( '#wp-swiper-settings' )
-			// Not a Style to come (greyed, no value).
-			.on( 'click', '.wp-swiper-tiles__tile:not(.wp-swiper-tiles__tile--soon)', function () {
-				var $field = $( this ).closest( '.wp-swiper-field' );
-				var device = $field.find( '.wp-swiper-devices__btn.is-active' ).data( 'device' ) || 'desktop';
-				tilesSelect( $field, device ).val( $( this ).attr( 'data-value' ) ).trigger( 'change' );
-			} )
-			// After the field's own handlers (bound above): its device, its value.
-			.on( 'click', '.wp-swiper-field--tiles .wp-swiper-devices__btn', function () {
-				syncTiles( $( this ).closest( '.wp-swiper-field' ) );
-			} )
-			.on( 'change', '.wp-swiper-field--tiles .wp-swiper-devices__input, .wp-swiper-field--tiles select.wp-swiper-tiles__select', function () {
-				syncTiles( $( this ).closest( '.wp-swiper-field' ) );
-			} );
-
-		/*
-		 * The preview's device: the frame takes its size. Kept for the next visit
-		 * (this browser only).
-		 */
-		var DEVICE_KEY = 'wpSwiperDevice';
-		shared.DEVICE_KEY = DEVICE_KEY;
-		var DEVICES = [ 'desktop', 'tablet', 'mobile' ];
-		shared.DEVICES = DEVICES;
-		shared.currentDevice = 'desktop';
-		// Another device: its values in the fields, and (Collage) the fields of its Style.
-		var deviceListeners = [ syncFields ];
-		shared.deviceListeners = deviceListeners;
-		try {
-			if ( DEVICES.indexOf( window.localStorage.getItem( DEVICE_KEY ) ) !== -1 ) {
-				shared.currentDevice = window.localStorage.getItem( DEVICE_KEY );
-			}
-		} catch ( e ) {}
-
-		function setDevice( device ) {
-			shared.currentDevice = device;
-			$( '.wp-swiper-device-switch .wp-swiper-segmented__btn' ).each( function () {
-				$( this ).attr( 'aria-pressed', $( this ).data( 'device' ) === device ? 'true' : 'false' );
-			} );
-			deviceListeners.forEach( function ( fn ) {
-				fn( device );
-			} );
-		}
-
-		/*
-		 * One device for the whole editor: a device chosen anywhere (a field's
-		 * icons, a size side by side, a font size in Slide info, the preview's
-		 * Desktop / Tablet / Mobile) is the preview's (its frame only: the
-		 * values as Update last drew them) and every field shows its value
-		 * there. Kept for the next visit (this browser only).
-		 */
-		function shareDevice( device ) {
-			if ( DEVICES.indexOf( device ) === -1 || device === shared.currentDevice ) {
-				return;
-			}
-			setDevice( device );
-			try {
-				window.localStorage.setItem( DEVICE_KEY, shared.currentDevice );
-			} catch ( e ) {}
-		}
-
-		deviceListeners.push( function ( device ) {
-			$( '#wp-swiper-settings .wp-swiper-field--responsive' ).each( function () {
-				showFieldDevice( $( this ), device, false );
-			} );
-			$modal.find( '.wp-swiper-modal__size' ).each( function () {
-				showFontDevice( $( this ), device );
-			} );
-		} );
-
-		$( '#wp-swiper-settings' ).on( 'click', '.wp-swiper-device-switch .wp-swiper-segmented__btn', function () {
-			shareDevice( $( this ).data( 'device' ) );
-		} );
-		setDevice( shared.currentDevice );
 	};
 }( jQuery ) );

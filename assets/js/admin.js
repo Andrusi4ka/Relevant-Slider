@@ -199,8 +199,8 @@
 		[
 			'head', 'slides', 'posters', 'slideFonts', 'colors', 'pickr', 'gradient',
 			'slideInfo', 'focus', 'locks', 'contentFields', 'modes', 'layouts', 'artFields',
-			'fields', 'pages', 'box', 'frame', 'order', 'historyState', 'history', 'preview',
-			'tail'
+			'fields', 'responsive', 'pages', 'devices', 'box', 'frame', 'order', 'historyState',
+			'history', 'preview', 'tail'
 		].forEach( function ( name ) {
 			parts[ name ]( shared );
 		} );
