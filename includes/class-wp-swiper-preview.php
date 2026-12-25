@@ -20,12 +20,16 @@ class WP_Swiper_Preview {
 	// (a file takes from the ones before it; each one's first comment says what
 	// it holds).
 	const SCRIPTS = array(
-		'wp-swiper-preview-dev-kit'     => 'preview-dev-kit.js',
-		'wp-swiper-preview-dev-collage' => 'preview-dev-collage.js',
-		'wp-swiper-preview-dev-art'     => 'preview-dev-art.js',
-		'wp-swiper-preview-dev'         => 'preview-dev.js',
-		'wp-swiper-preview-collage'     => 'preview-collage.js',
-		'wp-swiper-preview-art'         => 'preview-art.js',
+		'wp-swiper-preview-dev-kit'         => 'preview-dev-kit.js',
+		'wp-swiper-preview-dev-collage'     => 'preview-dev-collage.js',
+		'wp-swiper-preview-dev-art'         => 'preview-dev-art.js',
+		'wp-swiper-preview-dev'             => 'preview-dev.js',
+		'wp-swiper-preview-collage-kit'     => 'preview-collage-kit.js',
+		'wp-swiper-preview-collage'         => 'preview-collage.js',
+		'wp-swiper-preview-collage-handles' => 'preview-collage-handles.js',
+		'wp-swiper-preview-collage-resize'  => 'preview-collage-resize.js',
+		'wp-swiper-preview-collage-free'    => 'preview-collage-free.js',
+		'wp-swiper-preview-art'             => 'preview-art.js',
 	);
 
 	use WP_Swiper_Preview_Panel;
@@ -113,7 +117,7 @@ class WP_Swiper_Preview {
 			$deps = 0 === strpos( $file, 'preview-art' ) ? array( 'wp-swiper-art' ) : array();
 			wp_register_script( $handle, WP_SWIPER_URL . 'assets/js/' . $file, $deps, wp_swiper_asset_version( 'assets/js/' . $file ), true );
 		}
-		wp_add_inline_script( 'wp-swiper-preview-collage', 'window.wpSwiperPreviewI18n = ' . wp_json_encode( self::preview_words(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+		wp_add_inline_script( 'wp-swiper-preview-collage-kit', 'window.wpSwiperPreviewI18n = ' . wp_json_encode( self::preview_words(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	}
 
 	/**

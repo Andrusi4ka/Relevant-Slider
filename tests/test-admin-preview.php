@@ -297,7 +297,7 @@ class Test_WP_Swiper_Admin_Preview extends WP_Swiper_TestCase {
 		// Art's after art.js (its layouts: window.wpSwiperArtCells).
 		$this->assertSame( array( 'wp-swiper-art' ), wp_scripts()->query( 'wp-swiper-preview-art' )->deps );
 		// Their words before the collage's script, unable to close it.
-		$before = implode( '', (array) wp_scripts()->get_data( 'wp-swiper-preview-collage', 'before' ) );
+		$before = implode( '', (array) wp_scripts()->get_data( 'wp-swiper-preview-collage-kit', 'before' ) );
 		$this->assertStringContainsString( 'window.wpSwiperPreviewI18n = {', $before );
 		$this->assertStringContainsString( '"split":"Split into cells"', $before );
 		// No file of the frame printed by hand.

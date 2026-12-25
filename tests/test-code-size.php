@@ -9,24 +9,23 @@ class Test_WP_Swiper_Code_Size extends WP_Swiper_TestCase {
 	const MAX_FILE     = 400;
 	const MAX_FUNCTION = 60;
 
-	// A part of the editor's script (parts.x = function ( shared )): the wrapper
-	// of its functions, its own lines only what it declares and binds.
+	// A wrapper of functions, its own lines only what it declares and binds: a
+	// script's ( function () { and an editor part's parts.x = function ( shared ) {.
 	const MAX_PART = 80;
 
-	// Scripts not split (yet), file => its lines, its longest function: the
-	// site's (the user's decision) and the preview's. Only ever smaller.
+	// The site's scripts, not split (the user's decision), file => its lines,
+	// its longest function, its longest wrapper. Only ever smaller.
 	const LARGE_SCRIPTS = array(
-		'art-cells.js'       => array( 476, 145 ),
-		'art-text.js'        => array( 447, 138 ),
-		'art.js'             => array( 1794, 252 ),
-		'collage-layouts.js' => array( 1023, 366 ),
-		'collage.js'         => array( 1349, 350 ),
-		'drift.js'           => array( 428, 104 ),
-		'frontend.js'        => array( 1025, 260 ),
-		'lanes.js'           => array( 366, 104 ),
-		'preview-art.js'     => array( 980, 180 ),
-		'preview-collage.js' => array( 1149, 231 ),
-		'slider.js'          => array( 2293, 388 ),
+		'art-cells.js'       => array( 476, 145, 50 ),
+		'art-text.js'        => array( 447, 138, 80 ),
+		'art.js'             => array( 1794, 186, 252 ),
+		'collage-layouts.js' => array( 1023, 58, 366 ),
+		'collage.js'         => array( 1349, 350, 59 ),
+		'drift.js'           => array( 428, 104, 97 ),
+		'frontend.js'        => array( 1025, 92, 260 ),
+		'lanes.js'           => array( 366, 104, 27 ),
+		'preview-art.js'     => array( 980, 62, 180 ),
+		'slider.js'          => array( 2293, 108, 388 ),
 	);
 
 	/**
@@ -87,11 +86,11 @@ class Test_WP_Swiper_Code_Size extends WP_Swiper_TestCase {
 	/**
 	 * A script's lines and its longest function: each one's own lines, those
 	 * of the functions inside it aside, and an editor part's lists of shared
-	 * names (var x = shared.x; shared.x = x;). By the indentation: a function
+	 * names (var x = shared.x; shared.x = x;, the preview's kit.x the same). By the indentation: a function
 	 * ends at the first line that closes as its first one is indented.
 	 *
 	 * @param string $path File.
-	 * @return array [ lines, the longest function's own lines, where it starts, the same of the longest part ].
+	 * @return array [ lines, the longest function's own lines, where it starts, the same of the longest wrapper ].
 	 */
 	private function js_size( $path ) {
 		$lines   = file( $path, FILE_IGNORE_NEW_LINES );
@@ -104,7 +103,7 @@ class Test_WP_Swiper_Code_Size extends WP_Swiper_TestCase {
 			if ( $last >= 0 && $open[ $last ][0] === $indent && isset( $line[ $indent ] ) && '}' === $line[ $indent ] ) {
 				$done = array_pop( $open );
 				$size = array( $done[2] + 1, $done[1] );
-				if ( preg_match( '/^\tparts\.\w+ = /', $lines[ $done[1] - 1 ] ) ) {
+				if ( preg_match( '/^(\( function \(|\tparts\.\w+ = )/', $lines[ $done[1] - 1 ] ) ) {
 					$parts = max( $parts, $size );
 				} else {
 					$longest = max( $longest, $size );
@@ -112,7 +111,7 @@ class Test_WP_Swiper_Code_Size extends WP_Swiper_TestCase {
 			}
 			if ( preg_match( '/\bfunction\b[^{}]*\{$/', $line ) ) {
 				$open[] = array( $indent, $i + 1, 1 );
-			} elseif ( $open && ! preg_match( '/^\s*(var \S+ = shared\.[\w$]+;|shared\.([\w$]+) = \2;)$/', $line ) ) {
+			} elseif ( $open && ! preg_match( '/^\s*(var \S+ = (shared|kit)\.[\w$]+;|(shared|kit)\.([\w$]+) = \4;)$/', $line ) ) {
 				++$open[ count( $open ) - 1 ][2];
 			}
 		}
@@ -125,16 +124,16 @@ class Test_WP_Swiper_Code_Size extends WP_Swiper_TestCase {
 		$this->assertGreaterThan( 30, count( $files ) );
 		foreach ( $files as $path ) {
 			$name = basename( $path );
-			$max  = self::LARGE_SCRIPTS[ $name ] ?? array( self::MAX_FILE, self::MAX_FUNCTION );
+			$max  = self::LARGE_SCRIPTS[ $name ] ?? array( self::MAX_FILE, self::MAX_FUNCTION, self::MAX_PART );
 			$size = $this->js_size( $path );
 			$this->assertLessThanOrEqual( $max[0], $size[0], "$name: its lines" );
 			$this->assertLessThanOrEqual( $max[1], $size[1], "$name: the function at line {$size[2]}" );
-			$this->assertLessThanOrEqual( self::MAX_PART, $size[3], "$name: the part at line {$size[4]}" );
+			$this->assertLessThanOrEqual( $max[2], $size[3], "$name: the wrapper at line {$size[4]}" );
 		}
 		// One made small leaves the list.
 		foreach ( array_keys( self::LARGE_SCRIPTS ) as $name ) {
 			$size = $this->js_size( WP_SWIPER_DIR . 'assets/js/' . $name );
-			$this->assertTrue( $size[0] > self::MAX_FILE || $size[1] > self::MAX_FUNCTION, "$name is small now: out of LARGE_SCRIPTS" );
+			$this->assertTrue( $size[0] > self::MAX_FILE || $size[1] > self::MAX_FUNCTION || $size[3] > self::MAX_PART, "$name is small now: out of LARGE_SCRIPTS" );
 		}
 	}
 }
