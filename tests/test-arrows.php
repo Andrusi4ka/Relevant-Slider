@@ -46,4 +46,14 @@ class Test_WP_Swiper_Arrows extends WP_Swiper_TestCase {
 		// A rule in a rule: only @media, @supports and @keyframes hold others.
 		$this->assertSame( 0, preg_match( '#(?:^|[};])[^@{};]+\{[^{}]*\{#', preg_replace( '#@(?:-webkit-)?keyframes[^{]+\{(?:[^{}]+\{[^{}]*\})*\}#', '', $css ) ) );
 	}
+
+	/**
+	 * Without its targets lightningcss writes (max-width: 767px) as
+	 * (width<=767px), which Safari before 16.4 does not read; for Chrome 87 it
+	 * would write :is() as :-webkit-any(), which weighs more.
+	 */
+	public function test_the_release_css_is_built_for_older_browsers() {
+		$workflow = file_get_contents( WP_SWIPER_DIR . '.github/workflows/release.yml' );
+		$this->assertStringContainsString( '--minify --targets "safari 14, chrome 88, firefox 78"', $workflow );
+	}
 }

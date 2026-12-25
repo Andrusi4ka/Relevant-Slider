@@ -51,8 +51,10 @@ jobs:
             npx --yes terser@5.31.6 "$f" --compress --mangle --comments false -o "$f.min"
             mv "$f.min" "$f"
           done
+          # --targets: without them it writes (max-width: 767px) as (width<=767px),
+          # which Safari before 16.4 does not read: no phone settings there.
           for f in assets/css/*.css; do
-            npx --yes lightningcss-cli@1.25.1 --minify "$f" -o "$f.min"
+            npx --yes lightningcss-cli@1.25.1 --minify --targets "safari 14, chrome 88, firefox 78" "$f" -o "$f.min"
             mv "$f.min" "$f"
           done
           cd ..

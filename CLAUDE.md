@@ -88,7 +88,8 @@
    називається не `wp-swiper-main`, поправ у `.pot` рядок `Report-Msgid-Bugs-To`.
 4. Тег `vX.Y.Z` → workflow Release (спершу тести). Він мінімізує
    `assets/js/*.js` (terser@5.31.6) і `assets/css/*.css`
-   (lightningcss-cli@1.25.1) у копії для zip; у репозиторії файли як є.
+   (lightningcss-cli@1.25.1, `--targets` не прибирати: без них Safari до
+   16.4 не бачить `@media`) у копії для zip; у репозиторії файли як є.
    До релізу додає `update.json` (`.github/update-json.php`): без нього сайти
    не побачать оновлення, руками реліз без цього файлу не робити.
 
@@ -304,7 +305,7 @@
 **PHPUnit** — `tests/README.md`. PHP 7.4+, Composer, окрема база MySQL
 `wp_swiper_tests` лише для тестів (тести стирають її таблиці), `WP_CORE_DIR` —
 копія ядра WordPress (можна скопіювати ядро сайту без `wp-content`,
-`wp-config.php` і `_backups`). 613 тестів (2026-12-25); CI ганяє їх на PHP
+`wp-config.php` і `_backups`). 614 тестів (2026-12-25); CI ганяє їх на PHP
 7.4 / 8.3 при push у `main` та на PR.
 
 - **Вдома** (OSPanel): PHP `C:/OSPanel/modules/PHP-8.3/PHP/php.exe` (і

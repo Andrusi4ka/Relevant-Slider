@@ -26,3 +26,27 @@ for ( const name of [ 'slide', 'expand', 'thumbs', 'background-controls' ] ) {
 		expect( arrows ).toEqual( [ true, false ].map( ( turned ) => ( { arrows: 1, icons: 1, same: true, ratio: 27, turned } ) ) );
 	} );
 }
+
+// A page a cache kept from before 3.17.0: empty buttons, the new files.
+for ( const name of [ 'slide', 'expand', 'thumbs' ] ) {
+	test( name + ': a cached page of an older version has its arrows too', async ( { page } ) => {
+		await page.route( '**/fixture.php?case=*', async ( route ) => {
+			const response = await route.fetch();
+			const body = ( await response.text() ).replace( /<svg class="wp-swiper__arrow".*?<\/svg>/g, '' );
+			await route.fulfill( { response, body } );
+		} );
+		await page.goto( fixture + '?case=' + name, { waitUntil: 'domcontentloaded' } );
+		await page.waitForFunction( () => document.querySelector( '.swiper-initialized' ) );
+		const arrows = await page.evaluate( () => [ 'prev', 'next' ].map( ( way ) => {
+			const button = document.querySelector( '.swiper-button-' + way );
+			const after = getComputedStyle( button, '::after' );
+			// Swiper puts its own icon in the arrows it moves.
+			return {
+				own: !! button.querySelector( 'svg' ),
+				drawn: 'none' !== after.content && ( after.maskImage || after.webkitMaskImage ).includes( 'svg' ) && parseFloat( after.width ) > 5,
+			};
+		} ) );
+		const own = 'slide' === name;
+		expect( arrows ).toEqual( [ { own, drawn: ! own }, { own, drawn: ! own } ] );
+	} );
+}
