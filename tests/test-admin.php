@@ -984,7 +984,7 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 		$this->assertSame( 1, preg_match( "#\[([^\[\]]*)\]\.forEach\( function \( name \) \{\s*parts\[ name \]\( shared \);#", $this->admin_js(), $run ) );
 		preg_match_all( "#'(\w+)'#", $run[1], $order );
 		preg_match_all( '#^\tparts\.(\w+) = function \( shared \)#m', $this->admin_js(), $defined );
-		$this->assertSame( array( 'head', 'slides', 'slideFonts', 'colors', 'pickr', 'gradient', 'slideInfo', 'focus', 'locks', 'contentFields', 'modes', 'layouts', 'artFields', 'fields', 'pages', 'box', 'frame', 'order', 'historyState', 'history', 'preview', 'tail' ), $order[1] );
+		$this->assertSame( array( 'head', 'slides', 'posters', 'slideFonts', 'colors', 'pickr', 'gradient', 'slideInfo', 'focus', 'locks', 'contentFields', 'modes', 'layouts', 'artFields', 'fields', 'pages', 'box', 'frame', 'order', 'historyState', 'history', 'preview', 'tail' ), $order[1] );
 		$this->assertEqualsCanonicalizing( $order[1], $defined[1] );
 	}
 
