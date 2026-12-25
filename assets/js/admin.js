@@ -199,7 +199,7 @@
 		[
 			'head', 'slides', 'slideFonts', 'colors', 'slideInfo', 'focus', 'locks',
 			'contentFields', 'modes', 'layouts', 'artFields', 'fields', 'pages', 'box',
-			'frame', 'preview', 'tail'
+			'frame', 'order', 'historyState', 'history', 'preview', 'tail'
 		].forEach( function ( name ) {
 			parts[ name ]( shared );
 		} );

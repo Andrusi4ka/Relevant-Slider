@@ -16,8 +16,8 @@ test( 'opens: the slides, the menu and the preview, no errors', async ( { page }
 		files: [].map.call( document.querySelectorAll( 'script[src*="/' + dir + '/assets/js/admin"]' ), ( s ) => s.src.replace( /.*\/assets\/js\/|\?.*/g, '' ) ).sort(),
 		parts: Object.keys( window.wpSwiperEditor.parts ).sort(),
 	} ), path.basename( path.resolve( __dirname, '../..' ) ) );
-	expect( loaded.files ).toEqual( [ 'admin-box.js', 'admin-colors.js', 'admin-fields-art.js', 'admin-fields-content.js', 'admin-fields.js', 'admin-frame.js', 'admin-layouts.js', 'admin-locks.js', 'admin-modes.js', 'admin-pages.js', 'admin-preview.js', 'admin-slide-info.js', 'admin-slides.js', 'admin.js' ] );
-	expect( loaded.parts ).toEqual( [ 'artFields', 'box', 'colors', 'contentFields', 'fields', 'focus', 'frame', 'head', 'layouts', 'locks', 'modes', 'pages', 'preview', 'slideFonts', 'slideInfo', 'slides', 'tail' ] );
+	expect( loaded.files ).toEqual( [ 'admin-box.js', 'admin-colors.js', 'admin-fields-art.js', 'admin-fields-content.js', 'admin-fields.js', 'admin-frame.js', 'admin-history-state.js', 'admin-history.js', 'admin-layouts.js', 'admin-locks.js', 'admin-modes.js', 'admin-order.js', 'admin-pages.js', 'admin-preview.js', 'admin-slide-info.js', 'admin-slides.js', 'admin.js' ] );
+	expect( loaded.parts ).toEqual( [ 'artFields', 'box', 'colors', 'contentFields', 'fields', 'focus', 'frame', 'head', 'history', 'historyState', 'layouts', 'locks', 'modes', 'order', 'pages', 'preview', 'slideFonts', 'slideInfo', 'slides', 'tail' ] );
 	// One settings page in view at a time.
 	await openPage( page, 'layout' );
 	await expect( page.locator( '#wp-swiper-page-controls' ) ).toBeHidden();
