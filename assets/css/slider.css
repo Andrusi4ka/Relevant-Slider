@@ -573,7 +573,7 @@
 }
 
 /* The same icon for a button without one: a page that a cache kept from
-   before 3.17.0, when Swiper's icon font drew it. */
+   before 4.0.0, when Swiper's icon font drew it. */
 .wp-swiper .swiper-button-prev:empty::after,
 .wp-swiper .swiper-button-next:empty::after {
 	content: "";

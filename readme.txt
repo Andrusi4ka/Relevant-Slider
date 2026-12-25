@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.16.0
+Stable tag: 4.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,8 @@ Relevant Slider adds a "Relevant Slider" menu (for administrators, and the roles
 * Image fit Cover or Contain, height in px / vh / % or Auto (fills the parent column), its unit per device too.
 * Arrows (with their own colour), bullets or fraction pagination in six positions over or outside the slider, with their own size, shape, spacing and colours and a "pill" current bullet, keyboard control, autoplay, infinite loop.
 * Lightbox with zoom (and, with Thumbnails, the strip of thumbnails in it), per-slide links (optionally in a new tab), captions (bold, italic, underline, line breaks) with their own typography and background, all of a slide edited in one window.
-* Slide descriptions written in WordPress's editor (headings, bold, italic, underline, links, lists), shown under the slider for the current slide and changing with it the way the slides move (sliding, turning with the cube, flipping...); in the lightbox too, over or under the image.
+* A button on each slide that has a link, in one look for the whole slider (style, shape, size, icon, colors), always shown or on hover; the caption, the description and the button together left, center or right, top, middle or bottom.
+* Slide descriptions written in WordPress's editor (headings, bold, italic, underline, links, lists), shown on the slides, or under the slider for the current slide and changing with it the way the slides move (sliding, turning with the cube, flipping...); in the lightbox too, over or under the image.
 * Image position per device for the part of a cropped image kept in view.
 * Video slides from the media library or from a YouTube / Vimeo link, with a poster image: the video of the slide in view plays (muted, looped, with or without controls), the slider can wait for its end, and a file or player loads only when its slide comes up (YouTube in its privacy-enhanced mode). Videos open in the lightbox too, with sound.
 * Preview beside the settings: the slider as the current settings draw it, saved or not, as on a desktop, tablet or phone (refreshed with its Update button).
@@ -66,6 +67,18 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 4.0.0 =
+* A button on the slides: give a slide a link and a text for the button (its Edit window, Link and Button), and the button shows under the caption. One look for the whole slider on the new Button page: Flat, Bordered or Link, three shapes, five sizes, an icon on the left or right of the text, and the colors, on hover too. A slide's link opens from its button and its photo alike; as before, a slider whose slides have links opens no lightbox.
+* Descriptions can be on the slides themselves, between the caption and the button (Description → Placement → On the slide), in a vertical slider too. Under the slider stays the default.
+* Show button and description (Button page): always, or on hover, when they rise from below the caption. On phones and tablets, and in a Cube, they always show.
+* Position on the slide (Caption page): the caption, the description and the button together left, center or right, at the top, in the middle or at the bottom. By default they stay along the bottom, as before.
+* Make the active slide wider: a new option, Caption on narrow slides (Layout), shows the captions of the other slides too, as usual or vertical in one line. Hidden by default, as before.
+* The settings menu is in the order the texts have on a slide: Caption, Description, Button.
+* Swiper, the slider library inside the plugin, is updated from 11.2.10 to 12.2.0, which closes a security hole in it (CVE-2026-27212). The plugin now draws the arrows itself, in the same size and place. Custom CSS of your own that changed the arrow's sign through .swiper-button-next::after (or prev) no longer does; the arrows' color and height under Controls work as before.
+* Fixed: on iPhones and iPads before iOS 16.4 and other older browsers the tablet and mobile settings did not apply.
+* If your site has a page cache, clear it after the update.
+* Sliders made before look and work as they did: every new option is off until you turn it on.
 
 = 3.16.0 =
 * A new option, Pagination width (Controls → Pagination): the width of the whole pagination, in px or % of the slider, per device, for every pagination of a horizontal slider. It stands left, in the center or right, as its Position says. Empty: the full width, as before.

@@ -27,7 +27,7 @@ for ( const name of [ 'slide', 'expand', 'thumbs', 'background-controls' ] ) {
 	} );
 }
 
-// A page a cache kept from before 3.17.0: empty buttons, the new files.
+// A page a cache kept from before 4.0.0: empty buttons, the new files.
 for ( const name of [ 'slide', 'expand', 'thumbs' ] ) {
 	test( name + ': a cached page of an older version has its arrows too', async ( { page } ) => {
 		await page.route( '**/fixture.php?case=*', async ( route ) => {
