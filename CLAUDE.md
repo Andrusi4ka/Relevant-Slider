@@ -256,9 +256,9 @@
   частини — `includes/art-fields/`).
   Ключ двічі — падає тест.
 - **Межі**: PHP-файл ≤ 400 рядків, функція ≤ 60; JS так само (власні рядки
-  функції, без вкладених; обгортка частини адмінки ≤ 80) —
-  `tests/test-code-size.php`. Ще не поділені скрипти (сайт, `preview-*.js`) —
-  у `LARGE_SCRIPTS`: числа там лише зменшувати. JS сайту й CSS не ділити без
+  функції, без вкладених; обгортка файлу чи частини адмінки ≤ 80) —
+  `tests/test-code-size.php`. Не поділені скрипти сайту — у `LARGE_SCRIPTS`:
+  числа там лише зменшувати. JS сайту й CSS не ділити без
   слова користувача (рішення 2026-12-18); новий JS — одразу малими функціями.
 - **Класи розбито на трейти** за темами (`trait-wp-swiper-<клас>-<тема>.php`):
   `WP_Swiper_Settings`, `WP_Swiper_Admin`, `WP_Swiper_Render`,
@@ -286,8 +286,11 @@
   й Art (Content, `wpSwiperPlaces`). Спільне `slider.js` / `collage.js` —
   `window.wpSwiperShared`.
 - **Прев'ю** — iframe `class-wp-swiper-preview.php` зі своїм списком скриптів:
-  новий скрипт сайту — додати й туди; власні `preview-*.js/css` — у
-  `register_assets()`. `preview-*.js` шлють `postMessage`, `admin-preview.js`
+  новий скрипт сайту — додати й туди; власний `preview-*.js` — рядок у
+  `WP_Swiper_Preview::SCRIPTS` (порядок завантаження), css — у
+  `register_assets()`. Файли одного ефекту ділять об'єкт
+  `window.wpSwiperPreviewCollage` / `…Art` / `…Dev` (`kit`); змінний стан —
+  завжди `kit.x`, не копія. `preview-*.js` шлють `postMessage`, `admin-preview.js`
   пише значення в приховані поля. Developer mode: нові px у шарі — лише
   `calc(… * var(--k))`.
 - Новий пристрій прев'ю = малюнок + рядок у `WP_Swiper_Preview::DEVICES`

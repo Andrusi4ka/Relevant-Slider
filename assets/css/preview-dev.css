@@ -400,7 +400,7 @@
 	background: #b26200;
 }
 
-/* A collage (preview-dev.js drawCollage()): the layer in its grid, turned
+/* A collage (preview-dev-collage.js): the layer in its grid, turned
    with it, its labels upright; each place's size in its middle; the grid's
    own box where it is not the block's (Fill, Fit) dashed red; the block's
    size at its top (and the angle, the grid's size). */
@@ -431,7 +431,7 @@
 	background: #00a32a;
 }
 
-/* Art, SVG shape (preview-dev.js drawArt()): each window's box dashed, its
+/* Art, SVG shape (preview-dev-art.js): each window's box dashed, its
    number and size in its top left corner; the window's own outline (the
    shape that shows) over it; with Content in a window, the area its image
    and text are laid in (inside the Padding) solid blue, its size (and

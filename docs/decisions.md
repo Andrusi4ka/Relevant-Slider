@@ -385,23 +385,23 @@
   поводяться як у SVG shape (What changes, Appearance, `one` — трафарет;
   `has_windows()`). Розкладка за замовчуванням 4×4 — 8 шматків, два круглі
   (`default_cells()`). Прев'ю: кнопки Shapes / Photos над сценою
-  (`preview-art.js`); у Shapes протягування зливає прямокутник у шматок
+  (`preview-art-cells.js`, `-cells-draw.js`); у Shapes протягування зливає прямокутник у шматок
   першої клітинки, клік — панель шматка (Corners, As Radius, Split into
   cells, Empty); шматки, що перестали торкатися, розпадаються (`splitCells`).
   Свій радіус окремого кута — лише для опуклих (рішення користувача): точки
   на кутах вибраного шматка, клік — Corner / As the shape; увігнуті кути
   завжди автоматично (радіус кута сусіда навпроти + Gap). Кут зберігається
   за місцем на сітці, тож не залежить від номерів шматків; кути, що зникли
-  після зміни шматка, забуваються (`preview-art.js send()`).
+  після зміни шматка, забуваються (`preview-art-cells.js send()`).
   Точки можна тягти (2026-11-05, ідея користувача): всередину по діагоналі
   радіус більшає, назовні — меншає, 1px руху = 1px радіуса (точка на дузі
   відстає від миші — свідомо, інакше 0–100% ≈ 20px). Червона точка (вибрана
   кліком, лише одна) — тягне лише свій кут; будь-яка інша — увесь шматок
   (червона знімається; кути зі своїм радіусом не міняються). Клік без руху
   — вибрати / зняти. Під час руху біля точки «NN%»; Escape — розкладка як
-  була. `preview-art.js turnMove()`, напрям і радіус точки дає `art.js`
+  була. `preview-art-cells-draw.js turnMove()`, напрям і радіус точки дає `art.js`
   (`dx`, `dy`, `r`, `half` у `corners` контуру). Тест —
-  `tests/browser/art-corners.spec.js` (підключає `preview-art.js` до
+  `tests/browser/art-corners.spec.js` (підключає `preview-art*.js` до
   `fixture.php`). Точку під кнопками Shapes / Photos не взяти — як і раніше.
   Іконка `assets/images/art/grid-shapes.svg` — малюнок користувача.
 - **Zoom on hover** (2026-10-30, `image_hover_zoom`): перемикач у Layout → Look
@@ -591,7 +591,7 @@
   плитці (`cell::after`), підпис — по центру, не ширше `--wp-swiper-collage-cw`,
   тінь — зсув повернуто назад (падає вниз). Прев'ю: ручки всередині сітки
   повертаються з нею, миша → координати сітки через
-  `preview-collage.js gridPoint()` (`grid.wpAngle`) — перетягування ліній
+  `preview-collage-kit.js gridPoint()` (`grid.wpAngle`) — перетягування ліній
   працює під кутом (замість «випрямляти, поки тягнеш» — так зручніше).
   Scattered і Freeform під кутом (2026-11-04, рішення користувача) —
   за крайніми точками фото: вміщаються повернуті кути кожного фото
@@ -1273,7 +1273,7 @@
   - `WP_Swiper_Preview` (сторінка в iframe) + `-panel` (колонка прев'ю).
 - **Межі розміру** (вимога користувача до всіх його плагінів, 2026-12-18):
   PHP-файл ≤ 400 рядків, функція ≤ 60; стежить `tests/test-code-size.php`
-  (з 2026-12-25 і за JS; не поділені скрипти — `LARGE_SCRIPTS`).
+  (з 2026-12-25 і за JS; не поділені скрипти сайту — `LARGE_SCRIPTS`).
   Поділ не міняв поведінки: перевірено порівнянням виводу всіх випадків
   `cases.php` до й після (різниця — лише пробіли між тегами).
   **JS сайту й CSS — свідомий виняток** (рішення користувача 2026-12-18):
@@ -1402,8 +1402,8 @@
     `frontend.js`, самі ще раз викликають `wpSwiperInit()`.
 - Прев'ю — iframe (`class-wp-swiper-preview.php`, свій список скриптів у
   `wp_print_scripts()`; новий скрипт сайту — додати й туди; власні файли прев'ю
-  (`preview-*.js/css`) — у `WP_Swiper_Preview::register_assets()`, не тегами
-  вручну). Без слайдів —
+  (`preview-*.js`) — у `WP_Swiper_Preview::SCRIPTS`, css — у
+  `register_assets()`, не тегами вручну). Без слайдів —
   `empty_screen()`: `assets/images/no-image.svg` (малюнок користувача) по
   центру екрана, 160px (на телефоні 32vw), замість напису «no slides yet».
   Поворот Tablet/Mobile (кнопка `rotate.svg` між «Preview» і Developer mode,
@@ -1451,10 +1451,16 @@
   ними: панель — не більше двох рядків (1440px — один).
   Тести: `test-admin.php` (`test_preview_screen_size_of_ones_own`),
   `admin.spec.js`.
-  Скрипти прев'ю:
-  - `preview-collage.js`: обмін фото, лінії-ручки, Scattered, Freeform;
-  - `preview-art.js`;
-  - `preview-dev.js`: Developer mode — слайди (межі, фото з розміром,
+  Скрипти прев'ю (2026-12-25 поділені на 13, рішення користувача; список і
+  порядок — `WP_Swiper_Preview::SCRIPTS`; спільне між файлами — `kit`, тобто
+  `window.wpSwiperPreviewCollage` / `…Art` / `…Dev`; змінне в ньому читати
+  лише як `kit.x`; тести беруть файли через `tests/browser/preview-files.js`):
+  - `preview-collage-kit.js` — спільне; `preview-collage.js` — обмін фото й
+    місця Scattered; `-handles` — малює ручки; `-resize` — тягне лінії й краї
+    Scattered; `-free` — Freeform і Overlap;
+  - `preview-art.js` — обмін фото; `-ring` — край кола Ring; `-cells` —
+    Grid shapes (кнопки, панель); `-cells-draw` — шматки й точки кутів мишею;
+  - `preview-dev.js` (+ `-dev-kit`, `-dev-collage`, `-dev-art`): Developer mode — слайди (межі, фото з розміром,
     проміжки, порожнеча при Contain) і колаж (`drawCollage()`, 2026-11-03:
     шар у сітці, повертається з нею, підписи рівні; місця з розміром,
     проміжки до найближчих сусідів, рамка блоку з розміром, при повороті —

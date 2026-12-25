@@ -30,6 +30,9 @@ class WP_Swiper_Preview {
 		'wp-swiper-preview-collage-resize'  => 'preview-collage-resize.js',
 		'wp-swiper-preview-collage-free'    => 'preview-collage-free.js',
 		'wp-swiper-preview-art'             => 'preview-art.js',
+		'wp-swiper-preview-art-ring'        => 'preview-art-ring.js',
+		'wp-swiper-preview-art-cells'       => 'preview-art-cells.js',
+		'wp-swiper-preview-art-cells-draw'  => 'preview-art-cells-draw.js',
 	);
 
 	use WP_Swiper_Preview_Panel;
