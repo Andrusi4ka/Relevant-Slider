@@ -34,7 +34,7 @@
   (20em, палітра 11em, поле коду окремим рядком, `admin.css`).
   **Піпетка** (2026-11-10, як у WP Banner, рішення користувача): кнопка
   праворуч від поля коду (`wp-swiper-pcr__dropper`, іконка — піпетка WP
-  Banner інлайн у `admin-colors.js` `EYEDROPPER`), лише де браузер має
+  Banner інлайн у `admin-pickr.js` `EYEDROPPER`), лише де браузер має
   `window.EyeDropper` (Chrome, Edge, Opera; не Firefox / Safari): колір з
   будь-якого місця екрана, прозорість поля лишається; Escape — без змін.
   Тести: `test-admin.php`, `admin.spec.js` (свій `EyeDropper` замість
@@ -755,7 +755,7 @@
   `rangeNumber()`; порожнє планшета / телефона — успадковане з
   placeholder), рух дає пристрою своє значення й оновлює успадкування
   (`syncResponsive`); `showFieldDevice()` і `syncResponsive()`
-  (`admin-pages.js`) кличуть `shared.syncRange`. Так само 4 поля Gap (px)
+  (`admin-responsive.js`) кличуть `shared.syncRange`. Так само 4 поля Gap (px)
   блоку Size (`space_between` 0–100, `collage_gap`, `art_gap`,
   `text_mask_gap` — уся їхня межа) і Active slide size (%) «Make the
   active slide wider» (`active_width`, 5–95, крок 0,5), Gap to the slider
@@ -1272,7 +1272,8 @@
     виміри), `-windows` (порядок і вікна для сторінки);
   - `WP_Swiper_Preview` (сторінка в iframe) + `-panel` (колонка прев'ю).
 - **Межі розміру** (вимога користувача до всіх його плагінів, 2026-12-18):
-  PHP-файл ≤ 400 рядків, функція ≤ 60; стежить `tests/test-code-size.php`.
+  PHP-файл ≤ 400 рядків, функція ≤ 60; стежить `tests/test-code-size.php`
+  (з 2026-12-25 і за JS; не поділені скрипти — `LARGE_SCRIPTS`).
   Поділ не міняв поведінки: перевірено порівнянням виводу всіх випадків
   `cases.php` до й після (різниця — лише пробіли між тегами).
   **JS сайту й CSS — свідомий виняток** (рішення користувача 2026-12-18):
@@ -1282,27 +1283,45 @@
   (`syncModes()` … `syncPlaces()`); спільне між кроками — поля об'єкта `s`
   (`s.effect`, `s.background`…), решта — змінні свого кроку. Порядок кроків
   не міняти: пізніший перекриває ранніший. Нове правило поля — у крок своєї
-  теми. Решта довгих функцій адмінки — обгортки частин
-  (`parts.<назва>`): оголошення й прив'язка подій, їх не ділено.
+  теми. Кроки — в `admin-fields.js`, `admin-modes.js`,
+  `admin-fields-content.js`, `admin-fields-art.js`.
 - `admin.css` розрізано на частини в тому самому порядку
   (`WP_Swiper_Admin::STYLES`, кожна після попередньої): `admin.css` (база,
   Slides box), `admin-settings.css` (меню, сторінки, прев'ю), `-fields`,
   `-slide-info`, `-color` (і Pickr, і градієнт), `-position`, `-controls`
   (стани полів, ряди, перемикачі, розміри, font picker). Нове правило — у
   частину своєї теми; новий файл — рядок у `STYLES`.
-- **JS адмінки** (2026-11-05 розділено, рішення користувача; раніше одна
-  функція `admin.js` на 3 800 рядків): `admin.js` — ядро (поля, блокування
-  `lockable()`, Layout кожного ефекту, `syncFields()`) і запуск частин;
-  частини — `admin-slides.js` (слайди, постери, файл SVG shape),
-  `admin-slide-info.js` (вікно Slide info, шрифти, точка фокуса),
-  `admin-colors.js` (Pickr, градієнт), `admin-pages.js` (меню сторінок,
-  картка ефекту, редактори тексту, значення для пристроїв, `setDevice()`),
-  `admin-box.js` (блоки кутів і сторін, частина `box`), `admin-frame.js` (рамка прев'ю: пристрій і розмір, поворот, свій розмір
-  екрана, Update, Developer mode, темний екран — 2026-11-10 винесено з
-  `admin-preview.js` дослівно, частина `frame` перед `preview`, віддає
-  `previewFrame`, `$update`, `$stage`, `fitPreview`, `syncScreenFields`,
-  `updatePreview`, `applyDev` через `shared`), `admin-preview.js` (Order
-  колажу, Undo / Redo, повідомлення від `preview-*.js`). Кожна частина — `window.wpSwiperEditor.parts.<назва> =
+- **JS адмінки** (2026-11-05 розділено, 2026-12-25 — на 27,
+  рішення користувача; раніше одна функція `admin.js` на 3 800 рядків). У
+  порядку запуску:
+  - `admin.js` — список слайдів і форма (`head`), незбережені зміни
+    (`tail`), запуск частин;
+  - `admin-slides.js` — слайди; `admin-posters.js` — постери, поле-картинка,
+    файл SVG shape;
+  - `admin-slide-fonts.js`, `admin-slide-tabs.js`, `admin-slide-info.js` —
+    вікно Slide info (шрифти; вкладки й редактори; відкрити, застосувати,
+    замінити фото); `admin-focus.js` — точка фокуса;
+  - `admin-colors.js` — поля кольору; `admin-pickr.js` — Pickr;
+    `admin-gradient.js` — градієнт;
+  - `admin-locks.js` — `field()`, `lockable()`, `lockableValue()`;
+    `admin-fields-content.js` (відео, фото, тексти, пагінація),
+    `admin-modes.js` (що блокує ефект чи режим), `admin-fields-art.js`
+    (колаж і Art), `admin-fields.js` (`syncFields()` і решта кроків);
+    `admin-layouts.js` — Layout кожного ефекту;
+  - `admin-responsive.js` — поле зі значенням на пристрій, іконки Style;
+    `admin-pages.js` — меню, картка ефекту, редактори, Caption і Description;
+    `admin-devices.js` — `setDevice()`, `shareDevice()`; `admin-box.js` —
+    блоки кутів і сторін;
+  - `admin-frame-size.js` (поворот, свій розмір екрана), `admin-frame.js`
+    (рамка, Update), `admin-frame-view.js` (Developer mode, темний екран);
+  - `admin-order.js` — поле Order; `admin-history-state.js` і
+    `admin-history.js` — Undo / Redo; `admin-preview.js` — повідомлення від
+    `preview-*.js`, Shuffle, Reset.
+
+  Порядок блокувань важливий: їхні `beforeSend()` — перед записом Layout
+  (`admin-layouts.js`), тому частини з блокуваннями запускаються раніше.
+  Поділ 2026-12-25 — лише перенесення: порядкове порівняння показало той самий
+  код. Кожна частина — `window.wpSwiperEditor.parts.<назва> =
   function ( shared )`; `admin.js` запускає їх на ready у тому порядку, що
   був в одній функції (`[ 'head', 'slides', …, 'tail' ]`). Спільне — через
   `shared`: узяте з частини раніше — аліас на початку (`var x = shared.x`),
@@ -1461,7 +1480,7 @@
 
 **PHPUnit** — див. `tests/README.md`. Треба PHP 7.4+, Composer, WP-CLI і
 окрема база MySQL `wp_swiper_tests`, лише для тестів (тести стирають її
-таблиці). 594 тести (2026-12-24), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
+таблиці). 595 тестів (2026-12-25), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
 `main` та на PR.
 
 Вдома (OSPanel): PHP у PATH немає, MySQL на `localhost` не слухає.
@@ -1488,8 +1507,9 @@ WP-CLI для тестів не потрібен: досить `WP_CORE_DIR` і 
 Адмінка (2026-11-05, рішення користувача — раніше лише сайт):
 `admin.spec.js`, `admin-preview.spec.js` (колонка прев'ю; розділено
 2026-11-10), `admin-hand.spec.js` (ручні правки в прев'ю),
-`admin-progress.spec.js` і `admin-video-frame.spec.js`, разом 46 тестів
-редактора (2026-12-24, лише desktop); спільні
+`admin-progress.spec.js`, `admin-video-frame.spec.js` і
+`admin-slides.spec.js` (слайди, постери, точка фокуса, SVG shape, градієнт),
+разом 53 тести редактора (2026-12-25, лише desktop); спільні
 налаштування й помічники (`setup( test )`, `edit()`, `frame()`, `shown()`,
 `openPage()`) — `admin-kit.js` (не `*.spec.js`, сам не запускається).
 PHPUnit-тести прев'ю — `tests/test-admin-preview.php` (з `test-admin.php`). Вхід —

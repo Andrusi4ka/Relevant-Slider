@@ -255,16 +255,18 @@
   `includes/settings-fields/`), Art додає свої (`includes/art-fields.php`,
   частини — `includes/art-fields/`).
   Ключ двічі — падає тест.
-- **Межі**: PHP-файл ≤ 400 рядків, функція ≤ 60 (`tests/test-code-size.php`).
-  JS сайту й CSS не ділити (рішення користувача 2026-12-18); новий JS —
-  одразу малими функціями.
+- **Межі**: PHP-файл ≤ 400 рядків, функція ≤ 60; JS так само (власні рядки
+  функції, без вкладених; обгортка частини адмінки ≤ 80) —
+  `tests/test-code-size.php`. Ще не поділені скрипти (сайт, `preview-*.js`) —
+  у `LARGE_SCRIPTS`: числа там лише зменшувати. JS сайту й CSS не ділити без
+  слова користувача (рішення 2026-12-18); новий JS — одразу малими функціями.
 - **Класи розбито на трейти** за темами (`trait-wp-swiper-<клас>-<тема>.php`):
   `WP_Swiper_Settings`, `WP_Swiper_Admin`, `WP_Swiper_Render`,
   `WP_Swiper_Art`, `WP_Swiper_Svg_Shape`, `WP_Swiper_Preview`; що в якому —
   `docs/decisions.md`. Новий метод — у трейт своєї теми; константи — лише в класі (PHP 7.4).
 - **JS адмінки** — частини `window.wpSwiperEditor.parts.<назва>`, `admin.js`
-  запускає їх по черзі (`head`, `slides`, …, `box`, `frame`, `preview`,
-  `tail`). Спільне — через `shared`: з ранішої частини — аліас на початку, з
+  запускає їх по черзі (`head`, `slides`, …, `history`, `preview`, `tail`);
+  файл на тему, що в якому — перший коментар файлу й `docs/decisions.md`. Спільне — через `shared`: з ранішої частини — аліас на початку, з
   пізнішої або змінне — `shared.x` щоразу. Нова частина — рядок у
   `WP_Swiper_Admin::SCRIPTS` і в списку запуску. PHP-тести шукають JS через
   `admin_js()`.
@@ -296,7 +298,7 @@
 **PHPUnit** — `tests/README.md`. PHP 7.4+, Composer, окрема база MySQL
 `wp_swiper_tests` лише для тестів (тести стирають її таблиці), `WP_CORE_DIR` —
 копія ядра WordPress (можна скопіювати ядро сайту без `wp-content`,
-`wp-config.php` і `_backups`). 594 тести (2026-12-24); CI ганяє їх на PHP
+`wp-config.php` і `_backups`). 595 тестів (2026-12-25); CI ганяє їх на PHP
 7.4 / 8.3 при push у `main` та на PR.
 
 - **Вдома** (OSPanel): PHP `C:/OSPanel/modules/PHP-8.3/PHP/php.exe` (і
@@ -323,8 +325,8 @@
   — прибрати). Тож знімки однакові вдома й на роботі; медіатека сайту не
   важлива. Нове фото — `photo-11.jpg`, потім `--update-snapshots`.
 - Адмінка: `admin.spec.js`, `admin-preview.spec.js`, `admin-hand.spec.js`,
-  `admin-progress.spec.js`, `admin-video-frame.spec.js` (лише desktop, 46
-  тестів), помічники — `admin-kit.js`. Вхід — `admin-login.php` (лише з 127.x),
+  `admin-progress.spec.js`, `admin-video-frame.spec.js`, `admin-slides.spec.js`
+  (лише desktop, 53 тести), помічники — `admin-kit.js`. Вхід — `admin-login.php` (лише з 127.x),
   тестовий адміністратор `wp-swiper-tests` створюється сам, одна сесія на
   всіх (`global-setup.js`). Кожен тест створює слайдер із `cases.php` і
   видаляє свій; `?cleanup=1` — залишки.

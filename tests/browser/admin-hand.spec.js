@@ -107,7 +107,7 @@ test( 'Freeform: a corner resizes a photo, a drag moves it; Undo and Redo bring 
 	expect( resized[ 0 ][ 2 ] ).toBeLessThan( first[ 0 ][ 2 ] );
 	expect( resized[ 0 ][ 3 ] ).toBeLessThan( first[ 0 ][ 3 ] );
 	const afterResize = await cuts.inputValue();
-	// Changes of one field within 0.8 s are one step of the history (admin-preview.js noteChange()).
+	// Changes of one field within 0.8 s are one step of the history (admin-history.js noteChange()).
 	await page.waitForTimeout( 1000 );
 
 	// Then moved into the room it left (down and right).

@@ -1,5 +1,5 @@
 // The edit screen's video slides without a poster: a frame of the video
-// itself as their thumbnail (admin-slides.js frames(), slide_frame()), in
+// itself as their thumbnail (admin-slides.js frameOf(), slide_frame()), in
 // the Slides box, the Video page's list and the slide's window; a poster
 // chosen over it, the frame back when it is removed. No file is made.
 const { test, expect } = require( '@playwright/test' );
