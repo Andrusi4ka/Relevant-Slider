@@ -304,7 +304,7 @@
 **PHPUnit** — `tests/README.md`. PHP 7.4+, Composer, окрема база MySQL
 `wp_swiper_tests` лише для тестів (тести стирають її таблиці), `WP_CORE_DIR` —
 копія ядра WordPress (можна скопіювати ядро сайту без `wp-content`,
-`wp-config.php` і `_backups`). 612 тестів (2026-12-25); CI ганяє їх на PHP
+`wp-config.php` і `_backups`). 613 тестів (2026-12-25); CI ганяє їх на PHP
 7.4 / 8.3 при push у `main` та на PR.
 
 - **Вдома** (OSPanel): PHP `C:/OSPanel/modules/PHP-8.3/PHP/php.exe` (і

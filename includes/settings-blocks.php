@@ -176,6 +176,10 @@ return array(
 			'title'  => __( 'Style', 'wp-swiper' ),
 			'fields' => array( 'button_style', 'button_shape', 'button_size' ),
 		),
+		'button_icons'  => array(
+			'title'  => __( 'Icon', 'wp-swiper' ),
+			'fields' => array( 'button_icon', 'button_icon_side' ),
+		),
 		'button_show'   => array(
 			'title'  => __( 'Appearance', 'wp-swiper' ),
 			'fields' => array( 'button_reveal' ),

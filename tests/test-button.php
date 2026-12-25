@@ -63,6 +63,19 @@ class Test_Button extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( 'class="wp-swiper__button wp-swiper__button--link"', $html );
 	}
 
+	public function test_an_icon_left_or_right_of_the_text() {
+		$icon = '<svg class="wp-swiper__button-icon" aria-hidden="true" focusable="false"[^>]*>.*</svg>';
+		$text = '<span>Read &quot;more&quot;</span>';
+		$this->assertStringNotContainsString( 'wp-swiper__button-icon', $this->html( $this->with_button() ) );
+		$this->assertMatchesRegularExpression( '#draggable="false">' . $text . $icon . '\s*</a>#s', $this->html( $this->with_button(), array( 'button_icon' => 'arrow' ) ) );
+		foreach ( array( array(), array( 'effect' => 'art', 'art_style' => 'ring' ) ) as $effect ) {
+			$html = $this->html( $this->with_button(), $effect + array( 'button_icon' => 'mail', 'button_icon_side' => 'left' ) );
+			$this->assertMatchesRegularExpression( '#draggable="false">' . $icon . $text . '</a>#s', $html );
+		}
+		// Only the plugin's own files.
+		$this->assertStringNotContainsString( 'wp-swiper__button-icon', $this->html( $this->with_button(), array( 'button_icon' => '../menu-icon' ) ) );
+	}
+
 	public function test_an_unsafe_link_has_no_button() {
 		$html = $this->html( $this->with_button( array( 'link' => 'javascript:alert(1)' ) ) );
 		$this->assertStringNotContainsString( 'wp-swiper__button', $html );
@@ -115,7 +128,7 @@ class Test_Button extends WP_Swiper_TestCase {
 		WP_Swiper_Admin::render_settings_box( get_post( $id ) );
 		$html = ob_get_clean();
 		$this->assertStringContainsString( 'data-page="button" data-section="button" hidden>', $html );
-		foreach ( array( 'button_style', 'button_shape' ) as $field ) {
+		foreach ( array( 'button_style', 'button_shape', 'button_icon' ) as $field ) {
 			foreach ( array_keys( WP_Swiper_Settings::fields()[ $field ]['choices'] ) as $choice ) {
 				$this->assertFileExists( WP_SWIPER_DIR . 'assets/images/' . str_replace( '_', '-', $field ) . '/' . $choice . '.svg' );
 			}

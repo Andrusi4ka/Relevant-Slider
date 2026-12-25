@@ -88,3 +88,19 @@ test( 'button-expand: only the wide slide\'s button can be reached', async ( { p
 	const seen = await page.evaluate( () => [ ...document.querySelectorAll( '.wp-swiper__button' ) ].filter( ( b ) => getComputedStyle( b ).visibility === 'visible' ).every( ( b ) => b.closest( '.wp-swiper-slide-current' ) ) );
 	expect( seen ).toBe( true );
 } );
+
+for ( const [ name, left ] of [ [ 'button-icon', false ], [ 'button-icon-left', true ] ] ) {
+	test( name + ': beside the text, level with it, in its color', async ( { page } ) => {
+		await open( page, name );
+		const it = await page.locator( '.swiper-slide-active .wp-swiper__button' ).evaluate( ( button ) => {
+			const icon = button.querySelector( 'svg' );
+			const a = icon.getBoundingClientRect();
+			const b = button.querySelector( 'span' ).getBoundingClientRect();
+			return { left: a.right <= b.left, right: a.left >= b.right, off: Math.abs( ( a.top + a.bottom - b.top - b.bottom ) / 2 ), size: a.width, same: getComputedStyle( icon ).stroke === getComputedStyle( button ).color };
+		} );
+		expect( [ it.left, it.right, it.same ] ).toEqual( [ left, ! left, true ] );
+		expect( it.off ).toBeLessThan( 1.5 );
+		expect( it.size ).toBeGreaterThan( 14 );
+		expect( it.size ).toBeLessThan( 22 );
+	} );
+}

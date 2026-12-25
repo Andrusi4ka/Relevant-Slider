@@ -36,9 +36,29 @@ test( 'a button written in Slide info, styled on its page, shown and saved', asy
 	await box.locator( '[data-value="rounded"]' ).click();
 	await page.selectOption( '#wp-swiper-button_size', 'small' );
 	await page.selectOption( '#wp-swiper-button_reveal', 'hover' );
+	// Its side: only with an icon.
+	await expect( page.locator( '[data-field="button_icon_side"]' ) ).toBeHidden();
+	// The icons open under a button, closed by Escape, a click elsewhere, a choice.
+	const pick = box.locator( '.wp-swiper-tiles-drop__button' );
+	const list = box.locator( '.wp-swiper-tiles-drop__list' );
+	await expect( pick ).toHaveText( 'None' );
+	await pick.click();
+	await expect( list ).toBeVisible();
+	await page.keyboard.press( 'Escape' );
+	await expect( list ).toBeHidden();
+	await pick.click();
+	await page.locator( '#wp-swiper-page-button legend, [data-field="button_size"] label' ).first().click();
+	await expect( list ).toBeHidden();
+	await pick.click();
+	await list.locator( '[data-value="arrow"]' ).click();
+	await expect( list ).toBeHidden();
+	await expect( pick ).toHaveText( 'Arrow' );
+	await expect( pick.locator( 'svg' ) ).toBeVisible();
+	await page.selectOption( '#wp-swiper-button_icon_side', 'left' );
 	await page.click( '.wp-swiper-preview__update' );
 	await expect( frame( page ).locator( '.wp-swiper__button--rounded.wp-swiper__button--small' ).first() ).toHaveText( 'Book now' );
 	await expect( frame( page ).locator( '.wp-swiper__reveal' ).first() ).toBeAttached();
+	await expect( frame( page ).locator( '.wp-swiper__button > svg:first-child' ).first() ).toBeAttached();
 
 	await Promise.all( [ page.waitForNavigation(), page.click( '#publish' ) ] );
 	await page.waitForSelector( '#wp-swiper-settings' );
@@ -46,5 +66,7 @@ test( 'a button written in Slide info, styled on its page, shown and saved', asy
 	await expect( slide.locator( 'input[name="wp_swiper_slides[link][]"]' ) ).toHaveValue( 'https://example.com/booking' );
 	await expect( page.locator( '#wp-swiper-button_shape' ) ).toHaveValue( 'rounded' );
 	await expect( page.locator( '#wp-swiper-button_reveal' ) ).toHaveValue( 'hover' );
+	await expect( page.locator( '#wp-swiper-button_icon' ) ).toHaveValue( 'arrow' );
+	await expect( page.locator( '#wp-swiper-button_icon_side' ) ).toHaveValue( 'left' );
 	expect( errors ).toEqual( [] );
 } );

@@ -8,6 +8,48 @@
 
 	var parts = ( window.wpSwiperEditor = window.wpSwiperEditor || { parts: {} } ).parts;
 
+	// Tiles in a list that opens under a button (tiles_dropdown()): closed by a
+	// choice, Escape, a click elsewhere or the focus going elsewhere.
+	function bindDropdowns() {
+		function open( $drop, on ) {
+			$drop.find( '.wp-swiper-tiles-drop__button' ).attr( 'aria-expanded', on ? 'true' : 'false' );
+			$drop.find( '.wp-swiper-tiles-drop__list' ).prop( 'hidden', ! on );
+		}
+		$( '#wp-swiper-settings' )
+			.on( 'click', '.wp-swiper-tiles-drop__button', function () {
+				var on = $( this ).attr( 'aria-expanded' ) !== 'true';
+				var $drop = $( this ).closest( '.wp-swiper-tiles-drop' );
+				open( $drop, on );
+				if ( on ) {
+					$drop.find( '.is-selected' ).trigger( 'focus' );
+				}
+			} )
+			.on( 'click', '.wp-swiper-tiles-drop .wp-swiper-tiles__tile', function () {
+				var $drop = $( this ).closest( '.wp-swiper-tiles-drop' );
+				$drop.find( '.wp-swiper-tiles-drop__button' ).trigger( 'focus' );
+				open( $drop, false );
+			} )
+			.on( 'keydown', '.wp-swiper-tiles-drop', function ( event ) {
+				if ( event.key === 'Escape' && ! $( this ).find( '.wp-swiper-tiles-drop__list' ).prop( 'hidden' ) ) {
+					event.stopPropagation();
+					$( this ).find( '.wp-swiper-tiles-drop__button' ).trigger( 'focus' );
+					open( $( this ), false );
+				}
+			} )
+			.on( 'focusout', '.wp-swiper-tiles-drop', function ( event ) {
+				if ( event.relatedTarget && ! this.contains( event.relatedTarget ) ) {
+					open( $( this ), false );
+				}
+			} );
+		$( document ).on( 'mousedown', function ( event ) {
+			$( '.wp-swiper-tiles-drop' ).each( function () {
+				if ( ! this.contains( event.target ) ) {
+					open( $( this ), false );
+				}
+			} );
+		} );
+	}
+
 	parts.devices = function ( shared ) {
 		// From the parts before this one (shared).
 		var $modal = shared.$modal;
@@ -51,6 +93,7 @@
 		$( '.wp-swiper-field--tiles' ).each( function () {
 			syncTiles( $( this ) );
 		} );
+		bindDropdowns();
 
 		$( '#wp-swiper-settings' )
 			// Not a Style to come (greyed, no value).

@@ -273,14 +273,16 @@ trait WP_Swiper_Admin_Controls {
 	 */
 	public static function svg_icon( $file, $class, $fallback ) {
 		static $icons = array();
-		if ( ! isset( $icons[ $file ] ) ) {
+		// The same file in the editor and on the page: a class each.
+		$key = $file . ' ' . $class;
+		if ( ! isset( $icons[ $key ] ) ) {
 			$path = WP_SWIPER_DIR . 'assets/images/' . $file;
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
 			$svg            = is_readable( $path ) ? trim( preg_replace( '/<!--.*?-->/s', '', (string) file_get_contents( $path ) ) ) : '';
-			$icons[ $file ] = '' !== $svg
+			$icons[ $key ] = '' !== $svg
 				? preg_replace( '/^<svg\b/', '<svg class="' . esc_attr( $class ) . '" aria-hidden="true" focusable="false"', $svg )
 				: '<span class="dashicons ' . esc_attr( $fallback ) . '" aria-hidden="true"></span>';
 		}
-		return $icons[ $file ];
+		return $icons[ $key ];
 	}
 }

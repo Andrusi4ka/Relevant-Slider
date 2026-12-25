@@ -178,6 +178,26 @@ trait WP_Swiper_Admin_Fields {
 	}
 
 	/**
+	 * The tiles in a list that opens under a button, which shows the one
+	 * chosen, its icon and name (admin-responsive.js, admin-devices.js).
+	 *
+	 * @param array $field The field.
+	 */
+	private static function tiles_dropdown( $field ) {
+		?>
+		<div class="wp-swiper-tiles-drop">
+			<button type="button" class="wp-swiper-tiles-drop__button" aria-haspopup="true" aria-expanded="false" title="<?php echo esc_attr( $field['label'] ); ?>">
+				<span class="wp-swiper-tiles-drop__chosen"></span>
+				<span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+			</button>
+			<div class="wp-swiper-tiles-drop__list" hidden>
+				<?php self::tiles( $field, false ); ?>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Art's SVG shape in small: its windows as drawn (the file's margins left
 	 * out), the main one, where the current photo shows, darker.
 	 *

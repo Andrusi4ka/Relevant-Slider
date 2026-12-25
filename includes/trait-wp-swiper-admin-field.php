@@ -141,7 +141,7 @@ trait WP_Swiper_Admin_Field {
 					<?php
 					// One value for every screen: its choices as icons (no Inherit).
 					if ( ! empty( $field['tiles'] ) ) {
-						self::tiles( $field, false );
+						empty( $field['dropdown'] ) ? self::tiles( $field, false ) : self::tiles_dropdown( $field );
 					}
 					?>
 				<?php elseif ( ! empty( $field['range'] ) ) : ?>

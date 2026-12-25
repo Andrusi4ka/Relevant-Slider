@@ -65,8 +65,25 @@ trait WP_Swiper_Settings_Button {
 			$button['link'], // Escaped in slide_button().
 			$button['new_tab'] ? ' target="_blank" rel="noopener"' : '',
 			esc_attr( implode( ';', self::button_vars( $settings ) ) ),
-			esc_html( $button['text'] )
+			self::button_label( $button['text'], $settings )
 		);
+	}
+
+	/**
+	 * What is in the button: its text and the slider's icon (Button page),
+	 * on the side set.
+	 *
+	 * @param string $text     The button's text.
+	 * @param array  $settings Slider settings.
+	 * @return string Escaped.
+	 */
+	private static function button_label( $text, $settings ) {
+		if ( 'none' === $settings['button_icon'] ) {
+			return esc_html( $text );
+		}
+		$icon = WP_Swiper_Admin::svg_icon( 'button-icon/' . $settings['button_icon'] . '.svg', 'wp-swiper__button-icon', 'dashicons-arrow-right-alt2' );
+		$text = '<span>' . esc_html( $text ) . '</span>';
+		return 'left' === $settings['button_icon_side'] ? $icon . $text : $text . $icon;
 	}
 
 	/**

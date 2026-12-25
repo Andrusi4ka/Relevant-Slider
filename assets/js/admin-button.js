@@ -64,6 +64,7 @@
 			} );
 			// The Link style has no box to shape.
 			field( 'button_shape' ).toggle( $style.val() !== 'link' );
+			field( 'button_icon_side' ).toggle( $( '#wp-swiper-button_icon' ).val() !== 'none' );
 			// Nor a Cube a hover (is_reveal()).
 			field( 'button_reveal' ).toggle( $( '#wp-swiper-effect' ).val() !== 'cube' );
 		}

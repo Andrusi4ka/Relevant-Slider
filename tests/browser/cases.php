@@ -62,6 +62,9 @@ return array(
 	'button-slide'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'lightbox' => '1', 'button_shape' => 'round' ), 'captions' => true, 'buttons' => true ),
 	'button-alone'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'button_style' => 'bordered', 'button_size' => 'large', 'button_text_color' => '#ffffff' ), 'buttons' => true ),
 	'button-vertical'  => array( 'settings' => $slider + array( 'effect' => 'slide', 'caption_orientation' => 'up', 'button_style' => 'link', 'button_text_color' => '#ffffff' ), 'captions' => true, 'buttons' => true ),
+	// Icons (no snapshots).
+	'button-icon'      => array( 'settings' => $slider + array( 'effect' => 'slide', 'button_icon' => 'arrow', 'button_shape' => 'round' ), 'captions' => true, 'buttons' => true ),
+	'button-icon-left' => array( 'settings' => $slider + array( 'effect' => 'slide', 'button_icon' => 'phone', 'button_icon_side' => 'left', 'button_style' => 'link', 'button_text_color' => '#ffffff' ), 'captions' => true, 'buttons' => true ),
 	'button-fade'      => array( 'settings' => $slider + array( 'effect' => 'fade', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
 	'button-cube'      => array( 'settings' => $slider + array( 'effect' => 'cube', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
 	'button-cards'     => array( 'settings' => $slider + array( 'effect' => 'cards', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),

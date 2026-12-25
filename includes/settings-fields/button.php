@@ -52,6 +52,43 @@ return array(
 		),
 		'help'    => __( 'Large and Extra large are for desktop: on tablet and mobile the button is the Default size.', 'wp-swiper' ),
 	),
+	// One for every button: assets/images/button-icon/{choice}.svg, drawn inline
+	// (button_label()), so it takes the text's color.
+	'button_icon'             => array(
+		'section'  => 'button',
+		'label'    => __( 'Icon', 'wp-swiper' ),
+		'type'     => 'select',
+		'tiles'    => 'button-icon',
+		// The tiles in a list that opens under a button (tiles_dropdown()).
+		'dropdown' => true,
+		'default'  => 'none',
+		'choices'  => array(
+			'none'     => __( 'None', 'wp-swiper' ),
+			'arrow'    => __( 'Arrow', 'wp-swiper' ),
+			'chevron'  => __( 'Chevron', 'wp-swiper' ),
+			'external' => __( 'Arrow up right', 'wp-swiper' ),
+			'plus'     => __( 'Plus', 'wp-swiper' ),
+			'info'     => __( 'Info', 'wp-swiper' ),
+			'play'     => __( 'Play', 'wp-swiper' ),
+			'download' => __( 'Download', 'wp-swiper' ),
+			'phone'    => __( 'Phone', 'wp-swiper' ),
+			'mail'     => __( 'Mail', 'wp-swiper' ),
+			'cart'     => __( 'Cart', 'wp-swiper' ),
+			'calendar' => __( 'Calendar', 'wp-swiper' ),
+			'pin'      => __( 'Map pin', 'wp-swiper' ),
+		),
+	),
+	// Only with an icon (admin-button.js hides it).
+	'button_icon_side'        => array(
+		'section' => 'button',
+		'label'   => __( 'Icon position', 'wp-swiper' ),
+		'type'    => 'select',
+		'default' => 'right',
+		'choices' => array(
+			'left'  => __( 'Left of the text', 'wp-swiper' ),
+			'right' => __( 'Right of the text', 'wp-swiper' ),
+		),
+	),
 	// The description on the slide too (description_on_slide()); see is_reveal().
 	'button_reveal'           => array(
 		'section' => 'button',

@@ -103,6 +103,10 @@
 					.toggleClass( 'is-inherited', value === '' && tile !== '' && tile === inherited );
 			} );
 			$field.find( '.wp-swiper-tiles__tile--inherit' ).prop( 'hidden', device === 'desktop' );
+			// In a list that opens (tiles_dropdown()): its button shows the one chosen.
+			var $tile = $field.find( '.wp-swiper-tiles__tile.is-selected' );
+			$field.find( '.wp-swiper-tiles-drop__chosen' ).empty()
+				.append( $tile.children( 'svg' ).clone(), $( '<span>' ).text( $tile.attr( 'aria-label' ) || '' ) );
 		}
 	};
 }( jQuery ) );
