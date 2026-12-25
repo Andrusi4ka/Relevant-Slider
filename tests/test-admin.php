@@ -981,7 +981,11 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 			$this->assertContains( basename( $path ), WP_Swiper_Admin::SCRIPTS );
 		}
 		// admin.js runs every part, in its order.
-		$this->assertMatchesRegularExpression( "#\[ 'head', 'slides', 'slideFonts', 'colors', 'slideInfo', 'focus', 'fields', 'pages', 'box', 'frame', 'preview', 'tail' \]\.forEach\( function \( name \) \{\s*parts\[ name \]\( shared \);#", $this->admin_js() );
+		$this->assertSame( 1, preg_match( "#\[([^\[\]]*)\]\.forEach\( function \( name \) \{\s*parts\[ name \]\( shared \);#", $this->admin_js(), $run ) );
+		preg_match_all( "#'(\w+)'#", $run[1], $order );
+		preg_match_all( '#^\tparts\.(\w+) = function \( shared \)#m', $this->admin_js(), $defined );
+		$this->assertSame( array( 'head', 'slides', 'slideFonts', 'colors', 'slideInfo', 'focus', 'locks', 'contentFields', 'modes', 'layouts', 'artFields', 'fields', 'pages', 'box', 'frame', 'preview', 'tail' ), $order[1] );
+		$this->assertEqualsCanonicalizing( $order[1], $defined[1] );
 	}
 
 	public function test_art_opening_text_has_an_editor() {

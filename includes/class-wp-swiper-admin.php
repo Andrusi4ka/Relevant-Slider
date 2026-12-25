@@ -47,17 +47,22 @@ class WP_Swiper_Admin {
 	);
 
 	// admin.js's parts, handle => file, its dependencies (admin.js runs them
-	// in their order, window.wpSwiperEditor.parts): the slides, the Slide info
-	// window, the colors and gradient, the pages and devices, the preview and
-	// Undo / Redo.
+	// in their order, window.wpSwiperEditor.parts; each file's first comment
+	// says what it holds).
 	const SCRIPTS = array(
-		'wp-swiper-admin-slides'     => 'admin-slides.js',
-		'wp-swiper-admin-slide-info' => 'admin-slide-info.js',
-		'wp-swiper-admin-colors'     => 'admin-colors.js',
-		'wp-swiper-admin-pages'      => 'admin-pages.js',
-		'wp-swiper-admin-box'        => 'admin-box.js',
-		'wp-swiper-admin-frame'      => 'admin-frame.js',
-		'wp-swiper-admin-preview'    => 'admin-preview.js',
+		'wp-swiper-admin-slides'         => 'admin-slides.js',
+		'wp-swiper-admin-slide-info'     => 'admin-slide-info.js',
+		'wp-swiper-admin-colors'         => 'admin-colors.js',
+		'wp-swiper-admin-locks'          => 'admin-locks.js',
+		'wp-swiper-admin-fields-content' => 'admin-fields-content.js',
+		'wp-swiper-admin-modes'          => 'admin-modes.js',
+		'wp-swiper-admin-layouts'        => 'admin-layouts.js',
+		'wp-swiper-admin-fields-art'     => 'admin-fields-art.js',
+		'wp-swiper-admin-fields'         => 'admin-fields.js',
+		'wp-swiper-admin-pages'          => 'admin-pages.js',
+		'wp-swiper-admin-box'            => 'admin-box.js',
+		'wp-swiper-admin-frame'          => 'admin-frame.js',
+		'wp-swiper-admin-preview'        => 'admin-preview.js',
 	);
 
 	public static function init() {
