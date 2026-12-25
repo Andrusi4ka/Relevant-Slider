@@ -52,7 +52,10 @@ class WP_Swiper_Admin {
 	const SCRIPTS = array(
 		'wp-swiper-admin-slides'         => 'admin-slides.js',
 		'wp-swiper-admin-posters'        => 'admin-posters.js',
+		'wp-swiper-admin-slide-fonts'    => 'admin-slide-fonts.js',
+		'wp-swiper-admin-slide-tabs'     => 'admin-slide-tabs.js',
 		'wp-swiper-admin-slide-info'     => 'admin-slide-info.js',
+		'wp-swiper-admin-focus'          => 'admin-focus.js',
 		'wp-swiper-admin-colors'         => 'admin-colors.js',
 		'wp-swiper-admin-pickr'          => 'admin-pickr.js',
 		'wp-swiper-admin-gradient'       => 'admin-gradient.js',
