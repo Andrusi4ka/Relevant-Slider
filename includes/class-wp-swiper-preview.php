@@ -16,6 +16,18 @@ require_once __DIR__ . '/trait-wp-swiper-preview-panel.php';
 
 class WP_Swiper_Preview {
 
+	// The frame's own scripts, handle => file, in the order they are printed
+	// (a file takes from the ones before it; each one's first comment says what
+	// it holds).
+	const SCRIPTS = array(
+		'wp-swiper-preview-dev-kit'     => 'preview-dev-kit.js',
+		'wp-swiper-preview-dev-collage' => 'preview-dev-collage.js',
+		'wp-swiper-preview-dev-art'     => 'preview-dev-art.js',
+		'wp-swiper-preview-dev'         => 'preview-dev.js',
+		'wp-swiper-preview-collage'     => 'preview-collage.js',
+		'wp-swiper-preview-art'         => 'preview-art.js',
+	);
+
 	use WP_Swiper_Preview_Panel;
 
 	const ACTION = 'wp_swiper_preview';
@@ -96,9 +108,11 @@ class WP_Swiper_Preview {
 		foreach ( array( 'dev', 'art' ) as $name ) {
 			wp_register_style( 'wp-swiper-preview-' . $name, WP_SWIPER_URL . 'assets/css/preview-' . $name . '.css', array(), wp_swiper_asset_version( 'assets/css/preview-' . $name . '.css' ) );
 		}
-		wp_register_script( 'wp-swiper-preview-dev', WP_SWIPER_URL . 'assets/js/preview-dev.js', array(), wp_swiper_asset_version( 'assets/js/preview-dev.js' ), true );
-		wp_register_script( 'wp-swiper-preview-collage', WP_SWIPER_URL . 'assets/js/preview-collage.js', array(), wp_swiper_asset_version( 'assets/js/preview-collage.js' ), true );
-		wp_register_script( 'wp-swiper-preview-art', WP_SWIPER_URL . 'assets/js/preview-art.js', array( 'wp-swiper-art' ), wp_swiper_asset_version( 'assets/js/preview-art.js' ), true );
+		foreach ( self::SCRIPTS as $handle => $file ) {
+			// Art's after art.js.
+			$deps = 0 === strpos( $file, 'preview-art' ) ? array( 'wp-swiper-art' ) : array();
+			wp_register_script( $handle, WP_SWIPER_URL . 'assets/js/' . $file, $deps, wp_swiper_asset_version( 'assets/js/' . $file ), true );
+		}
 		wp_add_inline_script( 'wp-swiper-preview-collage', 'window.wpSwiperPreviewI18n = ' . wp_json_encode( self::preview_words(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	}
 
@@ -269,7 +283,7 @@ class WP_Swiper_Preview {
 	<div class="wp-swiper-preview-page<?php echo WP_Swiper_Settings::is_background( $settings ) ? ' wp-swiper-preview-page--background' : ''; ?>">
 		<?php echo $slider; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the slider's markup, escaped where it is built. ?>
 	</div>
-	<?php wp_print_scripts( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art', 'wp-swiper-art-cells', 'wp-swiper-art-text', 'wp-swiper-preview-dev', 'wp-swiper-preview-collage', 'wp-swiper-preview-art' ) ); ?>
+	<?php wp_print_scripts( array_merge( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art', 'wp-swiper-art-cells', 'wp-swiper-art-text' ), array_keys( self::SCRIPTS ) ) ); ?>
 </body>
 </html>
 		<?php

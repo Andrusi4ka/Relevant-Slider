@@ -3,6 +3,7 @@
 // device, the photos in the others; upright when turned, its text cut at a
 // word where it does not fit; no lightbox for it; moved with the photos.
 const { test, expect } = require( '@playwright/test' );
+const { addPreview } = require( './preview-files' );
 const path = require( 'path' );
 const fixture = '/wp-content/plugins/' + path.basename( path.resolve( __dirname, '../..' ) ) + '/tests/browser/fixture.php';
 
@@ -158,7 +159,7 @@ test( 'collage-content-few: dragged onto the 5th place, it is in the 5th', async
 	test.skip( isMobile, 'dragged with a mouse' );
 	const errors = await open( page, 'collage-content-few' );
 	const base = fixture.replace( 'tests/browser/fixture.php', '' );
-	await page.addScriptTag( { url: base + 'assets/js/preview-collage.js' } );
+	await addPreview( page, base, 'collage' );
 	const cells = page.locator( '.wp-swiper-collage__cell' );
 	await expect( cells ).toHaveCount( 5 );
 	const before = await page.evaluate( () => [].findIndex.call( document.querySelectorAll( '.wp-swiper-collage__cell' ), ( c ) => c.classList.contains( 'wp-swiper-collage__cell--content' ) ) );

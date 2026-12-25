@@ -5,6 +5,7 @@
 // (the repeated photos were once taken out, so nothing past the 4th moved).
 // Undo / redo in the editor gives such an order back as it was.
 const { test, expect } = require( '@playwright/test' );
+const { addPreview } = require( './preview-files' );
 const path = require( 'path' );
 const fixture = '/wp-content/plugins/' + path.basename( path.resolve( __dirname, '../..' ) ) + '/tests/browser/fixture.php';
 const base = fixture.replace( 'tests/browser/fixture.php', '' );
@@ -18,7 +19,7 @@ async function open( page, name, script ) {
 	await page.waitForLoadState( 'networkidle' );
 	await page.waitForTimeout( 800 );
 	// The preview's own script, as its frame has it.
-	await page.addScriptTag( { url: base + 'assets/js/' + script } );
+	await addPreview( page, base, script );
 	return errors;
 }
 
@@ -45,7 +46,7 @@ function swapped( list, a, b ) {
 }
 
 test( 'art-shape-many: a photo dragged onto the 12th window is there, the others as they were', async ( { page } ) => {
-	const errors = await open( page, 'art-shape-many', 'preview-art.js' );
+	const errors = await open( page, 'art-shape-many', 'art' );
 	const pieces = page.locator( '.wp-swiper-art__piece:not([hidden])' );
 	await expect( pieces ).toHaveCount( 16 );
 	const reals = () => page.evaluate( () => [].slice.call( document.querySelectorAll( '.wp-swiper-art__piece' ) ).filter( ( p ) => ! p.hidden ).map( ( p ) => p.wpReal ) );
@@ -71,7 +72,7 @@ test( 'art-shape-many: a photo dragged onto the 12th window is there, the others
 } );
 
 test( 'collage-few: a photo dragged onto the 5th place is there, the others as they were', async ( { page } ) => {
-	const errors = await open( page, 'collage-few', 'preview-collage.js' );
+	const errors = await open( page, 'collage-few', 'collage' );
 	const cells = page.locator( '.wp-swiper-collage__cell' );
 	await expect( cells ).toHaveCount( 5 );
 	const reals = () => page.evaluate( () => [].map.call( document.querySelectorAll( '.wp-swiper-collage__cell' ), ( c ) => c.wpReal ) );

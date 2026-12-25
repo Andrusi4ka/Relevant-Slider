@@ -3,6 +3,7 @@
 // photos in the others; no lightbox or button for it, no Gradient over it,
 // its text cut; moved with the photos (the preview's order with -1).
 const { test, expect } = require( '@playwright/test' );
+const { addPreview } = require( './preview-files' );
 const path = require( 'path' );
 const fixture = '/wp-content/plugins/' + path.basename( path.resolve( __dirname, '../..' ) ) + '/tests/browser/fixture.php';
 
@@ -101,7 +102,7 @@ test( 'art-shape-content: Developer mode draws the windows and the content area'
 	const errors = await open( page, 'art-shape-content' );
 	const base = fixture.replace( 'tests/browser/fixture.php', '' );
 	await page.addStyleTag( { url: base + 'assets/css/preview-dev.css' } );
-	await page.addScriptTag( { url: base + 'assets/js/preview-dev.js' } );
+	await addPreview( page, base, 'dev' );
 	await page.evaluate( () => window.wpSwiperDev( true ) );
 	await page.waitForTimeout( 300 );
 	const drawn = await page.evaluate( () => {
@@ -188,7 +189,7 @@ test( 'art-shape-content-many: dragged onto the 12th window, it is in the 12th',
 	test.skip( isMobile, 'dragged with a mouse' );
 	const errors = await open( page, 'art-shape-content-many' );
 	await page.addStyleTag( { url: fixture.replace( 'tests/browser/fixture.php', '' ) + 'assets/css/preview-art.css' } );
-	await page.addScriptTag( { url: fixture.replace( 'tests/browser/fixture.php', '' ) + 'assets/js/preview-art.js' } );
+	await addPreview( page, fixture.replace( 'tests/browser/fixture.php', '' ), 'art' );
 	const pieces = page.locator( '.wp-swiper-art__piece:not([hidden])' );
 	await expect( pieces ).toHaveCount( 16 );
 	const from = await pieces.nth( 0 ).boundingBox();

@@ -4,6 +4,7 @@
 // moves the red dot or takes it off; the value by the dot while dragging;
 // Escape puts the layout back. Desktop only (a mouse).
 const { test, expect } = require( '@playwright/test' );
+const { addPreview } = require( './preview-files' );
 const path = require( 'path' );
 const base = '/wp-content/plugins/' + path.basename( path.resolve( __dirname, '../..' ) ) + '/';
 
@@ -54,7 +55,7 @@ test( 'art-grid-shapes: corner dots dragged round the shape or one corner', asyn
 	await page.goto( base + 'tests/browser/fixture.php?case=art-grid-shapes' );
 	await page.waitForFunction( () => document.querySelector( '.wp-swiper-art--grid-shapes' ).wpSwiperArt );
 	await page.addStyleTag( { url: base + 'assets/css/preview-art.css' } );
-	await page.addScriptTag( { url: base + 'assets/js/preview-art.js' } );
+	await addPreview( page, base, 'art' );
 	await page.waitForFunction( () => document.querySelector( '.wp-swiper-art--grid-shapes' ).wpSwiperArtEditor );
 
 	// The shape at the bottom left selected: its dots.

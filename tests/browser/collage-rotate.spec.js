@@ -2,6 +2,7 @@
 // device's angle, each photo upright and covering its place, the block
 // filled (Fill) or the whole collage in it (Fit); not turned at 0.
 const { test, expect } = require( '@playwright/test' );
+const { addPreview } = require( './preview-files' );
 const path = require( 'path' );
 const fixture = '/wp-content/plugins/' + path.basename( path.resolve( __dirname, '../..' ) ) + '/tests/browser/fixture.php';
 
@@ -166,7 +167,7 @@ for ( const name of [ 'collage-grid', 'collage-rotate-fit' ] ) {
 		const errors = await open( page, name );
 		const base = fixture.replace( 'tests/browser/fixture.php', '' );
 		await page.addStyleTag( { url: base + 'assets/css/preview-dev.css' } );
-		await page.addScriptTag( { url: base + 'assets/js/preview-dev.js' } );
+		await addPreview( page, base, 'dev' );
 		await page.evaluate( () => window.wpSwiperDev( true ) );
 		await page.waitForTimeout( 300 );
 		const drawn = await page.evaluate( () => {
@@ -207,7 +208,7 @@ test( 'collage-rotate-scatter-auto: Developer mode boxes the photos', async ( { 
 	const errors = await open( page, 'collage-rotate-scatter-auto' );
 	const base = fixture.replace( 'tests/browser/fixture.php', '' );
 	await page.addStyleTag( { url: base + 'assets/css/preview-dev.css' } );
-	await page.addScriptTag( { url: base + 'assets/js/preview-dev.js' } );
+	await addPreview( page, base, 'dev' );
 	await page.evaluate( () => window.wpSwiperDev( true ) );
 	await page.waitForTimeout( 300 );
 	const drawn = await page.evaluate( () => {

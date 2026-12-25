@@ -286,8 +286,13 @@ class Test_WP_Swiper_Admin_Preview extends WP_Swiper_TestCase {
 		foreach ( array( 'wp-swiper-preview-dev', 'wp-swiper-preview-art' ) as $handle ) {
 			$this->assertTrue( wp_style_is( $handle, 'registered' ), $handle );
 		}
-		foreach ( array( 'wp-swiper-preview-dev', 'wp-swiper-preview-collage', 'wp-swiper-preview-art' ) as $handle ) {
+		foreach ( WP_Swiper_Preview::SCRIPTS as $handle => $file ) {
 			$this->assertTrue( wp_script_is( $handle, 'registered' ), $handle );
+			$this->assertFileExists( WP_SWIPER_DIR . 'assets/js/' . $file );
+		}
+		// Every preview-*.js is one of them.
+		foreach ( glob( WP_SWIPER_DIR . 'assets/js/preview-*.js' ) as $path ) {
+			$this->assertContains( basename( $path ), WP_Swiper_Preview::SCRIPTS );
 		}
 		// Art's after art.js (its layouts: window.wpSwiperArtCells).
 		$this->assertSame( array( 'wp-swiper-art' ), wp_scripts()->query( 'wp-swiper-preview-art' )->deps );
