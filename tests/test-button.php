@@ -32,7 +32,7 @@ class Test_Button extends WP_Swiper_TestCase {
 		$this->assertSame( 1, substr_count( $html, 'wp-swiper__button-row' ) );
 		$this->assertStringNotContainsString( 'No link', $html );
 		// Alone: the caption's block without its background or a text.
-		$this->assertStringContainsString( '<div class="wp-swiper__caption wp-swiper__caption--bare"><div class="wp-swiper__button-row"><a class="wp-swiper__button wp-swiper__button--flat" href="https://example.com/a?b=1&#038;c=2" target="_blank" rel="noopener" style="', $html );
+		$this->assertStringContainsString( '<div class="wp-swiper__caption wp-swiper__caption--bare wp-swiper__caption--alone"><div class="wp-swiper__button-row"><a class="wp-swiper__button wp-swiper__button--flat" href="https://example.com/a?b=1&#038;c=2" target="_blank" rel="noopener" style="', $html );
 		$this->assertStringContainsString( 'draggable="false">Read &quot;more&quot;</a>', $html );
 		$this->assertTrue( wp_style_is( 'wp-swiper-button', 'enqueued' ) );
 		// The photo opens the same link.
@@ -120,6 +120,25 @@ class Test_Button extends WP_Swiper_TestCase {
 				$this->assertFileExists( WP_SWIPER_DIR . 'assets/images/' . str_replace( '_', '-', $field ) . '/' . $choice . '.svg' );
 			}
 		}
+	}
+
+	public function test_shown_on_hover() {
+		$reveal = '<div class="wp-swiper__reveal"><div class="wp-swiper__reveal-inner"><div class="wp-swiper__button-row">';
+		$this->assertStringNotContainsString( 'wp-swiper__reveal', $this->html( $this->with_button() ) );
+		$this->assertStringContainsString( $reveal, $this->html( $this->with_button(), array( 'button_reveal' => 'hover' ) ) );
+		$this->assertStringContainsString( $reveal, $this->html( $this->with_button(), array( 'button_reveal' => 'hover', 'effect' => 'art', 'art_style' => 'ring' ) ) );
+		// A Cube's turned face gets no hover.
+		$this->assertStringNotContainsString( 'wp-swiper__reveal', $this->html( $this->with_button(), array( 'button_reveal' => 'hover', 'effect' => 'cube' ) ) );
+	}
+
+	public function test_a_description_shown_on_hover_loads_the_styles() {
+		$slides                   = $this->slides( 1 );
+		$slides[0]['description'] = '<p>About</p>';
+		$this->html( $slides, array( 'description_place' => 'slide' ) );
+		$this->assertFalse( wp_style_is( 'wp-swiper-button', 'enqueued' ) );
+		$html = $this->html( $slides, array( 'description_place' => 'slide', 'button_reveal' => 'hover' ) );
+		$this->assertStringContainsString( '<div class="wp-swiper__reveal-inner"><div class="wp-swiper__description">', $html );
+		$this->assertTrue( wp_style_is( 'wp-swiper-button', 'enqueued' ) );
 	}
 
 	public function test_its_stylesheet_is_in_head_for_a_page_with_one() {

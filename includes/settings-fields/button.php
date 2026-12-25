@@ -52,6 +52,18 @@ return array(
 		),
 		'help'    => __( 'Large and Extra large are for desktop: on tablet and mobile the button is the Default size.', 'wp-swiper' ),
 	),
+	// The description on the slide too (description_on_slide()); see is_reveal().
+	'button_reveal'           => array(
+		'section' => 'button',
+		'label'   => __( 'Show button and description', 'wp-swiper' ),
+		'type'    => 'select',
+		'default' => 'always',
+		'choices' => array(
+			'always' => __( 'Always', 'wp-swiper' ),
+			'hover'  => __( 'On hover', 'wp-swiper' ),
+		),
+		'help'    => __( 'On hover: they rise from below and fade in while the pointer is on the slide; the caption stays. On phones and tablets, which have no hover, they always show. The description: only one placed on the slide (Description page).', 'wp-swiper' ),
+	),
 	'button_color'            => array(
 		'section' => 'button',
 		'group'   => 'button_color',

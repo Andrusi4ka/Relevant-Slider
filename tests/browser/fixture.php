@@ -48,7 +48,7 @@ foreach ( $wp_swiper_ids as $wp_swiper_index => $wp_swiper_id ) {
 	$wp_swiper_slides[] = array(
 		'id'                 => $wp_swiper_id,
 		'caption'            => $wp_swiper_case['captions'] ? 'Caption ' . ( $wp_swiper_index + 1 ) : '',
-		'description'        => '',
+		'description'        => ! empty( $wp_swiper_case['descriptions'] ) ? '<p style="text-align: center">About photo ' . ( $wp_swiper_index + 1 ) . ', <a href="#more-' . ( $wp_swiper_index + 1 ) . '">read more</a></p>' : '',
 		'caption_size'       => '',
 		'description_size'   => '',
 		'caption_weight'     => '',

@@ -8,6 +8,7 @@
 }
 
 .wp-swiper__caption-text + .wp-swiper__button-row,
+.wp-swiper__description + .wp-swiper__button-row,
 .wp-swiper-art__caption-text + .wp-swiper__button-row {
 	margin-top: 12px;
 }
@@ -168,8 +169,67 @@
 	transition: visibility var(--wp-swiper-speed, 600ms);
 }
 
+/* Shown on hover (Button page): the description and the button rise from
+   below and fade in, the caption moving up for them; without a caption the
+   whole block fades. Only the hidden state is a rule, and only where there is
+   a hover: anywhere else (a phone) they simply show, as they do for the
+   keyboard's focus. */
+.wp-swiper__reveal {
+	display: grid;
+	grid-template-rows: 1fr;
+	opacity: 1;
+	transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+}
+
+.wp-swiper__reveal-inner {
+	min-height: 0;
+	overflow: hidden;
+	transition: transform 0.3s ease;
+}
+
+.wp-swiper__caption-text + .wp-swiper__reveal > .wp-swiper__reveal-inner > :first-child,
+.wp-swiper-art__caption-text + .wp-swiper__reveal > .wp-swiper__reveal-inner > :first-child {
+	margin-top: 12px;
+}
+
+.wp-swiper .wp-swiper-collage--turned .wp-swiper__reveal {
+	max-width: var(--wp-swiper-collage-cw, 100%);
+}
+
+/* The box cuts what is outside it: the focus ring inside. */
+.wp-swiper__reveal .wp-swiper__button.wp-swiper__button:focus-visible {
+	outline-offset: -4px;
+}
+
+.wp-swiper__caption--alone:has(> .wp-swiper__reveal) {
+	transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+	:is(.swiper-slide, .wp-swiper-art__piece):not(:hover, :has(:focus-visible)) .wp-swiper__reveal {
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+
+	:is(.swiper-slide, .wp-swiper-art__piece):not(:hover, :has(:focus-visible)) .wp-swiper__reveal-inner {
+		transform: translateY(16px);
+	}
+
+	/* Alone: in its place, only faded (its background with it). */
+	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone:has(> .wp-swiper__reveal) {
+		opacity: 0;
+	}
+
+	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone > .wp-swiper__reveal {
+		grid-template-rows: 1fr;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
-	.wp-swiper__button.wp-swiper__button {
+	.wp-swiper__button.wp-swiper__button,
+	.wp-swiper__reveal,
+	.wp-swiper__reveal-inner,
+	.wp-swiper__caption--alone:has(> .wp-swiper__reveal) {
 		transition: none;
 	}
 }

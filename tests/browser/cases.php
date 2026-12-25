@@ -40,6 +40,19 @@ return array(
 		'settings' => $slider + array( 'effect' => 'slide' ),
 		'captions' => true,
 	),
+	// The descriptions on the slides (description-place.spec.js, no snapshots).
+	'described-slide'  => array( 'settings' => $slider + array( 'effect' => 'slide', 'lightbox' => '1', 'description_lightbox' => '1', 'description_place' => 'slide' ), 'captions' => true, 'descriptions' => true ),
+	'described-button' => array( 'settings' => $slider + array( 'effect' => 'fade', 'description_place' => 'slide' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
+	'described-vertical' => array( 'settings' => $slider + array( 'effect' => 'slide', 'direction' => 'vertical', 'description_place' => 'slide' ), 'descriptions' => true ),
+	'described-up'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'caption_orientation' => 'up', 'description_place' => 'slide' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
+	// Shown on hover (reveal.spec.js, no snapshots).
+	'reveal-slide'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'description_place' => 'slide', 'button_reveal' => 'hover' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
+	'reveal-alone'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'button_reveal' => 'hover' ), 'buttons' => true ),
+	'reveal-flip'      => array( 'settings' => $slider + array( 'effect' => 'flip', 'button_reveal' => 'hover' ), 'captions' => true, 'buttons' => true ),
+	'reveal-expand'    => array( 'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5', 'description_place' => 'slide', 'button_reveal' => 'hover' ), 'descriptions' => true, 'buttons' => true ),
+	'reveal-turned'    => array( 'settings' => array( 'effect' => 'collage', 'collage_layout' => 'grid', 'collage_rotate' => '20', 'button_reveal' => 'hover' ), 'captions' => true, 'buttons' => true ),
+	'reveal-lanes'     => array( 'settings' => array( 'effect' => 'lanes', 'button_reveal' => 'hover' ), 'captions' => true, 'buttons' => true ),
+	'reveal-art'       => array( 'settings' => array( 'effect' => 'art', 'art_style' => 'ring', 'button_reveal' => 'hover' ), 'captions' => true, 'buttons' => true ),
 	// The slides' buttons (button.spec.js, no snapshots).
 	'button-slide'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'lightbox' => '1', 'button_shape' => 'round' ), 'captions' => true, 'buttons' => true ),
 	'button-alone'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'button_style' => 'bordered', 'button_size' => 'large', 'button_text_color' => '#ffffff' ), 'buttons' => true ),

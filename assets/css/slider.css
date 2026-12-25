@@ -1042,3 +1042,86 @@
 		mask-image: none;
 	}
 }
+
+/* A description on the slide (Description page, Placement): in the caption's
+   block, under its text and over the button; its own size and weight, the
+   caption's color unless it has one. */
+.wp-swiper .wp-swiper__description {
+	color: inherit;
+	font-size: var(--wp-swiper-description-size, 16px);
+	line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+	.wp-swiper .wp-swiper__description {
+		font-size: var(--wp-swiper-description-size-tablet, var(--wp-swiper-description-size, 16px));
+	}
+}
+
+@media (max-width: 767px) {
+	.wp-swiper .wp-swiper__description {
+		font-size: var(--wp-swiper-description-size-mobile, var(--wp-swiper-description-size-tablet, var(--wp-swiper-description-size, 16px)));
+	}
+}
+
+.wp-swiper .wp-swiper__description--weight {
+	font-weight: var(--wp-swiper-description-weight);
+}
+
+.wp-swiper .wp-swiper__caption-text + .wp-swiper__description {
+	margin-top: 8px;
+}
+
+.wp-swiper .wp-swiper__description > * {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.wp-swiper .wp-swiper__description > * + * {
+	margin-top: 0.5em;
+}
+
+.wp-swiper .wp-swiper__description :is(p, li, h1, h2, h3, h4, h5, h6) {
+	color: inherit;
+}
+
+.wp-swiper--caption-shadow .wp-swiper__description {
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 14px rgba(0, 0, 0, 0.35);
+}
+
+/* The block lets clicks through to the photo; its links take them, but not
+   on a slide stacked behind the current one. */
+.wp-swiper .wp-swiper__description a {
+	color: inherit;
+	text-decoration: underline;
+	pointer-events: auto;
+}
+
+:is(.swiper-fade, .swiper-cube, .swiper-flip, .swiper-creative, .swiper-cards) .swiper-slide:not(.swiper-slide-active) .wp-swiper__description.wp-swiper__description a,
+.wp-swiper .wp-swiper-slide--outside .wp-swiper__description.wp-swiper__description a {
+	pointer-events: none;
+}
+
+/* Hidden with their captions: no keyboard focus either. */
+.wp-swiper--expand .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__description,
+.wp-swiper--carousel .swiper-slide:not(.swiper-slide-active) .wp-swiper__description {
+	visibility: hidden;
+}
+
+.wp-swiper--expand .wp-swiper__description,
+.wp-swiper--carousel .wp-swiper__description {
+	transition: visibility var(--wp-swiper-speed, 600ms);
+}
+
+/* A vertical caption: the description under it, level. */
+.wp-swiper.wp-swiper--caption-down .wp-swiper__caption--described,
+.wp-swiper.wp-swiper--caption-up .wp-swiper__caption--described {
+	flex-direction: column;
+	align-items: flex-start;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.wp-swiper.wp-swiper--caption-up .wp-swiper__caption--described {
+	justify-content: flex-end;
+}

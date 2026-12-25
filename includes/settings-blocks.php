@@ -176,6 +176,10 @@ return array(
 			'title'  => __( 'Style', 'wp-swiper' ),
 			'fields' => array( 'button_style', 'button_shape', 'button_size' ),
 		),
+		'button_show'   => array(
+			'title'  => __( 'Appearance', 'wp-swiper' ),
+			'fields' => array( 'button_reveal' ),
+		),
 		'button_colors' => array(
 			'title'  => __( 'Colors', 'wp-swiper' ),
 			'fields' => array( 'button_color', 'button_color_hover', 'button_text_color', 'button_text_color_hover' ),
@@ -188,7 +192,7 @@ return array(
 		),
 		'description_place' => array(
 			'title'  => __( 'Placement and transition', 'wp-swiper' ),
-			'fields' => array( 'description_offset', 'description_transition' ),
+			'fields' => array( 'description_place', 'description_offset', 'description_transition' ),
 		),
 	),
 	// After the Posters block (the video slides' list, class-wp-swiper-admin.php).

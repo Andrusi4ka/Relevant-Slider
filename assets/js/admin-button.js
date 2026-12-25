@@ -54,6 +54,8 @@
 				return slideHasButton( $( this ) );
 			} ).length > 0;
 			var shown = shared.captionsShown !== false && $( '#wp-swiper-effect' ).val() !== 'text-mask';
+			// The descriptions on the slides show as set here too.
+			any = any || !! shared.descriptionsOnSlides;
 			var why = ! any ? 'empty' : ( shown ? '' : 'unavailable' );
 			locked = !! why;
 			$box.prop( 'disabled', locked ).find( '.wp-swiper-field' ).toggleClass( 'is-disabled', locked );
@@ -62,6 +64,8 @@
 			} );
 			// The Link style has no box to shape.
 			field( 'button_shape' ).toggle( $style.val() !== 'link' );
+			// Nor a Cube a hover (is_reveal()).
+			field( 'button_reveal' ).toggle( $( '#wp-swiper-effect' ).val() !== 'cube' );
 		}
 
 		// A disabled fieldset is not sent: enabled for that, so saving keeps its values.

@@ -131,6 +131,8 @@ test( 'Slide info: a caption written, kept in the slide, its tab marked', async 
 	await expect( modal ).toBeVisible();
 	// The Caption tab first; the code view of its editor.
 	await expect( page.locator( '#wp-swiper-modal-tab-caption' ) ).toHaveAttribute( 'aria-selected', 'true' );
+	// Once the visual editor is there: a click before it is lost (it hides the text again).
+	await page.waitForFunction( () => window.tinymce && ( window.tinymce.get( 'wp-swiper-caption-editor' ) || {} ).initialized );
 	await page.locator( '#wp-swiper-modal-panel-caption .wp-switch-editor.switch-html' ).click();
 	await page.locator( '#wp-swiper-modal-panel-caption textarea' ).first().fill( '<p>Hello caption</p>' );
 	await page.click( '.wp-swiper-modal__apply' );

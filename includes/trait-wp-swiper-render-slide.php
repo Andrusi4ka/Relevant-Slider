@@ -26,7 +26,7 @@ trait WP_Swiper_Render_Slide {
 	 * @return string '' if the slider shows none.
 	 */
 	public static function descriptions( $post_id, $slides, $settings ) {
-		if ( ! WP_Swiper_Settings::can_describe( $settings ) ) {
+		if ( ! WP_Swiper_Settings::can_describe( $settings ) || WP_Swiper_Settings::description_on_slide( $settings ) ) {
 			return '';
 		}
 		$items = '';
@@ -211,8 +211,9 @@ trait WP_Swiper_Render_Slide {
 	/**
 	 * The slide's caption: an outer block for position and background, an
 	 * inner one for typography, its lines paragraphs or headings
-	 * (caption_markup()), and its button under the text (button_markup()), on
-	 * its own without one. '' with neither, and as a background (can_caption()).
+	 * (caption_markup()); under it the description, if it goes on the slide
+	 * (slide_description()), and the button (button_markup()), each on its own
+	 * without the others. '' with none of them, and as a background (can_caption()).
 	 *
 	 * @param array $slide    Slide data.
 	 * @param array $settings Slider settings.
@@ -222,10 +223,13 @@ trait WP_Swiper_Render_Slide {
 		// Sanitized again: saved before, or posted by the preview.
 		$shown   = WP_Swiper_Settings::can_caption( $settings );
 		$caption = empty( $slide['caption'] ) || ! $shown ? '' : WP_Swiper_Settings::sanitize_caption( $slide['caption'] );
-		$button  = $shown ? WP_Swiper_Settings::button_markup( $slide, $settings, $caption ) : '';
+		$text    = $shown ? self::slide_description( $slide, $settings ) : '';
+		$button  = $shown ? WP_Swiper_Settings::button_markup( $slide, $settings, $caption . $text ) : '';
+		$more    = WP_Swiper_Settings::reveal_markup( $text . $button, $settings );
 		if ( '' === $caption ) {
 			// The button alone: no background behind it (button.css).
-			return '' === $button ? '' : '<div class="wp-swiper__caption wp-swiper__caption--bare">' . $button . '</div>';
+			$class = '' === $text ? 'wp-swiper__caption--bare' : 'wp-swiper__caption--described';
+			return '' === $more ? '' : '<div class="wp-swiper__caption ' . $class . ' wp-swiper__caption--alone">' . $more . '</div>';
 		}
 		// Its own font size (the Slide info window), per device.
 		$caption_size   = WP_Swiper_Settings::own_font_size_vars( isset( $slide['caption_size'] ) ? $slide['caption_size'] : '', 'wp-swiper-caption-size' );
@@ -237,10 +241,47 @@ trait WP_Swiper_Render_Slide {
 		if ( '' !== $caption_color ) {
 			$caption_size[] = '--wp-swiper-caption-color:' . $caption_color;
 		}
-		return '<div class="wp-swiper__caption' . ( $caption_weight ? ' wp-swiper__caption--weight' : '' ) . '"'
+		return '<div class="wp-swiper__caption' . ( $caption_weight ? ' wp-swiper__caption--weight' : '' ) . ( '' !== $text ? ' wp-swiper__caption--described' : '' ) . '"'
 			. ( $caption_size ? ' style="' . esc_attr( implode( ';', $caption_size ) ) . '"' : '' )
 			// Sanitized above (caption_tags()), a whitelisted tag around it.
-			. '><div class="wp-swiper__caption-text">' . WP_Swiper_Settings::caption_markup( $caption, $settings ) . '</div>' . $button . '</div>';
+			. '><div class="wp-swiper__caption-text">' . WP_Swiper_Settings::caption_markup( $caption, $settings ) . '</div>' . $more . '</div>';
+	}
+
+	/**
+	 * The slide's description on the slide itself (Placement), with its own
+	 * size, weight and color, else the Description page's, else the caption's
+	 * color (slider.css). '' without one, or where it is not on the slide.
+	 *
+	 * @param array $slide    Slide data.
+	 * @param array $settings Slider settings.
+	 * @return string
+	 */
+	private static function slide_description( $slide, $settings ) {
+		$text = empty( $slide['description'] ) || ! WP_Swiper_Settings::description_on_slide( $settings ) ? '' : WP_Swiper_Settings::sanitize_description( $slide['description'] );
+		if ( '' === $text ) {
+			return '';
+		}
+		// The slide's own, over those saved for the whole slider (until 2.8).
+		$size   = empty( $slide['description_size'] ) ? WP_Swiper_Settings::legacy_font_sizes( $settings, 'description' ) : $slide['description_size'];
+		$weight = empty( $slide['description_weight'] ) ? WP_Swiper_Settings::legacy_font_weights( $settings, 'description' ) : $slide['description_weight'];
+		$weight = WP_Swiper_Settings::font_weight_vars( $weight, 'wp-swiper-description-weight' );
+		$style  = array_merge( WP_Swiper_Settings::font_size_vars( $size, 'wp-swiper-description-size' ), $weight );
+		$color  = isset( $slide['description_color'] ) ? WP_Swiper_Settings::sanitize_slide_color( $slide['description_color'] ) : '';
+		if ( '' === $color && $settings['description_own_color'] ) {
+			$color = $settings['description_color'];
+		}
+		if ( '' !== $color ) {
+			$style[] = 'color:' . $color;
+		}
+		if ( WP_Swiper_Settings::legacy_description_align( $settings ) ) {
+			$style[] = 'text-align:' . WP_Swiper_Settings::legacy_description_align( $settings );
+		}
+		return sprintf(
+			'<div class="wp-swiper__description%1$s"%2$s>%3$s</div>',
+			$weight ? ' wp-swiper__description--weight' : '',
+			$style ? ' style="' . esc_attr( implode( ';', $style ) ) . '"' : '',
+			wpautop( $text ) // Sanitized above.
+		);
 	}
 
 	/**

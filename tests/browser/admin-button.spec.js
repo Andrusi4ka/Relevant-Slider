@@ -35,13 +35,16 @@ test( 'a button written in Slide info, styled on its page, shown and saved', asy
 	await expect( text ).toHaveValue( '#3e3e3e' );
 	await box.locator( '[data-value="rounded"]' ).click();
 	await page.selectOption( '#wp-swiper-button_size', 'small' );
+	await page.selectOption( '#wp-swiper-button_reveal', 'hover' );
 	await page.click( '.wp-swiper-preview__update' );
 	await expect( frame( page ).locator( '.wp-swiper__button--rounded.wp-swiper__button--small' ).first() ).toHaveText( 'Book now' );
+	await expect( frame( page ).locator( '.wp-swiper__reveal' ).first() ).toBeAttached();
 
 	await Promise.all( [ page.waitForNavigation(), page.click( '#publish' ) ] );
 	await page.waitForSelector( '#wp-swiper-settings' );
 	await expect( slide.locator( 'input[name="wp_swiper_slides[button_text][]"]' ) ).toHaveValue( 'Book now' );
 	await expect( slide.locator( 'input[name="wp_swiper_slides[link][]"]' ) ).toHaveValue( 'https://example.com/booking' );
 	await expect( page.locator( '#wp-swiper-button_shape' ) ).toHaveValue( 'rounded' );
+	await expect( page.locator( '#wp-swiper-button_reveal' ) ).toHaveValue( 'hover' );
 	expect( errors ).toEqual( [] );
 } );

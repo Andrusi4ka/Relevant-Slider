@@ -48,7 +48,7 @@ trait WP_Swiper_Settings_Button {
 	 *
 	 * @param array  $slide    Slide data.
 	 * @param array  $settings Slider settings.
-	 * @param string $caption  The slide's caption (sanitized): the button is
+	 * @param string $caption  The slide's texts over it (sanitized): the button is
 	 *                         aligned as its last line; '' for none.
 	 * @return string
 	 */
@@ -67,6 +67,29 @@ trait WP_Swiper_Settings_Button {
 			esc_attr( implode( ';', self::button_vars( $settings ) ) ),
 			esc_html( $button['text'] )
 		);
+	}
+
+	/**
+	 * Whether the button and the description on the slide show on hover only
+	 * (Button page): not on a Cube, whose turned face gets no hover.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return bool
+	 */
+	public static function is_reveal( $settings ) {
+		return 'hover' === $settings['button_reveal'] && 'cube' !== $settings['effect'];
+	}
+
+	/**
+	 * What comes under a caption, in the box that shows it on hover
+	 * (button.css), if it does.
+	 *
+	 * @param string $html     The description and the button; '' for none.
+	 * @param array  $settings Slider settings.
+	 * @return string
+	 */
+	public static function reveal_markup( $html, $settings ) {
+		return '' === $html || ! self::is_reveal( $settings ) ? $html : '<div class="wp-swiper__reveal"><div class="wp-swiper__reveal-inner">' . $html . '</div></div>';
 	}
 
 	/**

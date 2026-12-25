@@ -159,7 +159,9 @@ trait WP_Swiper_Admin_Settings {
 			// admin.js shows one of them (and greys the box): no slide has a
 			// description yet, or this slider shows none (can_describe()).
 			echo '<p class="description wp-swiper-section-note" data-note="empty" hidden>' . esc_html__( 'Add a description to a slide (“Edit”) to use these settings.', 'wp-swiper' ) . '</p>';
-			echo '<p class="description wp-swiper-section-note" data-note="unavailable" hidden>' . esc_html__( 'Descriptions are not shown with a vertical slider, Continuous scroll, the Collage effect or when the slider is used as a background.', 'wp-swiper' ) . '</p>';
+			echo '<p class="description wp-swiper-section-note" data-note="unavailable" hidden>' . esc_html__( 'Descriptions are not shown with Continuous scroll, Lanes, Drift, the Collage effect or when the slider is used as a background.', 'wp-swiper' ) . '</p>';
+			// Not greyed: Placement is here.
+			echo '<p class="description wp-swiper-section-note" data-note="vertical" hidden>' . esc_html__( 'A vertical slider shows descriptions only with Placement “On the slide”.', 'wp-swiper' ) . '</p>';
 		}
 		if ( 'video' === $page ) {
 			// The poster of each video slide, in a block (a grey card) of its own

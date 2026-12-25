@@ -15,8 +15,8 @@
   Своє посилання в кнопки спершу було, прибрано того ж дня на прохання
   користувача. Вигляд один на слайдер (сторінка Button): Style (Flat /
   Bordered / Link), Shape (Rectangle / Round / Rounded), Size, колір, колір
-  тексту й обидва при наведенні. Без іконок, позицій, стилю кожного слайда,
-  появи при наведенні.
+  тексту й обидва при наведенні. Без іконок, позицій і стилю кожного слайда.
+  (Появу при наведенні додано того ж дня, нижче.)
 - Розміри, радіуси й розміри шрифту — як у кнопки WoodMart (WPBakery);
   Large / Extra large лише від 1025px, нижче — Default. Шрифт, вага й
   великі літери — змінні теми (`--btn-*`), без неї — звичайні.
@@ -36,6 +36,41 @@
 - Код: `trait-wp-swiper-settings-button.php` (дані, розмітка),
   `trait-wp-swiper-render-button.php` (файли), `settings-fields/button.php`.
   Тести: `test-button.php`, `button.spec.js`, `admin-button.spec.js`.
+
+## Поява при наведенні (2026-12-25)
+
+- Рішення користувача: сторінка Button → **Show button and description**
+  (`button_reveal`): Always / On hover. На сторінці Button, бо частіше є
+  кнопка без тексту; діє й на опис на слайді (тоді сторінка не сіра й без
+  кнопок). Швидкість і вид анімації окремими полями не додавати.
+- Підпис видно завжди; опис і кнопка — у `.wp-swiper__reveal`
+  (`reveal_markup()`): висота 0fr → 1fr, fade, зсув знизу, 0,3 с. Без підпису
+  блок лише проявляється разом із фоном (`--alone`).
+- У CSS (`button.css`) правилом є лише схований стан, і лише в
+  `@media (hover: hover)`: на телефоні, у старих браузерах без `:has()` і при
+  фокусі з клавіатури все видно. Не переписувати на «показати при :hover».
+- Cube — завжди видно (`is_reveal()`): повернута грань не бачить курсора.
+- Тести: `reveal.spec.js`, `test-button.php`.
+
+## Опис на слайді (2026-12-25)
+
+- Рішення користувача: опис можна поставити на слайд, у порядку Caption →
+  Description → Button. Description → **Placement** (`description_place`):
+  Under the slider (за замовч., як було) / On the slide.
+- На слайді — у блоці підпису, на його фоні (`slide_description()`,
+  `.wp-swiper__description`, стилі в `slider.css`). Розмір, жирність і колір —
+  слайда; без кольору — колір підпису. Text transition і Gap ховаються.
+- Де: слайдери, і вертикальний (під слайдером він описів не має; тоді
+  сторінка не сіра, а з підказкою). Не Collage, Lanes, Drift, Continuous
+  scroll (фото замалі) і не фон; Art — завжди під ним
+  (`description_on_slide()`).
+- Сторінка Caption не сіра й без підписів, якщо описи на слайдах: фон і
+  колір блока — її.
+- Довгий текст може закрити фото на телефоні; окремого місця для телефона
+  немає, додати лише якщо справді знадобиться. На повернутому Cube
+  посилання в тексті не ловлять клік (браузер не бачить грань).
+- Тести: `test-description-place.php`, `description-place.spec.js`,
+  `admin-description-place.spec.js`.
 
 ## Стан
 
@@ -1516,7 +1551,7 @@
 
 **PHPUnit** — див. `tests/README.md`. Треба PHP 7.4+, Composer, WP-CLI і
 окрема база MySQL `wp_swiper_tests`, лише для тестів (тести стирають її
-таблиці). 605 тестів (2026-12-25), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
+таблиці). 611 тестів (2026-12-25), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
 `main` та на PR.
 
 Вдома (OSPanel): PHP у PATH немає, MySQL на `localhost` не слухає.
@@ -1543,9 +1578,10 @@ WP-CLI для тестів не потрібен: досить `WP_CORE_DIR` і 
 Адмінка (2026-11-05, рішення користувача — раніше лише сайт):
 `admin.spec.js`, `admin-preview.spec.js` (колонка прев'ю; розділено
 2026-11-10), `admin-hand.spec.js` (ручні правки в прев'ю),
-`admin-button.spec.js`, `admin-progress.spec.js`, `admin-video-frame.spec.js` і
+`admin-button.spec.js`, `admin-description-place.spec.js`,
+  `admin-progress.spec.js`, `admin-video-frame.spec.js` і
 `admin-slides.spec.js` (слайди, постери, точка фокуса, SVG shape, градієнт),
-разом 54 тести редактора (2026-12-25, лише desktop); спільні
+разом 55 тестів редактора (2026-12-25, лише desktop); спільні
 налаштування й помічники (`setup( test )`, `edit()`, `frame()`, `shown()`,
 `openPage()`) — `admin-kit.js` (не `*.spec.js`, сам не запускається).
 PHPUnit-тести прев'ю — `tests/test-admin-preview.php` (з `test-admin.php`). Вхід —

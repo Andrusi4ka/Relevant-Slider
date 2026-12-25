@@ -1296,7 +1296,7 @@
 		el.addEventListener( 'click', function ( e ) {
 			// Drags, slide links, and clicks the expand layout used to pick a slide
 			// do not open the lightbox.
-			if ( ! swiper.allowClick || e.defaultPrevented || e.target.closest( '.wp-swiper__link' ) ) {
+			if ( ! swiper.allowClick || e.defaultPrevented || e.target.closest( '.wp-swiper__link, .wp-swiper__description a' ) ) {
 				return;
 			}
 
@@ -1316,7 +1316,7 @@
 			var withThumbs = config.lightbox.thumbs && config.thumbs;
 			var small = withThumbs ? el.parentNode.querySelectorAll( '.wp-swiper__thumbs .wp-swiper__thumb-image' ) : [];
 
-			// "Descriptions in the lightbox": each slide's, from the block under the slider.
+			// "Descriptions in the lightbox": each slide's, from the block under the slider (or the slide).
 			var texts = {};
 			var box = config.lightbox.descriptions ? descriptionsBox( el ) : null;
 			if ( box ) {
@@ -1337,7 +1337,7 @@
 				seen[ real ] = true;
 				var thumb = small[ real ] && small[ real ].tagName === 'IMG' ? small[ real ].currentSrc || small[ real ].src : '';
 				var item = lightboxItem( node, real, thumb );
-				item.description = texts[ real ] || '';
+				item.description = texts[ real ] || ( config.lightbox.descriptions && node.querySelector( '.wp-swiper__description' ) || {} ).innerHTML || '';
 				items.push( item );
 			} );
 			items.sort( function ( a, b ) {

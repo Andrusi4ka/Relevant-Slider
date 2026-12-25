@@ -63,6 +63,20 @@ trait WP_Swiper_Settings_Effects {
 	}
 
 	/**
+	 * Whether each description is on its slide, between the caption and the
+	 * button (Placement): a slider's, a vertical one's too; not on the photos of
+	 * Continuous scroll, Collage, Lanes and Drift (too small for it), nor in
+	 * Art (always under it) or a background.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return bool
+	 */
+	public static function description_on_slide( $settings ) {
+		return 'slide' === $settings['description_place'] && ! WP_Swiper_Art::is_art( $settings )
+			&& self::can_describe( array( 'direction' => 'horizontal' ) + $settings );
+	}
+
+	/**
 	 * The settings as drawn: with Rounded corners off, no radius anywhere
 	 * on the slides (the lightbox has its own, lightbox_image_radius()); the
 	 * same for the thumbnails' (and so the lightbox's, which take theirs

@@ -100,12 +100,24 @@ return array(
 	),
 
 	// Slide descriptions: under the slider, the current slide's only (see
-	// can_describe() for the sliders that show them). The page is greyed
+	// can_describe() for the sliders that show them), or each on its slide
+	// (description_on_slide()). The page is greyed
 	// while no slide has one (admin.js).
 	// No Font size here either: each slide's description has its own.
 	// Nor a Font weight: each slide's description has its own.
 	// No Alignment field: each paragraph has its own (the editor's buttons);
 	// see legacy_description_align() for the sliders saved with one.
+	'description_place'      => array(
+		'section' => 'description',
+		'label'   => __( 'Placement', 'wp-swiper' ),
+		'type'    => 'select',
+		'default' => 'under',
+		'choices' => array(
+			'under' => __( 'Under the slider', 'wp-swiper' ),
+			'slide' => __( 'On the slide', 'wp-swiper' ),
+		),
+		'help'    => __( 'On the slide: under its caption, over its button, on the caption\'s background (Caption page). Best for a short text: a long one can cover the photo on a phone.', 'wp-swiper' ),
+	),
 	// How the text changes with the slide (see description_motion()).
 	'description_transition' => array(
 		'section' => 'description',
@@ -138,7 +150,7 @@ return array(
 		'label'   => __( 'Own text color', 'wp-swiper' ),
 		'type'    => 'checkbox',
 		'default' => false,
-		'help'    => __( 'Off: the colour of the page’s text.', 'wp-swiper' ),
+		'help'    => __( 'Off: the colour of the page’s text; on the slide, the caption’s.', 'wp-swiper' ),
 	),
 	'description_color'     => array(
 		'section' => 'description',

@@ -359,7 +359,7 @@ trait WP_Swiper_Art_Parts {
 		}
 		// Sanitized again: saved before, or posted by the preview.
 		$caption = empty( $slide['caption'] ) ? '' : WP_Swiper_Settings::sanitize_caption( $slide['caption'] );
-		$button  = WP_Swiper_Settings::button_markup( $slide, $settings, $caption );
+		$button  = WP_Swiper_Settings::reveal_markup( WP_Swiper_Settings::button_markup( $slide, $settings, $caption ), $settings );
 		if ( '' !== $caption ) {
 			// Outer block: the background over the photo; inner one: typography,
 			// its lines paragraphs or headings (caption_markup()).

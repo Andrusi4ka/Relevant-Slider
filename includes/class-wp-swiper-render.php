@@ -248,12 +248,13 @@ class WP_Swiper_Render {
 		// Slide descriptions, under the slider (frontend.js descriptions()).
 		$descriptions           = self::descriptions( $post_id, $slides, $settings );
 		$config['descriptions'] = '' !== $descriptions;
+		$described              = $config['descriptions'] || ( WP_Swiper_Settings::description_on_slide( $settings ) && array_filter( array_column( $slides, 'description' ) ) );
 		// Progress bars: the kind of label and each slide's own (slider.js pagination()).
 		$config['progress'] = $config['pagination'] ? self::progress_config( $settings, $slides ) : false;
 		// Its place on tablet or mobile, where not desktop's (slider.js paginationPlace()).
 		$config['paginationPlace'] = self::pagination_place_config( $settings );
 		if ( $config['lightbox'] ) {
-			$config['lightbox']['descriptions'] = $config['descriptions'] && $settings['description_lightbox'];
+			$config['lightbox']['descriptions'] = $described && $settings['description_lightbox'];
 			// Under the image (frontend.js fitLightboxText()): the text's width per
 			// device (% of the window), its limit (px) and its alignment.
 			$config['lightbox']['text'] = $config['lightbox']['descriptions'] && 'under' === $settings['description_lightbox_place'] ? array(

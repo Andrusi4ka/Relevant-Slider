@@ -111,7 +111,16 @@
 			// background (WP_Swiper_Settings::can_describe()); the page is greyed
 			// otherwise, and while no slide has one.
 			// Art: always under it (Direction does not apply).
-			var describable = s.effect === 'art' || s.effect === 'text-mask' || ( ! s.vertical && ! s.background && ! s.marquee && ! s.collage && ! s.lanes && ! s.drift );
+			var art = s.effect === 'art' || s.effect === 'text-mask';
+			// On the slide (description_on_slide()): a vertical slider's too.
+			var placeable = ! art && ! s.background && ! s.marquee && ! s.collage && ! s.lanes && ! s.drift;
+			var onSlide = placeable && $( '#wp-swiper-description_place' ).val() === 'slide';
+			var describable = art || onSlide || ( placeable && ! s.vertical );
+			var described = hasDescriptions();
+			shared.descriptionsOnSlides = onSlide && described;
+			field( 'description_place' ).toggle( placeable );
+			field( 'description_offset' ).toggle( ! onSlide );
+			field( 'description_transition' ).toggle( ! onSlide );
 			// Captions: none as a background either (WP_Swiper_Settings::can_caption());
 			// the Caption page is greyed then, as while no slide has one.
 			shared.captionsShown = ! s.background;
@@ -121,8 +130,7 @@
 			if ( shared.syncButtons ) {
 				shared.syncButtons();
 			}
-			var described = hasDescriptions();
-			shared.syncDescriptions( ! described ? 'empty' : ( describable ? '' : 'unavailable' ) );
+			shared.syncDescriptions( ! described ? 'empty' : ( describable ? '' : ( placeable ? 'vertical' : 'unavailable' ) ) );
 			field( 'description_lightbox' ).toggle( lightbox && describable && described );
 			// Where they go, and (under the image) how wide the text is.
 			var lightboxText = lightbox && describable && described && $( '#wp-swiper-description_lightbox' ).is( ':checked' );

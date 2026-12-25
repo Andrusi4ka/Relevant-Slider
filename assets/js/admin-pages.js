@@ -138,7 +138,8 @@
 		// shared.captionsShown: no value until one is set.
 
 		function syncCaptions() {
-			var why = ! slidesWith( 'caption' ) ? 'empty' : ( shared.captionsShown === false ? 'unavailable' : '' );
+			// Descriptions on the slides use its background and color too.
+			var why = ! slidesWith( 'caption' ) && ! shared.descriptionsOnSlides ? 'empty' : ( shared.captionsShown === false ? 'unavailable' : '' );
 			captionsLocked = !! why;
 			$captionBox.prop( 'disabled', captionsLocked ).find( '.wp-swiper-field' ).toggleClass( 'is-disabled', captionsLocked );
 			$captionBox.find( '.wp-swiper-section-note' ).each( function () {
@@ -166,7 +167,7 @@
 
 		function syncDescriptions( why ) {
 			var $box = $( 'fieldset[data-section="description"]' );
-			descriptionsLocked = !! why;
+			descriptionsLocked = !! why && why !== 'vertical';
 			$box.prop( 'disabled', descriptionsLocked ).find( '.wp-swiper-field' ).toggleClass( 'is-disabled', descriptionsLocked );
 			$box.find( '.wp-swiper-section-note' ).each( function () {
 				this.hidden = $( this ).data( 'note' ) !== why;
