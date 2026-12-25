@@ -34,6 +34,23 @@ class Test_Description_Place extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( 'color:#123456"', $this->html( array( 'description_own_color' => '1', 'description_color' => '#123456' ) ) );
 	}
 
+	public function test_captions_on_narrow_slides() {
+		$button = array( 'button_text' => 'Go', 'link' => 'https://example.com/go' );
+		$expand = array( 'expand_active' => '1', 'slides_per_view' => '4' );
+		$this->assertStringNotContainsString( 'wp-swiper--narrow-', $this->html( $expand, $button ) );
+		// The description and the button in a box that opens with the slide.
+		$html = $this->html( $expand + array( 'narrow_caption' => 'normal' ), $button );
+		$this->assertStringContainsString( ' wp-swiper--narrow-normal', $html );
+		$this->assertStringContainsString( '<div class="wp-swiper__reveal"><div class="wp-swiper__reveal-inner"><div class="wp-swiper__description">', $html );
+		$html = $this->html( $expand + array( 'narrow_caption' => 'vertical' ), $button );
+		$this->assertStringContainsString( ' wp-swiper--narrow-vertical', $html );
+		$this->assertStringNotContainsString( 'wp-swiper__reveal', $html );
+		// Only with a wider active slide.
+		$html = $this->html( array( 'narrow_caption' => 'normal' ), $button );
+		$this->assertStringNotContainsString( 'wp-swiper--narrow-', $html );
+		$this->assertStringNotContainsString( 'wp-swiper__reveal', $html );
+	}
+
 	public function test_where_it_goes() {
 		// A vertical slider has them this way only.
 		$this->assertStringContainsString( 'wp-swiper__description', $this->html( array( 'direction' => 'vertical' ) ) );

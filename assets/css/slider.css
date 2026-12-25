@@ -137,8 +137,91 @@
 	}
 }
 
-.wp-swiper--expand .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption {
+/* The narrow slides' captions: hidden, unless they show there too (Layout,
+   Caption on narrow slides); a block without a caption always is. */
+.wp-swiper--expand:not(.wp-swiper--narrow-normal, .wp-swiper--narrow-vertical) .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption,
+.wp-swiper--expand .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption--alone {
 	opacity: 0;
+}
+
+/* Shown as usual: the description and the button open with their slide. */
+.wp-swiper--narrow-normal .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__reveal {
+	grid-template-rows: 0fr;
+	opacity: 0;
+}
+
+.wp-swiper--narrow-normal .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption {
+	overflow-wrap: break-word;
+}
+
+/* Vertical: the caption alone, bottom to top along the slide's left edge, one
+   line cut with "…"; on a vertical slider's low slides level. Faded in as its slide narrows, and the
+   usual one as it widens (the text turns: no way between the two). */
+.wp-swiper--narrow-vertical .swiper-slide:not(.wp-swiper-slide-current) :is(.wp-swiper__description, .wp-swiper__button-row, .wp-swiper__reveal) {
+	display: none;
+}
+
+.wp-swiper--narrow-vertical .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption-text > * {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wp-swiper--expand.wp-swiper--narrow-vertical.wp-swiper--horizontal .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption {
+	top: auto;
+	right: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-end;
+	box-sizing: border-box;
+	max-height: 100%;
+	padding-right: 0;
+	padding-left: 10px;
+	container-type: inline-size;
+}
+
+/* No room for a line: a slide under 40px (less the 10px above). */
+@container (max-width: 29.9px) {
+	.wp-swiper--narrow-vertical.wp-swiper--horizontal .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption-text {
+		visibility: hidden;
+	}
+}
+
+.wp-swiper--expand.wp-swiper--narrow-vertical.wp-swiper--horizontal .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption-text {
+	display: flex;
+	flex-direction: column;
+	flex: 0 1 auto;
+	min-height: 0;
+	max-width: 100%;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+}
+
+.wp-swiper--expand.wp-swiper--narrow-vertical.wp-swiper--ready .wp-swiper__caption-text {
+	animation: wp-swiper-caption-wide 0.3s ease 0.2s backwards;
+}
+
+.wp-swiper--expand.wp-swiper--narrow-vertical.wp-swiper--ready .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption-text {
+	animation-name: wp-swiper-caption-narrow;
+}
+
+@keyframes wp-swiper-caption-wide {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes wp-swiper-caption-narrow {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-swiper--expand.wp-swiper--narrow-vertical.wp-swiper--ready .swiper-slide .wp-swiper__caption-text {
+		animation: none;
+	}
 }
 
 .wp-swiper--expand .wp-swiper__caption {

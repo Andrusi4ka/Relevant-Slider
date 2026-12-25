@@ -123,7 +123,7 @@ class Test_Button extends WP_Swiper_TestCase {
 	}
 
 	public function test_shown_on_hover() {
-		$reveal = '<div class="wp-swiper__reveal"><div class="wp-swiper__reveal-inner"><div class="wp-swiper__button-row">';
+		$reveal = '<div class="wp-swiper__reveal wp-swiper__reveal--hover"><div class="wp-swiper__reveal-inner"><div class="wp-swiper__button-row">';
 		$this->assertStringNotContainsString( 'wp-swiper__reveal', $this->html( $this->with_button() ) );
 		$this->assertStringContainsString( $reveal, $this->html( $this->with_button(), array( 'button_reveal' => 'hover' ) ) );
 		$this->assertStringContainsString( $reveal, $this->html( $this->with_button(), array( 'button_reveal' => 'hover', 'effect' => 'art', 'art_style' => 'ring' ) ) );

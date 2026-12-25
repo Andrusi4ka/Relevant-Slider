@@ -24,7 +24,7 @@ trait WP_Swiper_Render_Button {
 	}
 
 	/**
-	 * Whether a button shows, or a description that shows on hover.
+	 * Whether a button shows, or a description that opens and closes.
 	 *
 	 * @param array $slides   Slides.
 	 * @param array $settings Slider settings.
@@ -33,7 +33,7 @@ trait WP_Swiper_Render_Button {
 	private static function needs_button_css( $slides, $settings ) {
 		return WP_Swiper_Settings::can_caption( $settings ) && (
 			WP_Swiper_Settings::has_buttons( $slides )
-			|| ( WP_Swiper_Settings::is_reveal( $settings ) && WP_Swiper_Settings::description_on_slide( $settings ) && array_filter( array_column( $slides, 'description' ) ) )
+			|| ( WP_Swiper_Settings::has_reveal_box( $settings ) && WP_Swiper_Settings::description_on_slide( $settings ) && array_filter( array_column( $slides, 'description' ) ) )
 		);
 	}
 

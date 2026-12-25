@@ -304,7 +304,7 @@
 **PHPUnit** — `tests/README.md`. PHP 7.4+, Composer, окрема база MySQL
 `wp_swiper_tests` лише для тестів (тести стирають її таблиці), `WP_CORE_DIR` —
 копія ядра WordPress (можна скопіювати ядро сайту без `wp-content`,
-`wp-config.php` і `_backups`). 611 тестів (2026-12-25); CI ганяє їх на PHP
+`wp-config.php` і `_backups`). 612 тестів (2026-12-25); CI ганяє їх на PHP
 7.4 / 8.3 при push у `main` та на PR.
 
 - **Вдома** (OSPanel): PHP `C:/OSPanel/modules/PHP-8.3/PHP/php.exe` (і
@@ -333,7 +333,7 @@
 - Адмінка: `admin.spec.js`, `admin-preview.spec.js`, `admin-hand.spec.js`,
   `admin-button.spec.js`, `admin-description-place.spec.js`,
   `admin-progress.spec.js`, `admin-video-frame.spec.js`, `admin-slides.spec.js`
-  (лише desktop, 55 тестів), помічники — `admin-kit.js`. Вхід — `admin-login.php` (лише з 127.x),
+  (лише desktop, 56 тестів), помічники — `admin-kit.js`. Вхід — `admin-login.php` (лише з 127.x),
   тестовий адміністратор `wp-swiper-tests` створюється сам, одна сесія на
   всіх (`global-setup.js`). Кожен тест створює слайдер із `cases.php` і
   видаляє свій; `?cleanup=1` — залишки. Час очікування — лише в

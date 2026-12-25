@@ -81,7 +81,29 @@ trait WP_Swiper_Settings_Button {
 	}
 
 	/**
-	 * What comes under a caption, in the box that shows it on hover
+	 * The caption of the slides that are not current, with a wider active one:
+	 * hidden | normal | vertical (hidden: every other slider has none such).
+	 *
+	 * @param array $settings Slider settings.
+	 * @return string
+	 */
+	public static function narrow_caption( $settings ) {
+		return self::is_expand( $settings ) ? $settings['narrow_caption'] : 'hidden';
+	}
+
+	/**
+	 * Whether what comes under a caption opens and closes: on hover, or as
+	 * its slide becomes current, the caption showing on the others too.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return bool
+	 */
+	public static function has_reveal_box( $settings ) {
+		return self::is_reveal( $settings ) || 'normal' === self::narrow_caption( $settings );
+	}
+
+	/**
+	 * What comes under a caption, in the box that opens and closes
 	 * (button.css), if it does.
 	 *
 	 * @param string $html     The description and the button; '' for none.
@@ -89,7 +111,10 @@ trait WP_Swiper_Settings_Button {
 	 * @return string
 	 */
 	public static function reveal_markup( $html, $settings ) {
-		return '' === $html || ! self::is_reveal( $settings ) ? $html : '<div class="wp-swiper__reveal"><div class="wp-swiper__reveal-inner">' . $html . '</div></div>';
+		if ( '' === $html || ! self::has_reveal_box( $settings ) ) {
+			return $html;
+		}
+		return '<div class="wp-swiper__reveal' . ( self::is_reveal( $settings ) ? ' wp-swiper__reveal--hover' : '' ) . '"><div class="wp-swiper__reveal-inner">' . $html . '</div></div>';
 	}
 
 	/**

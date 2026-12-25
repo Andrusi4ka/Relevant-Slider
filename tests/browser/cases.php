@@ -45,6 +45,11 @@ return array(
 	'described-button' => array( 'settings' => $slider + array( 'effect' => 'fade', 'description_place' => 'slide' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
 	'described-vertical' => array( 'settings' => $slider + array( 'effect' => 'slide', 'direction' => 'vertical', 'description_place' => 'slide' ), 'descriptions' => true ),
 	'described-up'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'caption_orientation' => 'up', 'description_place' => 'slide' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
+	// Captions on the narrow slides of a wider active one (narrow-caption.spec.js, no snapshots).
+	'narrow-normal'    => array( 'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '3', 'space_between' => '12', 'narrow_caption' => 'normal', 'description_place' => 'slide' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
+	'narrow-vertical'  => array( 'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5', 'space_between' => '12', 'narrow_caption' => 'vertical', 'description_place' => 'slide' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
+	'narrow-solid'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5', 'narrow_caption' => 'vertical', 'caption_bg' => '1', 'caption_bg_style' => 'solid', 'caption_size' => '22' ), 'captions' => true ),
+	'narrow-rows'      => array( 'settings' => $slider + array( 'effect' => 'slide', 'direction' => 'vertical', 'expand_active' => '1', 'slides_per_view' => '4', 'narrow_caption' => 'vertical' ), 'captions' => true, 'buttons' => true ),
 	// Shown on hover (reveal.spec.js, no snapshots).
 	'reveal-slide'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'description_place' => 'slide', 'button_reveal' => 'hover' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
 	'reveal-alone'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'button_reveal' => 'hover' ), 'buttons' => true ),

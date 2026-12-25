@@ -99,6 +99,7 @@
 			s.expand = canExpand && $( '#wp-swiper-expand_active' ).is( ':checked' );
 			field( 'expand_active' ).toggle( canExpand );
 			field( 'active_width' ).toggle( s.expand );
+			field( 'narrow_caption' ).toggle( s.expand );
 			// Centring one slide that fills the slider changes nothing (the wider
 			// active slide and slides sized by their images do use it).
 			lockCentered( s.slide && ! s.autoWidth && ! s.expand && maxPerView() <= 1 );

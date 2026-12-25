@@ -105,7 +105,7 @@ return array(
 		),
 		'slides'      => array(
 			'title'  => __( 'Slides', 'wp-swiper' ),
-			'fields' => array( 'slides_per_view', 'slides_per_group', 'auto_width', 'centered_slides', 'expand_active', 'active_width', 'marquee', 'marquee_speed', 'marquee_direction', 'marquee_separator', 'marquee_separator_image', 'marquee_separator_size', 'marquee_separator_spin', 'marquee_separator_color' ),
+			'fields' => array( 'slides_per_view', 'slides_per_group', 'auto_width', 'centered_slides', 'expand_active', 'active_width', 'narrow_caption', 'marquee', 'marquee_speed', 'marquee_direction', 'marquee_separator', 'marquee_separator_image', 'marquee_separator_size', 'marquee_separator_spin', 'marquee_separator_color' ),
 		),
 		// Collage: a place with an image and text instead of a photo.
 		'collage_content' => array(

@@ -1,4 +1,5 @@
-// The descriptions' Placement in the editor (Description page).
+// Where a slide's texts show, in the editor: the descriptions' Placement
+// (Description page), the captions on narrow slides (Layout page).
 const { test, expect } = require( '@playwright/test' );
 const { setup, edit, openPage, frame } = require( './admin-kit.js' );
 
@@ -23,5 +24,18 @@ test( 'Placement: on the slide, its fields, the Caption page and a vertical slid
 	// Art: always under it.
 	await page.selectOption( '#wp-swiper-effect', 'art' );
 	await expect( page.locator( '[data-field="description_place"]' ) ).toBeHidden();
+	expect( errors ).toEqual( [] );
+} );
+
+test( 'Caption on narrow slides: with a wider active one only, and in the preview', async ( { page } ) => {
+	const errors = await edit( page, 'narrow-vertical' );
+	await openPage( page, 'layout' );
+	const row = page.locator( '[data-field="narrow_caption"]' );
+	await expect( row ).toBeVisible();
+	await page.selectOption( '#wp-swiper-narrow_caption', 'normal' );
+	await page.click( '.wp-swiper-preview__update' );
+	await expect( frame( page ).locator( '.wp-swiper--narrow-normal' ) ).toHaveCount( 1 );
+	await page.locator( '[data-field="expand_active"] input[type="checkbox"]' ).uncheck();
+	await expect( row ).toBeHidden();
 	expect( errors ).toEqual( [] );
 } );

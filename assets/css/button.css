@@ -201,26 +201,26 @@
 	outline-offset: -4px;
 }
 
-.wp-swiper__caption--alone:has(> .wp-swiper__reveal) {
+.wp-swiper__caption--alone:has(> .wp-swiper__reveal--hover) {
 	transition: opacity 0.3s ease;
 }
 
 @media (hover: hover) {
-	:is(.swiper-slide, .wp-swiper-art__piece):not(:hover, :has(:focus-visible)) .wp-swiper__reveal {
+	:is(.swiper-slide, .wp-swiper-art__piece):not(:hover, :has(:focus-visible)) .wp-swiper__reveal--hover {
 		grid-template-rows: 0fr;
 		opacity: 0;
 	}
 
-	:is(.swiper-slide, .wp-swiper-art__piece):not(:hover, :has(:focus-visible)) .wp-swiper__reveal-inner {
+	:is(.swiper-slide, .wp-swiper-art__piece):not(:hover, :has(:focus-visible)) .wp-swiper__reveal--hover > .wp-swiper__reveal-inner {
 		transform: translateY(16px);
 	}
 
 	/* Alone: in its place, only faded (its background with it). */
-	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone:has(> .wp-swiper__reveal) {
+	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone:has(> .wp-swiper__reveal--hover) {
 		opacity: 0;
 	}
 
-	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone > .wp-swiper__reveal {
+	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone > .wp-swiper__reveal--hover {
 		grid-template-rows: 1fr;
 	}
 }
@@ -229,7 +229,7 @@
 	.wp-swiper__button.wp-swiper__button,
 	.wp-swiper__reveal,
 	.wp-swiper__reveal-inner,
-	.wp-swiper__caption--alone:has(> .wp-swiper__reveal) {
+	.wp-swiper__caption--alone:has(> .wp-swiper__reveal--hover) {
 		transition: none;
 	}
 }

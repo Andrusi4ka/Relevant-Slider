@@ -152,6 +152,20 @@ return array(
 		'range'           => array( 5, 95 ),
 		'help'            => __( '% of the slider width (vertical sliders: of its height).', 'wp-swiper' ),
 	),
+	// What the slides that are not current show of their caption (narrow_caption()).
+	'narrow_caption'        => array(
+		'section' => 'layout',
+		'effects' => array( 'slide' ),
+		'label'   => __( 'Caption on narrow slides', 'wp-swiper' ),
+		'type'    => 'select',
+		'default' => 'hidden',
+		'choices' => array(
+			'hidden'   => __( 'Hidden', 'wp-swiper' ),
+			'normal'   => __( 'Default', 'wp-swiper' ),
+			'vertical' => __( 'Vertical, one line', 'wp-swiper' ),
+		),
+		'help'    => __( 'The slides beside the active one. Default: shown as on the active slide, best with wide enough slides or a small font (Caption page). Vertical: bottom to top, cut with “…” where it does not fit. The description and the button show on the active slide only.', 'wp-swiper' ),
+	),
 	// "Cover": the part of a cropped image kept in view, per device (a
 	// narrow phone screen often needs another one). Background and Collage
 	// crop too. See WP_Swiper_Render::point().

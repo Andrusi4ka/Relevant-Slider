@@ -37,6 +37,23 @@
   `trait-wp-swiper-render-button.php` (файли), `settings-fields/button.php`.
   Тести: `test-button.php`, `button.spec.js`, `admin-button.spec.js`.
 
+## Підпис на вузьких слайдах (2026-12-25)
+
+- Рішення користувача: з «Make the active slide wider» підпис неактивних
+  слайдів можна показувати (ефект як промобокс, слайди не завжди вузькі).
+  Layout → **Caption on narrow slides** (`narrow_caption`): Hidden (за
+  замовч., як було) / Default (`normal`: звичайний, не ховається) / Vertical, one line. Чи вміщається
+  звичайний, вирішує розміром шрифту користувач.
+- На вузьких — лише підпис; опис і кнопка — лише на активному. Звичайний: вони
+  у `.wp-swiper__reveal` (`has_reveal_box()`), який відкривається зі слайдом;
+  поява при наведенні — окремий `--hover` на тому ж блоці.
+- Вертикальний: знизу вгору біля лівого краю слайда (рішення користувача:
+  посередині губиться), задовгий — «…»; на слайді, вужчому за 40px,
+  схований; у вертикальному слайдері — горизонтальний, в один рядок.
+- Блок без підпису (`--alone`) на вузьких схований завжди.
+- Тести: `narrow-caption.spec.js`, `test-description-place.php`,
+  `admin-description-place.spec.js`.
+
 ## Поява при наведенні (2026-12-25)
 
 - Рішення користувача: сторінка Button → **Show button and description**
@@ -1551,7 +1568,7 @@
 
 **PHPUnit** — див. `tests/README.md`. Треба PHP 7.4+, Composer, WP-CLI і
 окрема база MySQL `wp_swiper_tests`, лише для тестів (тести стирають її
-таблиці). 611 тестів (2026-12-25), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
+таблиці). 612 тестів (2026-12-25), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
 `main` та на PR.
 
 Вдома (OSPanel): PHP у PATH немає, MySQL на `localhost` не слухає.
@@ -1581,7 +1598,7 @@ WP-CLI для тестів не потрібен: досить `WP_CORE_DIR` і 
 `admin-button.spec.js`, `admin-description-place.spec.js`,
   `admin-progress.spec.js`, `admin-video-frame.spec.js` і
 `admin-slides.spec.js` (слайди, постери, точка фокуса, SVG shape, градієнт),
-разом 55 тестів редактора (2026-12-25, лише desktop); спільні
+разом 56 тестів редактора (2026-12-25, лише desktop); спільні
 налаштування й помічники (`setup( test )`, `edit()`, `frame()`, `shown()`,
 `openPage()`) — `admin-kit.js` (не `*.spec.js`, сам не запускається).
 PHPUnit-тести прев'ю — `tests/test-admin-preview.php` (з `test-admin.php`). Вхід —

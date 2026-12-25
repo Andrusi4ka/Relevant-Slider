@@ -80,6 +80,8 @@ trait WP_Swiper_Render_Classes {
 			'wp-swiper--fit-' . $settings['image_fit'],
 			in_array( true, $percent, true ) ? 'wp-swiper--height-percent' : '',
 			WP_Swiper_Settings::is_expand( $settings ) ? 'wp-swiper--expand' : '',
+			// Captions on its narrow slides (slider.css); hidden: no class.
+			'hidden' !== WP_Swiper_Settings::narrow_caption( $settings ) ? 'wp-swiper--narrow-' . WP_Swiper_Settings::narrow_caption( $settings ) : '',
 			// Height "Auto": frontend.js sizes the slider to its parent block. On
 			// every device: from the start; on some: frontend.js sets the class
 			// on those (the CSS heights are "auto" there until it does).
