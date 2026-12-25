@@ -52,6 +52,32 @@ return array(
 		),
 		'help'    => __( 'Vertical text runs along the left edge of the image.', 'wp-swiper' ),
 	),
+	// Where the caption, the description on the slide and the button are, as
+	// one block (content_classes()): named as WoodMart's banner names them.
+	'content_align'         => array(
+		'section' => 'caption',
+		'label'   => __( 'Content horizontal alignment', 'wp-swiper' ),
+		'type'    => 'select',
+		'default' => 'full',
+		'choices' => array(
+			'full'   => __( 'Default (full width)', 'wp-swiper' ),
+			'left'   => __( 'Left', 'wp-swiper' ),
+			'center' => __( 'Center', 'wp-swiper' ),
+			'right'  => __( 'Right', 'wp-swiper' ),
+		),
+		'help'    => __( 'The caption, the description on the slide and the button together. Left, Center, Right: up to 60% of the slide, its full width on a phone. A paragraph aligned in the text editor keeps its own alignment.', 'wp-swiper' ),
+	),
+	'content_valign'        => array(
+		'section' => 'caption',
+		'label'   => __( 'Content vertical alignment', 'wp-swiper' ),
+		'type'    => 'select',
+		'default' => 'bottom',
+		'choices' => array(
+			'top'    => __( 'Top', 'wp-swiper' ),
+			'middle' => __( 'Middle', 'wp-swiper' ),
+			'bottom' => __( 'Bottom', 'wp-swiper' ),
+		),
+	),
 	'caption_bg'            => array(
 		'section' => 'caption',
 		'label'   => __( 'Background', 'wp-swiper' ),

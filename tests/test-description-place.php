@@ -62,4 +62,16 @@ class Test_Description_Place extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( 'wp-swiper-descriptions__item', $html );
 		$this->assertStringNotContainsString( 'wp-swiper__description', $html );
 	}
+
+	public function test_position_on_the_slide() {
+		$this->assertStringNotContainsString( 'wp-swiper--content', $this->html() );
+		$this->assertStringContainsString( ' wp-swiper--content wp-swiper--content-right"', $this->html( array( 'content_align' => 'right', 'navigation' => '' ) ) );
+		$place = array( 'content_align' => 'left', 'content_valign' => 'middle', 'navigation' => '1' );
+		$this->assertStringContainsString( ' wp-swiper--content wp-swiper--content-left wp-swiper--content-middle wp-swiper--content-arrows', $this->html( $place ) );
+		foreach ( array( array( 'caption_orientation' => 'up' ), array( 'marquee' => '1' ), array( 'effect' => 'collage' ), array( 'effect' => 'lanes' ), array( 'effect' => 'drift' ), array( 'effect' => 'art' ) ) as $settings ) {
+			$this->assertStringNotContainsString( 'wp-swiper--content-left', $this->html( $place + $settings ), wp_json_encode( $settings ) );
+		}
+		// The menu in the order they show in.
+		$this->assertStringContainsString( 'caption,description,button', implode( ',', array_keys( WP_Swiper_Settings::pages() ) ) );
+	}
 }

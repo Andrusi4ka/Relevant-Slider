@@ -119,6 +119,11 @@
 			var described = hasDescriptions();
 			shared.descriptionsOnSlides = onSlide && described;
 			field( 'description_place' ).toggle( placeable );
+			// The texts' and the button's place (content_classes()).
+			shared.contentPlaceable = placeable;
+			var movable = placeable && $( '#wp-swiper-caption_orientation' ).val() === 'horizontal';
+			field( 'content_align' ).toggle( movable );
+			field( 'content_valign' ).toggle( movable );
 			field( 'description_offset' ).toggle( ! onSlide );
 			field( 'description_transition' ).toggle( ! onSlide );
 			// Captions: none as a background either (WP_Swiper_Settings::can_caption());

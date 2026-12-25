@@ -138,8 +138,10 @@
 		// shared.captionsShown: no value until one is set.
 
 		function syncCaptions() {
-			// Descriptions on the slides use its background and color too.
-			var why = ! slidesWith( 'caption' ) && ! shared.descriptionsOnSlides ? 'empty' : ( shared.captionsShown === false ? 'unavailable' : '' );
+			// Descriptions on the slides use its background and color too, and
+			// a button alone its Position on the slide.
+			var used = slidesWith( 'caption' ) || shared.descriptionsOnSlides || ( shared.contentPlaceable && shared.anyButton && shared.anyButton() );
+			var why = ! used ? 'empty' : ( shared.captionsShown === false ? 'unavailable' : '' );
 			captionsLocked = !! why;
 			$captionBox.prop( 'disabled', captionsLocked ).find( '.wp-swiper-field' ).toggleClass( 'is-disabled', captionsLocked );
 			$captionBox.find( '.wp-swiper-section-note' ).each( function () {

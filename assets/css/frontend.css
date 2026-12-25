@@ -459,7 +459,7 @@
 	z-index: 2;
 	padding: 40px 24px 36px; /* bottom room for pagination bullets */
 	/* Caption background color at its opacity, fading to transparent. */
-	background: linear-gradient(to top, var(--wp-swiper-caption-bg-from, rgba(0, 0, 0, 0.65)), var(--wp-swiper-caption-bg-to, rgba(0, 0, 0, 0)));
+	background: linear-gradient(var(--wp-swiper-caption-bg-way, to top), var(--wp-swiper-caption-bg-from, rgba(0, 0, 0, 0.65)), var(--wp-swiper-caption-bg-to, rgba(0, 0, 0, 0)));
 	color: var(--wp-swiper-caption-color);
 	font-size: var(--wp-swiper-caption-size, 16px);
 	line-height: 1.4;

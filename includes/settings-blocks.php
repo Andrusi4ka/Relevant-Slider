@@ -166,6 +166,10 @@ return array(
 			'title'  => __( 'Text', 'wp-swiper' ),
 			'fields' => array( 'caption_size', 'caption_color', 'art_caption_middle', 'caption_orientation', 'caption_shadow' ),
 		),
+		'content_place'      => array(
+			'title'  => __( 'Position on the slide', 'wp-swiper' ),
+			'fields' => array( 'content_align', 'content_valign' ),
+		),
 		'caption_background' => array(
 			'title'  => __( 'Background', 'wp-swiper' ),
 			'fields' => array( 'caption_bg', 'caption_bg_style', 'caption_bg_color', 'caption_bg_gradient' ),

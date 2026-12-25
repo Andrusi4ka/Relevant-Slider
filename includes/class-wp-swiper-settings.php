@@ -201,10 +201,10 @@ class WP_Swiper_Settings {
 			// The Thumbnails effect's strip (its menu item shows for that effect only).
 			'thumbs'      => array( __( 'Thumbnails', 'wp-swiper' ), 'dashicons-images-alt2' ),
 			'caption'     => array( __( 'Caption', 'wp-swiper' ), 'dashicons-editor-textcolor' ),
-			// The slides' buttons, under their captions.
-			'button'      => array( __( 'Button', 'wp-swiper' ), 'dashicons-button' ),
-			// The slides' descriptions under the slider.
+			// The slides' descriptions, under the slider or on them.
 			'description' => array( __( 'Description', 'wp-swiper' ), 'dashicons-text-page' ),
+			// The slides' buttons, under both: the menu in the order they show in.
+			'button'      => array( __( 'Button', 'wp-swiper' ), 'dashicons-button' ),
 			// Video slides (its menu item shows while the slider has one).
 			'video'       => array( __( 'Video', 'wp-swiper' ), 'dashicons-video-alt3' ),
 			// The outer block's class and id.

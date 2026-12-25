@@ -50,7 +50,7 @@ trait WP_Swiper_Render_Classes {
 				$classes[] = 'wp-swiper--thumbs-' . ( 'desktop' === $device ? '' : $device . '-' ) . $position;
 			}
 		}
-		$classes = array_merge( $classes, self::pagination_classes( $settings ), self::sweep_classes( $settings ) );
+		$classes = array_merge( $classes, self::pagination_classes( $settings ), self::sweep_classes( $settings ), WP_Swiper_Settings::content_classes( $settings ) );
 		// The slider's own CSS class (Advanced) plus any set where it is placed.
 		$classes[] = WP_Swiper_Settings::sanitize_classes( $settings['css_class'] . ' ' . $extra_class );
 		// Lanes: rows or columns (lanes.css).

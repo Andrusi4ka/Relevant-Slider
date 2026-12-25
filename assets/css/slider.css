@@ -179,6 +179,13 @@
 	padding-right: 0;
 	padding-left: 10px;
 	container-type: inline-size;
+	/* Whatever the active one's Position on the slide. */
+	bottom: 0;
+	height: auto;
+	margin: 0;
+	text-align: start;
+	--wp-swiper-caption-bg-way: to top;
+	--wp-swiper-caption-bg-to: inherit;
 }
 
 /* No room for a line: a slide under 40px (less the 10px above). */
@@ -1229,4 +1236,99 @@
 
 .wp-swiper.wp-swiper--caption-up .wp-swiper__caption--described {
 	justify-content: flex-end;
+}
+
+/* Position on the slide (Caption page; content_classes()): the caption, the
+   description and the button as one block. Its band keeps the slide's width,
+   for its background; the room beside the text is its padding: 60% of the
+   slide for the text, all of it on a phone. */
+.wp-swiper.wp-swiper--content .wp-swiper__caption {
+	padding-right: max(24px, var(--wp-swiper-content-right, 0px), var(--wp-swiper-content-arrow, 0px));
+	padding-left: max(24px, var(--wp-swiper-content-left, 0px), var(--wp-swiper-content-arrow, 0px));
+}
+
+.wp-swiper--content-left .wp-swiper__caption {
+	text-align: left;
+}
+
+.wp-swiper--content-center .wp-swiper__caption {
+	text-align: center;
+}
+
+.wp-swiper--content-right .wp-swiper__caption {
+	text-align: right;
+}
+
+@media (min-width: 768px) {
+	.wp-swiper--content-left {
+		--wp-swiper-content-right: 40%;
+	}
+
+	.wp-swiper--content-center {
+		--wp-swiper-content-right: 20%;
+		--wp-swiper-content-left: 20%;
+	}
+
+	.wp-swiper--content-right {
+		--wp-swiper-content-left: 40%;
+	}
+
+	/* The narrow slides beside a wider active one: all of their width. */
+	.wp-swiper--content.wp-swiper--expand .swiper-slide:not(.wp-swiper-slide-current) {
+		--wp-swiper-content-right: 0px;
+		--wp-swiper-content-left: 0px;
+	}
+}
+
+/* In the middle, beside the arrows (10px from the edge, 27/44 of their height). */
+.wp-swiper--content-middle.wp-swiper--content-arrows.wp-swiper--horizontal {
+	--wp-swiper-content-arrow: min(14%, calc(var(--swiper-navigation-size) / 44 * 27 + 24px));
+}
+
+/* Top: the fading background from the top edge. */
+.wp-swiper.wp-swiper--content-top .wp-swiper__caption {
+	--wp-swiper-caption-bg-way: to bottom;
+
+	top: 0;
+	bottom: auto;
+	padding-top: 24px;
+	padding-bottom: 40px;
+	border-radius: 0;
+	border-top-left-radius: inherit;
+	border-top-right-radius: inherit;
+}
+
+/* Middle: the whole slide shaded evenly; a solid background stays a band. */
+.wp-swiper.wp-swiper--content-middle .wp-swiper__caption {
+	--wp-swiper-caption-bg-to: var(--wp-swiper-caption-bg-from, rgba(0, 0, 0, 0.65));
+
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding-top: 24px;
+	padding-bottom: 24px;
+	border-radius: inherit;
+}
+
+.wp-swiper.wp-swiper--content-middle.wp-swiper--caption-solid .wp-swiper__caption {
+	height: fit-content;
+	margin: auto 0;
+	border-radius: 0;
+}
+
+.wp-swiper.wp-swiper--content:is(.wp-swiper--content-top, .wp-swiper--content-middle).wp-swiper--caption-solid.wp-swiper--pag-inside .wp-swiper__caption,
+.wp-swiper.wp-swiper--content:is(.wp-swiper--content-top, .wp-swiper--content-middle).wp-swiper--caption-solid .wp-swiper__caption {
+	padding-top: 14px;
+	padding-bottom: 14px;
+}
+
+/* Under what is over the top of the slides: the pagination, a vertical
+   slider's arrow. */
+.wp-swiper.wp-swiper--content.wp-swiper--content-top.wp-swiper--pag-inside.wp-swiper--pag-top.wp-swiper--pag-top .wp-swiper__caption {
+	padding-top: 40px;
+}
+
+.wp-swiper.wp-swiper--content.wp-swiper--content-top.wp-swiper--content-arrows.wp-swiper--vertical.wp-swiper--vertical .wp-swiper__caption {
+	padding-top: calc(var(--swiper-navigation-size) / 44 * 27 + 24px);
 }

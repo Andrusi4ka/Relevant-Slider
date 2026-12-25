@@ -76,6 +76,27 @@
 - Cube — завжди видно (`is_reveal()`): повернута грань не бачить курсора.
 - Тести: `reveal.spec.js`, `test-button.php`.
 
+## Місце тексту на слайді (2026-12-25)
+
+- Рішення користувача: два випадаючі списки, як у банері WoodMart (не сітка
+  3×3): Caption → Position on the slide → **Content horizontal alignment**
+  (`content_align`: Default (full width) / Left / Center / Right) і **Content
+  vertical alignment** (`content_valign`: Top / Middle / Bottom). За замовч.
+  full + bottom — як було, без жодного класу (`content_classes()`).
+- Підпис, опис на слайді й кнопка — один блок, на весь слайдер одне місце.
+  Смуга `.wp-swiper__caption` лишається на ширину слайда (фон), місце збоку —
+  її padding: текст до 60% слайда, на телефоні — вся ширина. Вирівнювання
+  абзацу з редактора тексту сильніше.
+- Фон Gradient: Top — від верху, Middle — рівно на весь слайд; Solid у Middle —
+  смуга. У Middle текст обходить стрілки, у Top — пагінацію зверху й стрілку
+  вертикального слайдера.
+- Не для Collage, Lanes, Drift, Continuous scroll, Art, фону й вертикального
+  підпису (Text direction). Вертикальні підписи вузьких слайдів — де були.
+- Сторінка Caption не сіра й тоді, коли є лише кнопка: її місце — там.
+- Меню редактора: Caption → Description → Button, як на слайді.
+- Тести: `content-place.spec.js`, `admin-description-place.spec.js`,
+  `test-description-place.php`.
+
 ## Опис на слайді (2026-12-25)
 
 - Рішення користувача: опис можна поставити на слайд, у порядку Caption →
@@ -146,7 +167,7 @@
   бере радіус слайдера). Старі слайдери з радіусом > 0 — увімкнено
   (`merge_rounded()` у `get()`, і в `layouts`). Art має свій `art_radius`.
   Блоки (картки) і на Lightbox (Lightbox / Thumbnails / Descriptions),
-  Caption (Text / Background), Description (Text / Placement and transition),
+  Caption (Text / Position on the slide / Background), Description (Text / Placement and transition),
   Custom (HTML attributes); Video (Posters — картка в розмітці `render_settings_box()`, не поле схеми; Playback; Player).
   Lightbox: перемикач **Rounded corners** (`lightbox_border_rounded`), під ним
   Radius (px) (`lightbox_radius`, за замовч. 12). «As the slides» (порожньо =
@@ -1578,7 +1599,7 @@
 
 **PHPUnit** — див. `tests/README.md`. Треба PHP 7.4+, Composer, WP-CLI і
 окрема база MySQL `wp_swiper_tests`, лише для тестів (тести стирають її
-таблиці). 614 тестів (2026-12-25), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
+таблиці). 615 тестів (2026-12-25), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
 `main` та на PR.
 
 Вдома (OSPanel): PHP у PATH немає, MySQL на `localhost` не слухає.
@@ -1608,7 +1629,7 @@ WP-CLI для тестів не потрібен: досить `WP_CORE_DIR` і 
 `admin-button.spec.js`, `admin-description-place.spec.js`,
   `admin-progress.spec.js`, `admin-video-frame.spec.js` і
 `admin-slides.spec.js` (слайди, постери, точка фокуса, SVG shape, градієнт),
-разом 56 тестів редактора (2026-12-25, лише desktop); спільні
+разом 57 тестів редактора (2026-12-25, лише desktop); спільні
 налаштування й помічники (`setup( test )`, `edit()`, `frame()`, `shown()`,
 `openPage()`) — `admin-kit.js` (не `*.spec.js`, сам не запускається).
 PHPUnit-тести прев'ю — `tests/test-admin-preview.php` (з `test-admin.php`). Вхід —

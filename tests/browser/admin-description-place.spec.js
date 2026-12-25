@@ -39,3 +39,24 @@ test( 'Caption on narrow slides: with a wider active one only, and in the previe
 	await expect( row ).toBeHidden();
 	expect( errors ).toEqual( [] );
 } );
+
+test( 'Position on the slide: for a button alone too, and in the preview', async ( { page } ) => {
+	const errors = await edit( page, 'placed-right-bottom' );
+	// The menu in the order they show on a slide.
+	expect( ( await page.locator( '.wp-swiper-menu__item' ).evaluateAll( ( all ) => all.map( ( item ) => item.dataset.page ) ) ).join() ).toContain( 'caption,description,button' );
+	await openPage( page, 'caption' );
+	await expect( page.locator( '#wp-swiper-page-caption' ) ).toHaveJSProperty( 'disabled', false );
+	await expect( page.locator( '#wp-swiper-content_align' ) ).toHaveValue( 'right' );
+	await page.selectOption( '#wp-swiper-content_align', 'left' );
+	await page.selectOption( '#wp-swiper-content_valign', 'middle' );
+	await page.click( '.wp-swiper-preview__update' );
+	await expect( frame( page ).locator( '.wp-swiper--content-left.wp-swiper--content-middle' ) ).toHaveCount( 1 );
+	// Not with a vertical caption, nor on Drift's small photos.
+	await page.selectOption( '#wp-swiper-caption_orientation', 'up' );
+	await expect( page.locator( '[data-field="content_align"]' ) ).toBeHidden();
+	await page.selectOption( '#wp-swiper-caption_orientation', 'horizontal' );
+	await expect( page.locator( '[data-field="content_valign"]' ) ).toBeVisible();
+	await page.selectOption( '#wp-swiper-effect', 'drift' );
+	await expect( page.locator( '[data-field="content_valign"]' ) ).toBeHidden();
+	expect( errors ).toEqual( [] );
+} );

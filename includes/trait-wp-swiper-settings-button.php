@@ -87,6 +87,27 @@ trait WP_Swiper_Settings_Button {
 	}
 
 	/**
+	 * The classes that place the slide's texts and button (Caption page,
+	 * Position on the slide; slider.css); none where they are as ever, along
+	 * the bottom. Not on the small photos of Continuous scroll, Collage, Lanes
+	 * and Drift, in Art (a place of its own), nor with a vertical caption.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return string[]
+	 */
+	public static function content_classes( $settings ) {
+		$at = array_diff( array( $settings['content_align'], $settings['content_valign'] ), array( 'full', 'bottom' ) );
+		if ( ! $at || 'horizontal' !== $settings['caption_orientation'] || WP_Swiper_Art::is_art( $settings )
+			|| ! self::can_describe( array( 'direction' => 'horizontal' ) + $settings ) ) {
+			return array();
+		}
+		if ( $settings['navigation'] ) {
+			$at[] = 'arrows';
+		}
+		return array_merge( array( 'wp-swiper--content' ), preg_replace( '/^/', 'wp-swiper--content-', array_values( $at ) ) );
+	}
+
+	/**
 	 * Whether the button and the description on the slide show on hover only
 	 * (Button page): not on a Cube, whose turned face gets no hover.
 	 *

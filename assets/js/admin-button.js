@@ -26,6 +26,7 @@
 		shared.openButton = openButton;
 		shared.applyButton = applyButton;
 		shared.slideHasButton = slideHasButton;
+		shared.anyButton = anyButton;
 		shared.syncButtons = syncButtons;
 
 		var $box = $( 'fieldset[data-section="button"]' );
@@ -47,12 +48,16 @@
 			return ! $slide.hasClass( 'wp-swiper-slide--video' ) && $.trim( slideInput( $slide, 'button_text' ).val() ) !== '' && $.trim( slideInput( $slide, 'link' ).val() ) !== '';
 		}
 
+		function anyButton() {
+			return $list.children().filter( function () {
+				return slideHasButton( $( this ) );
+			} ).length > 0;
+		}
+
 		// The page: greyed like Caption's (admin-pages.js) while no slide has a
 		// button or the slider shows none, with the note that says which.
 		function syncButtons() {
-			var any = $list.children().filter( function () {
-				return slideHasButton( $( this ) );
-			} ).length > 0;
+			var any = anyButton();
 			var shown = shared.captionsShown !== false && $( '#wp-swiper-effect' ).val() !== 'text-mask';
 			// The descriptions on the slides show as set here too.
 			any = any || !! shared.descriptionsOnSlides;
@@ -96,5 +101,7 @@
 		} );
 
 		syncButtons();
+		// The Caption page ran before this part.
+		shared.syncCaptions();
 	};
 }( jQuery ) );
