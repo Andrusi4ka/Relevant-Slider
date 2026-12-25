@@ -53,6 +53,8 @@ class WP_Swiper_Admin {
 		'wp-swiper-admin-slides'         => 'admin-slides.js',
 		'wp-swiper-admin-slide-info'     => 'admin-slide-info.js',
 		'wp-swiper-admin-colors'         => 'admin-colors.js',
+		'wp-swiper-admin-pickr'          => 'admin-pickr.js',
+		'wp-swiper-admin-gradient'       => 'admin-gradient.js',
 		'wp-swiper-admin-locks'          => 'admin-locks.js',
 		'wp-swiper-admin-fields-content' => 'admin-fields-content.js',
 		'wp-swiper-admin-modes'          => 'admin-modes.js',
