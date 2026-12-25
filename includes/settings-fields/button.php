@@ -1,0 +1,87 @@
+<?php
+/**
+ * Settings schema, part: Button, one look for every slide's button (its
+ * text and the link it opens are the slide's, the Slide info window). Read inside
+ * WP_Swiper_Settings::fields() (through settings-fields.php), so `self::` is
+ * that class.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+return array(
+
+	// Styles, shapes and sizes as the WoodMart theme's button (WPBakery).
+	'button_style'            => array(
+		'section' => 'button',
+		'label'   => __( 'Button style', 'wp-swiper' ),
+		'type'    => 'select',
+		'tiles'   => 'button-style',
+		'default' => 'flat',
+		'choices' => array(
+			'flat'     => __( 'Flat', 'wp-swiper' ),
+			'bordered' => __( 'Bordered', 'wp-swiper' ),
+			'link'     => __( 'Link button', 'wp-swiper' ),
+		),
+	),
+	// Not for the Link style: it has no box (admin-button.js hides it).
+	'button_shape'            => array(
+		'section' => 'button',
+		'label'   => __( 'Button shape', 'wp-swiper' ),
+		'type'    => 'select',
+		'tiles'   => 'button-shape',
+		'default' => 'rectangle',
+		'choices' => array(
+			'rectangle' => __( 'Rectangle', 'wp-swiper' ),
+			'round'     => __( 'Round', 'wp-swiper' ),
+			'rounded'   => __( 'Rounded', 'wp-swiper' ),
+		),
+	),
+	'button_size'             => array(
+		'section' => 'button',
+		'label'   => __( 'Button size', 'wp-swiper' ),
+		'type'    => 'select',
+		'default' => 'default',
+		'choices' => array(
+			'extra-small' => __( 'Extra small', 'wp-swiper' ),
+			'small'       => __( 'Small', 'wp-swiper' ),
+			'default'     => __( 'Default', 'wp-swiper' ),
+			'large'       => __( 'Large', 'wp-swiper' ),
+			'extra-large' => __( 'Extra large', 'wp-swiper' ),
+		),
+		'help'    => __( 'Large and Extra large are for desktop: on tablet and mobile the button is the Default size.', 'wp-swiper' ),
+	),
+	'button_color'            => array(
+		'section' => 'button',
+		'group'   => 'button_color',
+		'label'   => __( 'Color', 'wp-swiper' ),
+		'type'    => 'alpha_color',
+		'default' => '#f3f3f3',
+		'help'    => __( 'Flat: the background. Bordered: the border. Link button: the line under the text.', 'wp-swiper' ),
+	),
+	'button_color_hover'      => array(
+		'section' => 'button',
+		'group'   => 'button_color',
+		'label'   => __( 'Color on hover', 'wp-swiper' ),
+		'type'    => 'alpha_color',
+		'default' => '#e0e0e0',
+		'help'    => __( 'Bordered: fills the button.', 'wp-swiper' ),
+	),
+	// A new Style sets these two to what reads well with it, unless they were
+	// changed (admin-button.js).
+	'button_text_color'       => array(
+		'section' => 'button',
+		'group'   => 'button_text_color',
+		'label'   => __( 'Text color', 'wp-swiper' ),
+		'type'    => 'color',
+		'default' => '#3e3e3e',
+	),
+	'button_text_color_hover' => array(
+		'section' => 'button',
+		'group'   => 'button_text_color',
+		'label'   => __( 'Text color on hover', 'wp-swiper' ),
+		'type'    => 'color',
+		'default' => '#3e3e3e',
+	),
+);

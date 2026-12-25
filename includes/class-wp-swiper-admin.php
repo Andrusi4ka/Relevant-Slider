@@ -67,6 +67,7 @@ class WP_Swiper_Admin {
 		'wp-swiper-admin-fields'         => 'admin-fields.js',
 		'wp-swiper-admin-responsive'     => 'admin-responsive.js',
 		'wp-swiper-admin-pages'          => 'admin-pages.js',
+		'wp-swiper-admin-button'         => 'admin-button.js',
 		'wp-swiper-admin-devices'        => 'admin-devices.js',
 		'wp-swiper-admin-box'            => 'admin-box.js',
 		'wp-swiper-admin-frame-size'     => 'admin-frame-size.js',

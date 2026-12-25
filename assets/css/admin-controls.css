@@ -129,6 +129,13 @@
 	min-width: 0;
 }
 
+/* The button's colors: at rest and on hover in halves. */
+.wp-swiper-field-group[data-group="button_color"] > .wp-swiper-field,
+.wp-swiper-field-group[data-group="button_text_color"] > .wp-swiper-field {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
 /* Content in a place / in a window: Font size and Padding in halves, their
    inputs as wide as the half and level even where a label takes two lines. */
 .wp-swiper-field-group[data-group="collage_content_text"],

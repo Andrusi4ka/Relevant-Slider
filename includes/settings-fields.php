@@ -24,4 +24,5 @@ return array_merge(
 	require __DIR__ . '/settings-fields/layout-effects.php',
 	require __DIR__ . '/settings-fields/layout-thumbs.php',
 	require __DIR__ . '/settings-fields/content.php',
+	require __DIR__ . '/settings-fields/button.php',
 );

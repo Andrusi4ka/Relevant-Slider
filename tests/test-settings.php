@@ -80,7 +80,7 @@ class Test_WP_Swiper_Settings extends WP_Swiper_TestCase {
 	public function test_every_field_is_valid() {
 		$pages = WP_Swiper_Settings::pages();
 		foreach ( WP_Swiper_Settings::fields() as $key => $field ) {
-			$this->assertContains( $field['section'], array( 'advanced', 'layout', 'caption', 'description' ), $key );
+			$this->assertContains( $field['section'], array( 'advanced', 'layout', 'caption', 'button', 'description' ), $key );
 			if ( isset( $field['panel'] ) ) {
 				$this->assertArrayHasKey( $field['panel'], $pages, "$key: unknown page" );
 			}

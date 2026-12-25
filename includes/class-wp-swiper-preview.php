@@ -280,8 +280,10 @@ class WP_Swiper_Preview {
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex, nofollow">
+	<?php // A slide's link or button opens beside the editor, not in the frame. ?>
+	<base target="_blank">
 	<title><?php echo esc_html( $post->post_title ); ?></title>
-	<?php wp_print_styles( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-thumbs', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art', 'wp-swiper-preview-dev', 'wp-swiper-preview-art' ) ); ?>
+	<?php wp_print_styles( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-thumbs', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art', 'wp-swiper-button', 'wp-swiper-preview-dev', 'wp-swiper-preview-art' ) ); ?>
 	<?php self::frame_css(); ?>
 	<?php // The editor's choice (admin.js, the same site's storage), before the page is drawn: no white flash on an update. ?>
 	<script>try { if ( window.localStorage.getItem( 'wpSwiperDark' ) === '1' ) { document.documentElement.classList.add( 'wp-swiper-preview-dark' ); } } catch ( e ) {}</script>

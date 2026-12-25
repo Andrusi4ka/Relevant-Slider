@@ -14,6 +14,7 @@ require_once __DIR__ . '/trait-wp-swiper-settings-sanitize.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-sanitize-collage.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-sanitize-text.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-text.php';
+require_once __DIR__ . '/trait-wp-swiper-settings-button.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-media.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-box.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-effects.php';
@@ -29,6 +30,7 @@ class WP_Swiper_Settings {
 	use WP_Swiper_Settings_Sanitize_Collage;
 	use WP_Swiper_Settings_Sanitize_Text;
 	use WP_Swiper_Settings_Text;
+	use WP_Swiper_Settings_Button;
 	use WP_Swiper_Settings_Media;
 	use WP_Swiper_Settings_Box;
 	use WP_Swiper_Settings_Effects;
@@ -187,7 +189,7 @@ class WP_Swiper_Settings {
 	/**
 	 * Pages of the settings menu, in its order. Advanced's own fields are
 	 * always in view beside the menu; a page shows the fields of its section
-	 * (Layout, Caption) or those of Advanced given its name as `panel`.
+	 * (Layout, Caption, Button) or those of Advanced given its name as `panel`.
 	 *
 	 * @return array page => [ title, dashicon ].
 	 */
@@ -199,6 +201,8 @@ class WP_Swiper_Settings {
 			// The Thumbnails effect's strip (its menu item shows for that effect only).
 			'thumbs'      => array( __( 'Thumbnails', 'wp-swiper' ), 'dashicons-images-alt2' ),
 			'caption'     => array( __( 'Caption', 'wp-swiper' ), 'dashicons-editor-textcolor' ),
+			// The slides' buttons, under their captions.
+			'button'      => array( __( 'Button', 'wp-swiper' ), 'dashicons-button' ),
 			// The slides' descriptions under the slider.
 			'description' => array( __( 'Description', 'wp-swiper' ), 'dashicons-text-page' ),
 			// Video slides (its menu item shows while the slider has one).

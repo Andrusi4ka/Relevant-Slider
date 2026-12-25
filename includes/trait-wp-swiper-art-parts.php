@@ -309,6 +309,17 @@ trait WP_Swiper_Art_Parts {
 	}
 
 	/**
+	 * A caption with its button in the middle of the piece's shape, where the
+	 * text alone sits otherwise (button.css).
+	 *
+	 * @param string $html The text and the button, or the button alone.
+	 * @return string
+	 */
+	private static function caption_box( $html ) {
+		return '<div class="wp-swiper-art__caption-box">' . $html . '</div>';
+	}
+
+	/**
 	 * One photo in the pool (art.js copies it into its piece), linked when
 	 * its slide has a link, with its caption (art.js sets where in the
 	 * piece's shape the text sits).
@@ -348,6 +359,7 @@ trait WP_Swiper_Art_Parts {
 		}
 		// Sanitized again: saved before, or posted by the preview.
 		$caption = empty( $slide['caption'] ) ? '' : WP_Swiper_Settings::sanitize_caption( $slide['caption'] );
+		$button  = WP_Swiper_Settings::button_markup( $slide, $settings, $caption );
 		if ( '' !== $caption ) {
 			// Outer block: the background over the photo; inner one: typography,
 			// its lines paragraphs or headings (caption_markup()).
@@ -361,7 +373,11 @@ trait WP_Swiper_Art_Parts {
 			if ( '' !== $color ) {
 				$size[] = '--wp-swiper-caption-color:' . $color;
 			}
-			$caption = sprintf( '<div class="wp-swiper-art__caption%3$s"%2$s><div class="wp-swiper-art__caption-text">%1$s</div></div>', WP_Swiper_Settings::caption_markup( $caption, $settings ), $size ? ' style="' . esc_attr( implode( ';', $size ) ) . '"' : '', $weight ? ' wp-swiper-art__caption--weight' : '' );
+			$text    = '<div class="wp-swiper-art__caption-text">' . WP_Swiper_Settings::caption_markup( $caption, $settings ) . '</div>';
+			$caption = sprintf( '<div class="wp-swiper-art__caption%3$s"%2$s>%1$s</div>', '' === $button ? $text : self::caption_box( $text . $button ), $size ? ' style="' . esc_attr( implode( ';', $size ) ) . '"' : '', $weight ? ' wp-swiper-art__caption--weight' : '' );
+		} elseif ( '' !== $button ) {
+			// The button alone: no background behind it (button.css).
+			$caption = '<div class="wp-swiper-art__caption wp-swiper-art__caption--bare">' . self::caption_box( $button ) . '</div>';
 		}
 		printf(
 			'<div class="wp-swiper-art__photo" data-real="%d"%s>%s%s</div>',

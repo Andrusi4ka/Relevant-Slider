@@ -14,9 +14,9 @@ trait WP_Swiper_Settings_Media {
 	/**
 	 * Saved slides: list of [ 'id' => int, 'caption' => string, 'link' => string,
 	 * 'new_tab' => bool, 'poster' => int, 'embed' => string, 'description' =>
-	 * string, 'label' => string, 'label_color' => string ] (slides saved before "new tab", video slides,
-	 * descriptions or labels existed have no new_tab / poster / embed /
-	 * description / label key). A
+	 * string, 'label' => string, 'label_color' => string, 'button_text' => string ] (slides saved before "new tab", video slides,
+	 * descriptions, labels or buttons existed have no new_tab / poster / embed /
+	 * description / label / button_text key). A
 	 * description: HTML (see description_tags()); a caption too (see
 	 * caption_tags()), plain text when saved before it had an editor. "id": an image, or a video (its "poster": the image shown
 	 * before it plays; 0 = none); or "embed": a YouTube / Vimeo link (id 0).

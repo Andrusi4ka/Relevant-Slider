@@ -105,5 +105,5 @@ return array(
 		),
 	),
 	// Under the effect's points, for every effect.
-	'all'     => __( 'Every effect: lightbox, captions, descriptions and links per slide; settings per device (desktop, tablet, mobile); placed with a shortcode or the WPBakery element.', 'wp-swiper' ),
+	'all'     => __( 'Every effect: lightbox, captions, descriptions, buttons and links per slide; settings per device (desktop, tablet, mobile); placed with a shortcode or the WPBakery element.', 'wp-swiper' ),
 );

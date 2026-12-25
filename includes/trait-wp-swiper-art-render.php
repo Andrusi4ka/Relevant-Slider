@@ -33,6 +33,7 @@ trait WP_Swiper_Art_Render {
 
 		self::enqueue_files( $settings );
 		list( $settings, $slides ) = self::art_in_use( $settings, $slides );
+		WP_Swiper_Render::enqueue_buttons( $slides, $settings );
 
 		$art = self::context( $settings );
 		// SVG shape: no file yet (or no shapes in it), nothing to show.
@@ -120,8 +121,9 @@ trait WP_Swiper_Art_Render {
 			$settings['lightbox'] = false;
 			$slides               = array_map(
 				function ( $slide ) {
-					$slide['caption'] = '';
-					$slide['link']    = '';
+					$slide['caption']     = '';
+					$slide['link']        = '';
+					$slide['button_text'] = '';
 					return $slide;
 				},
 				$slides
@@ -146,7 +148,8 @@ trait WP_Swiper_Art_Render {
 			}
 			$slides = array_map(
 				function ( $slide ) {
-					$slide['caption'] = '';
+					$slide['caption']     = '';
+					$slide['button_text'] = '';
 					return $slide;
 				},
 				$slides

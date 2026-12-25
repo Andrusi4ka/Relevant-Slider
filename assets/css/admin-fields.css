@@ -148,6 +148,18 @@
 	color: var(--wp-swiper-accent);
 }
 
+/* The Button page's: samples of a button, three wide ones in a row. */
+[data-field="button_style"] .wp-swiper-tiles,
+[data-field="button_shape"] .wp-swiper-tiles {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	max-width: 480px;
+}
+
+[data-field="button_style"] .wp-swiper-tiles__tile,
+[data-field="button_shape"] .wp-swiper-tiles__tile {
+	aspect-ratio: 5 / 2;
+}
+
 .wp-swiper-tiles__tile.is-inherited {
 	border-style: dashed;
 	border-color: var(--wp-swiper-accent);

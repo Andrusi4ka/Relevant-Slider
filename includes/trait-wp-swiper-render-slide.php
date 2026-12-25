@@ -211,7 +211,8 @@ trait WP_Swiper_Render_Slide {
 	/**
 	 * The slide's caption: an outer block for position and background, an
 	 * inner one for typography, its lines paragraphs or headings
-	 * (caption_markup()). '' without one, and as a background (can_caption()).
+	 * (caption_markup()), and its button under the text (button_markup()), on
+	 * its own without one. '' with neither, and as a background (can_caption()).
 	 *
 	 * @param array $slide    Slide data.
 	 * @param array $settings Slider settings.
@@ -219,9 +220,12 @@ trait WP_Swiper_Render_Slide {
 	 */
 	private static function slide_caption( $slide, $settings ) {
 		// Sanitized again: saved before, or posted by the preview.
-		$caption = empty( $slide['caption'] ) || ! WP_Swiper_Settings::can_caption( $settings ) ? '' : WP_Swiper_Settings::sanitize_caption( $slide['caption'] );
+		$shown   = WP_Swiper_Settings::can_caption( $settings );
+		$caption = empty( $slide['caption'] ) || ! $shown ? '' : WP_Swiper_Settings::sanitize_caption( $slide['caption'] );
+		$button  = $shown ? WP_Swiper_Settings::button_markup( $slide, $settings, $caption ) : '';
 		if ( '' === $caption ) {
-			return '';
+			// The button alone: no background behind it (button.css).
+			return '' === $button ? '' : '<div class="wp-swiper__caption wp-swiper__caption--bare">' . $button . '</div>';
 		}
 		// Its own font size (the Slide info window), per device.
 		$caption_size   = WP_Swiper_Settings::own_font_size_vars( isset( $slide['caption_size'] ) ? $slide['caption_size'] : '', 'wp-swiper-caption-size' );
@@ -236,7 +240,7 @@ trait WP_Swiper_Render_Slide {
 		return '<div class="wp-swiper__caption' . ( $caption_weight ? ' wp-swiper__caption--weight' : '' ) . '"'
 			. ( $caption_size ? ' style="' . esc_attr( implode( ';', $caption_size ) ) . '"' : '' )
 			// Sanitized above (caption_tags()), a whitelisted tag around it.
-			. '><div class="wp-swiper__caption-text">' . WP_Swiper_Settings::caption_markup( $caption, $settings ) . '</div></div>';
+			. '><div class="wp-swiper__caption-text">' . WP_Swiper_Settings::caption_markup( $caption, $settings ) . '</div>' . $button . '</div>';
 	}
 
 	/**

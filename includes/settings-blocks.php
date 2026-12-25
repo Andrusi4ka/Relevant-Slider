@@ -171,6 +171,16 @@ return array(
 			'fields' => array( 'caption_bg', 'caption_bg_style', 'caption_bg_color', 'caption_bg_gradient' ),
 		),
 	),
+	'button'      => array(
+		'button_look'   => array(
+			'title'  => __( 'Style', 'wp-swiper' ),
+			'fields' => array( 'button_style', 'button_shape', 'button_size' ),
+		),
+		'button_colors' => array(
+			'title'  => __( 'Colors', 'wp-swiper' ),
+			'fields' => array( 'button_color', 'button_color_hover', 'button_text_color', 'button_text_color_hover' ),
+		),
+	),
 	'description' => array(
 		'description_text'  => array(
 			'title'  => __( 'Text', 'wp-swiper' ),

@@ -54,6 +54,7 @@
 				caption: hasText( slideInput( $slide, 'caption' ).val() ),
 				description: hasText( slideInput( $slide, 'description' ).val() ),
 				label: $.trim( slideInput( $slide, 'label' ).val() ) !== '',
+				button: shared.slideHasButton( $slide ),
 				link: ! $slide.hasClass( 'wp-swiper-slide--video' ) && $.trim( slideInput( $slide, 'link' ).val() ) !== ''
 			};
 			$slide.find( '.wp-swiper-slide__mark' ).each( function () {
@@ -76,6 +77,7 @@
 				showColor( prop, slideInput( $slide, prop ).val() );
 			} );
 			$( '#wp-swiper-label-input' ).val( slideInput( $slide, 'label' ).val() );
+			shared.openButton( $slide );
 			$( '#wp-swiper-link-input' ).val( slideInput( $slide, 'link' ).val() );
 			$( '#wp-swiper-new-tab-input' ).prop( 'checked', slideInput( $slide, 'new_tab' ).val() === '1' );
 			// A video slide has no link (a click on it is the player's).
@@ -201,6 +203,7 @@
 					slideInput( shared.$editing, prop ).val( readColor( prop ) );
 				} );
 				slideInput( shared.$editing, 'label' ).val( $.trim( $( '#wp-swiper-label-input' ).val() ) );
+				shared.applyButton( shared.$editing );
 				if ( ! shared.$editing.hasClass( 'wp-swiper-slide--video' ) ) {
 					slideInput( shared.$editing, 'link' ).val( $.trim( $( '#wp-swiper-link-input' ).val() ) );
 					slideInput( shared.$editing, 'new_tab' ).val( $( '#wp-swiper-new-tab-input' ).is( ':checked' ) ? '1' : '0' );
@@ -241,8 +244,8 @@
 		$modal.on( 'click', '.wp-swiper-modal__cancel, .wp-swiper-modal__close', function () {
 			closeSlide( false );
 		} );
-		// Enter in the link or label field applies, as in a form.
-		$( '#wp-swiper-link-input, #wp-swiper-label-input' ).on( 'keydown', function ( e ) {
+		// Enter in the link, label or button field applies, as in a form.
+		$( '#wp-swiper-link-input, #wp-swiper-label-input, #wp-swiper-button-text-input' ).on( 'keydown', function ( e ) {
 			if ( e.key === 'Enter' ) {
 				e.preventDefault();
 				closeSlide( true );

@@ -1,0 +1,175 @@
+/* WP Swiper: the slides' buttons, in a caption's block under its text (the
+   Button page; WP_Swiper_Settings::button_markup()), for sliders and Art.
+   Loaded only where a slide has one. Shapes and sizes as WoodMart's buttons,
+   its Theme Settings' typography for them too where there is that theme. */
+.wp-swiper__button-row {
+	position: relative;
+	line-height: 1.2;
+}
+
+.wp-swiper__caption-text + .wp-swiper__button-row,
+.wp-swiper-art__caption-text + .wp-swiper__button-row {
+	margin-top: 12px;
+}
+
+/* The class twice: over a theme's rules for links. */
+.wp-swiper__button.wp-swiper__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	max-width: 100%;
+	min-height: 42px;
+	padding: 5px 20px;
+	border: 0 solid var(--wp-swiper-button-color);
+	border-radius: 0;
+	background: var(--wp-swiper-button-color);
+	color: var(--wp-swiper-button-text);
+	font-family: var(--btn-font-family, inherit);
+	font-size: 13px;
+	font-style: normal;
+	font-weight: var(--btn-font-weight, 600);
+	line-height: 1.2;
+	letter-spacing: normal;
+	text-align: center;
+	text-decoration: none;
+	text-shadow: none;
+	text-transform: var(--btn-transform, uppercase);
+	overflow-wrap: anywhere;
+	cursor: pointer;
+	/* The caption's block lets clicks through to the photo. */
+	pointer-events: auto;
+	transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.wp-swiper__button.wp-swiper__button:is(:hover, :focus-visible) {
+	border-color: var(--wp-swiper-button-color-hover);
+	background: var(--wp-swiper-button-color-hover);
+	color: var(--wp-swiper-button-text-hover);
+}
+
+.wp-swiper__button.wp-swiper__button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Shapes. */
+.wp-swiper__button.wp-swiper__button--round {
+	border-radius: 35px;
+}
+
+.wp-swiper__button.wp-swiper__button--rounded {
+	border-radius: 5px;
+}
+
+/* Sizes (Large and Extra large: desktop only, as the theme's). */
+.wp-swiper__button.wp-swiper__button--extra-small {
+	min-height: 28px;
+	padding: 5px 10px;
+	font-size: 11px;
+}
+
+.wp-swiper__button.wp-swiper__button--small {
+	min-height: 36px;
+	padding: 5px 14px;
+	font-size: 12px;
+}
+
+@media (min-width: 1025px) {
+	.wp-swiper__button.wp-swiper__button--large {
+		min-height: 48px;
+		padding: 5px 28px;
+		font-size: 14px;
+	}
+
+	.wp-swiper__button.wp-swiper__button--extra-large {
+		min-height: 56px;
+		padding: 5px 40px;
+		font-size: 16px;
+	}
+}
+
+/* Styles. */
+.wp-swiper__button.wp-swiper__button--bordered {
+	border-width: 2px;
+}
+
+.wp-swiper__button.wp-swiper__button--bordered:not(:hover, :focus-visible) {
+	background: transparent;
+}
+
+.wp-swiper__button.wp-swiper__button--link {
+	min-height: 0;
+	padding: 0;
+	border-bottom-width: 2px;
+	background: transparent;
+}
+
+/* No caption: the button alone, no background behind it. */
+.wp-swiper .wp-swiper__caption.wp-swiper__caption--bare.wp-swiper__caption--bare,
+.wp-swiper-art .wp-swiper-art__caption.wp-swiper-art__caption--bare {
+	background: none;
+}
+
+/* Vertical captions and a turned collage's: rows of their own, one under the other. */
+.wp-swiper--caption-down .wp-swiper__caption,
+.wp-swiper--caption-up .wp-swiper__caption,
+.wp-swiper .wp-swiper-collage--turned .wp-swiper__caption {
+	flex-direction: column;
+}
+
+.wp-swiper.wp-swiper--caption-down .wp-swiper__caption {
+	justify-content: flex-start;
+}
+
+.wp-swiper.wp-swiper--caption-up .wp-swiper__caption {
+	align-items: flex-start;
+	justify-content: flex-end;
+}
+
+.wp-swiper .wp-swiper-collage--turned .wp-swiper__button-row {
+	max-width: var(--wp-swiper-collage-cw, 100%);
+}
+
+/* Art: the text and the button together where the text alone sits (art.css). */
+.wp-swiper-art__caption-box {
+	position: absolute;
+	top: var(--wp-swiper-art-cy, 50%);
+	left: var(--wp-swiper-art-cx, 50%);
+	box-sizing: border-box;
+	width: max-content;
+	max-width: var(--wp-swiper-art-cw, 80%);
+	text-align: center;
+	transform: translate(-50%, -50%);
+}
+
+.wp-swiper-art .wp-swiper-art__caption .wp-swiper-art__caption-box .wp-swiper-art__caption-text {
+	position: static;
+	width: auto;
+	max-width: none;
+	transform: none;
+}
+
+/* Slides stacked behind the current one, or whose caption does not show:
+   their buttons take no click. */
+:is(.swiper-fade, .swiper-cube, .swiper-flip, .swiper-creative, .swiper-cards) .swiper-slide:not(.swiper-slide-active) .wp-swiper__button.wp-swiper__button,
+.wp-swiper .wp-swiper-slide--outside .wp-swiper__button.wp-swiper__button {
+	pointer-events: none;
+}
+
+/* Hidden with their captions: no keyboard focus either. */
+.wp-swiper--expand .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__button-row,
+.wp-swiper--carousel .swiper-slide:not(.swiper-slide-active) .wp-swiper__button-row {
+	visibility: hidden;
+}
+
+.wp-swiper--expand .wp-swiper__button-row,
+.wp-swiper--carousel .wp-swiper__button-row {
+	transition: visibility var(--wp-swiper-speed, 600ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-swiper__button.wp-swiper__button {
+		transition: none;
+	}
+}

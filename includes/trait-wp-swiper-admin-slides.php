@@ -24,7 +24,7 @@ trait WP_Swiper_Admin_Slides {
 		$shown  = count( $slides );
 		?>
 		<?php // Only useful once there are slides; admin.js toggles it with the list. ?>
-		<p class="description wp-swiper-hint"<?php echo $shown ? '' : ' hidden'; ?>><?php esc_html_e( 'Drag slides to reorder. “Edit”: a slide’s caption, description and link, all optional; a video slide has no link, its poster image is set on the Video page of the settings.', 'wp-swiper' ); ?></p>
+		<p class="description wp-swiper-hint"<?php echo $shown ? '' : ' hidden'; ?>><?php esc_html_e( 'Drag slides to reorder. “Edit”: a slide’s caption, description, link and button, all optional; a video slide has no link or button, its poster image is set on the Video page of the settings.', 'wp-swiper' ); ?></p>
 
 		<?php
 		// A slider saved with a font size of its own (until 2.8): admin.js moves
@@ -215,13 +215,16 @@ trait WP_Swiper_Admin_Slides {
 			<input type="hidden" name="wp_swiper_slides[label_color][]" value="<?php echo esc_attr( isset( $slide['label_color'] ) ? WP_Swiper_Settings::sanitize_slide_color( $slide['label_color'] ) : '' ); ?>">
 			<input type="hidden" name="wp_swiper_slides[link][]" value="<?php echo esc_attr( $link ); ?>">
 			<input type="hidden" name="wp_swiper_slides[new_tab][]" value="<?php echo empty( $slide['new_tab'] ) ? '0' : '1'; ?>">
-			<?php // Opens the slide's info window (caption, description, link). ?>
+			<?php // Its button's text, under the caption (it leads to the slide's link). ?>
+			<input type="hidden" name="wp_swiper_slides[button_text][]" value="<?php echo esc_attr( isset( $slide['button_text'] ) ? WP_Swiper_Settings::sanitize_label( $slide['button_text'] ) : '' ); ?>">
+			<?php // Opens the slide's info window (caption, description, label, link, button). ?>
 			<button type="button" class="button button-small wp-swiper-slide__edit"><?php esc_html_e( 'Edit', 'wp-swiper' ); ?></button>
 			<?php // What the slide has (admin.js shows them as it changes; a video's link is not used). ?>
 			<span class="wp-swiper-slide__marks">
 				<span class="wp-swiper-slide__mark" data-mark="caption"<?php echo '' !== $caption ? '' : ' hidden'; ?>><?php esc_html_e( 'Caption', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark" data-mark="description"<?php echo '' !== $description ? '' : ' hidden'; ?>><?php esc_html_e( 'Description', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark" data-mark="label"<?php echo ! empty( $slide['label'] ) ? '' : ' hidden'; ?>><?php esc_html_e( 'Label', 'wp-swiper' ); ?></span>
+				<span class="wp-swiper-slide__mark" data-mark="button"<?php echo WP_Swiper_Settings::slide_button( $slide ) ? '' : ' hidden'; ?>><?php esc_html_e( 'Button', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark" data-mark="link"<?php echo '' !== $link && ! $video ? '' : ' hidden'; ?>><?php esc_html_e( 'Link', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark wp-swiper-slide__mark--position" data-mark="position"<?php echo '' !== $position ? '' : ' hidden'; ?>><?php esc_html_e( 'Position', 'wp-swiper' ); ?></span>
 			</span>
@@ -306,7 +309,7 @@ trait WP_Swiper_Admin_Slides {
 	 * A slide's texts sent, sanitized: caption and description (and its Label), their own
 	 * font sizes per device ("20,16,"), weights ("700") and colors ("#rrggbb",
 	 * "rgba(r,g,b,a)"); '' for none (the plugin's, the tag's or the page's,
-	 * the Caption / Description page's).
+	 * the Caption / Description page's). And its button.
 	 *
 	 * @param callable $value The slide's value of a field (posted_slides()).
 	 * @return array
@@ -323,6 +326,7 @@ trait WP_Swiper_Admin_Slides {
 			'description_color'  => null !== $value( 'description_color' ) ? WP_Swiper_Settings::sanitize_slide_color( $value( 'description_color' ) ) : '',
 			'label'              => null !== $value( 'label' ) ? WP_Swiper_Settings::sanitize_label( $value( 'label' ) ) : '',
 			'label_color'        => null !== $value( 'label_color' ) ? WP_Swiper_Settings::sanitize_slide_color( $value( 'label_color' ) ) : '',
+			'button_text'        => null !== $value( 'button_text' ) ? WP_Swiper_Settings::sanitize_label( $value( 'button_text' ) ) : '',
 		);
 	}
 }

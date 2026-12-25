@@ -1,0 +1,4 @@
+<svg width="120" height="48" viewBox="0 0 120 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 8h100v32H10zM12 10v28h96V10z" fill-rule="evenodd"/>
+<text x="60" y="28" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">BORDERED</text>
+</svg>

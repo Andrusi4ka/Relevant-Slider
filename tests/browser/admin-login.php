@@ -110,7 +110,10 @@ foreach ( $wp_swiper_ids as $wp_swiper_index => $wp_swiper_id ) {
 		'description_weight' => '',
 		'caption_color'      => '',
 		'description_color'  => '',
-		'link'               => '',
+		// Where a button leads (the photo too).
+		'link'               => ! empty( $wp_swiper_case['buttons'] ) ? '#button-' . ( $wp_swiper_index + 1 ) : '',
+		// A button on each but the second where the case asks for one.
+		'button_text'        => ! empty( $wp_swiper_case['buttons'] ) && 1 !== $wp_swiper_index ? 'Button ' . ( $wp_swiper_index + 1 ) : '',
 		'new_tab'            => false,
 		'poster'             => 0,
 		'position'           => '',

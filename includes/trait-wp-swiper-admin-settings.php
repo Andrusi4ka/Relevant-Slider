@@ -150,6 +150,11 @@ trait WP_Swiper_Admin_Settings {
 			echo '<p class="description wp-swiper-section-note" data-note="empty" hidden>' . esc_html__( 'Add a caption to a slide to use these settings.', 'wp-swiper' ) . '</p>';
 			echo '<p class="description wp-swiper-section-note" data-note="unavailable" hidden>' . esc_html__( 'Captions are not shown when the slider is used as a background.', 'wp-swiper' ) . '</p>';
 		}
+		if ( 'button' === $page ) {
+			// admin-button.js shows one of them (and greys the box).
+			echo '<p class="description wp-swiper-section-note" data-note="empty" hidden>' . esc_html__( 'Give a slide a link and a button text (“Edit”: Link, Button) to use these settings.', 'wp-swiper' ) . '</p>';
+			echo '<p class="description wp-swiper-section-note" data-note="unavailable" hidden>' . esc_html__( 'Buttons are not shown with Text mask or when the slider is used as a background.', 'wp-swiper' ) . '</p>';
+		}
 		if ( 'description' === $page ) {
 			// admin.js shows one of them (and greys the box): no slide has a
 			// description yet, or this slider shows none (can_describe()).

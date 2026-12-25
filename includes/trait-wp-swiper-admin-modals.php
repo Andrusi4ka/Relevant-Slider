@@ -1,6 +1,6 @@
 <?php
 /**
- * The Slides box's windows: a slide's info (caption, description, link) and
+ * The Slides box's windows: a slide's info (caption, description, label, link, button) and
  * its image's position. Used by WP_Swiper_Admin, so `self::` is that class.
  */
 
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait WP_Swiper_Admin_Modals {
 
 	/**
-	 * A slide's caption, description and link: one window for all slides,
+	 * A slide's caption, description, label, link and button: one window for all slides,
 	 * a tab each (admin.js fills it from the slide and starts its editors
 	 * as their tabs show, removes them on closing, so the slides stay plain
 	 * fields that can be dragged). Its fields have no name: what is applied
@@ -36,13 +36,14 @@ trait WP_Swiper_Admin_Modals {
 					<button type="button" class="wp-swiper-modal__close" aria-label="<?php esc_attr_e( 'Close', 'wp-swiper' ); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>
 				</div>
 				<?php
-				// Its three parts, one tab each (admin.js switches them; Caption on
+				// Its parts, one tab each (admin.js switches them; Caption on
 				// opening). A dot on a tab: that part has something in it.
 				$tabs = array(
 					'caption'     => __( 'Caption', 'wp-swiper' ),
 					'description' => __( 'Description', 'wp-swiper' ),
 					'label'       => __( 'Label', 'wp-swiper' ),
 					'link'        => __( 'Link', 'wp-swiper' ),
+					'button'      => __( 'Button', 'wp-swiper' ),
 				);
 				?>
 				<div class="wp-swiper-modal__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Slide info', 'wp-swiper' ); ?>">
@@ -63,7 +64,7 @@ trait WP_Swiper_Admin_Modals {
 	}
 
 	/**
-	 * The slide window's tabs: caption, description, label, link.
+	 * The slide window's tabs: caption, description, label, link, button.
 	 */
 	private static function slide_modal_body() {
 		?>
@@ -107,7 +108,23 @@ trait WP_Swiper_Admin_Modals {
 							<?php esc_html_e( 'Open in a new tab', 'wp-swiper' ); ?>
 						</label>
 					</div>
+					<?php self::button_panel(); ?>
 				</div>
+		<?php
+	}
+
+	/**
+	 * The slide window's Button tab: its text (it leads to the slide's link,
+	 * so not for video slides either).
+	 */
+	private static function button_panel() {
+		?>
+					<div class="wp-swiper-modal__section wp-swiper-modal__button" id="wp-swiper-modal-panel-button" role="tabpanel" data-tab="button" aria-labelledby="wp-swiper-modal-tab-button" hidden>
+						<h3 class="wp-swiper-modal__label screen-reader-text"><?php esc_html_e( 'Button', 'wp-swiper' ); ?></h3>
+						<p class="description"><?php esc_html_e( 'Under the caption, or in its place without one. It opens the slide\'s link (the Link tab) and shows once the slide has one; its look is set on the Button page of the settings.', 'wp-swiper' ); ?></p>
+						<label class="wp-swiper-modal__button-field" for="wp-swiper-button-text-input"><?php esc_html_e( 'Button text', 'wp-swiper' ); ?></label>
+						<input type="text" id="wp-swiper-button-text-input" class="large-text" maxlength="<?php echo (int) WP_Swiper_Settings::LABEL_MAX; ?>">
+					</div>
 		<?php
 	}
 

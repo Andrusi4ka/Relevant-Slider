@@ -118,6 +118,9 @@
 			if ( shared.$captionBox ) {
 				shared.syncCaptions();
 			}
+			if ( shared.syncButtons ) {
+				shared.syncButtons();
+			}
 			var described = hasDescriptions();
 			shared.syncDescriptions( ! described ? 'empty' : ( describable ? '' : 'unavailable' ) );
 			field( 'description_lightbox' ).toggle( lightbox && describable && described );

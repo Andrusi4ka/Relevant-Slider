@@ -8,6 +8,35 @@
 Нове рішення користувача пиши спершу сюди (у свій розділ), а в `CLAUDE.md` —
 один рядок, якщо це заборона чи пастка, яку треба пам'ятати завжди.
 
+## Кнопка в слайді (2026-12-25)
+
+- Рішення користувача: просто. У слайда — лише `button_text` (Slide info →
+  Button); веде за посиланням слайда (вкладка Link, разом із new tab).
+  Своє посилання в кнопки спершу було, прибрано того ж дня на прохання
+  користувача. Вигляд один на слайдер (сторінка Button): Style (Flat /
+  Bordered / Link), Shape (Rectangle / Round / Rounded), Size, колір, колір
+  тексту й обидва при наведенні. Без іконок, позицій, стилю кожного слайда,
+  появи при наведенні.
+- Розміри, радіуси й розміри шрифту — як у кнопки WoodMart (WPBakery);
+  Large / Extra large лише від 1025px, нижче — Default. Шрифт, вага й
+  великі літери — змінні теми (`--btn-*`), без неї — звичайні.
+- Показується лише з текстом і посиланням (`slide_button()`). Стоїть у блоці
+  підпису під текстом, вирівняна як його останній абзац; без підпису — той
+  самий блок без фону (`--bare`). В Art текст і кнопка — в одному
+  `.wp-swiper-art__caption-box` посередині форми. Немає у фоні й Text mask.
+- Фото відкриває те саме посилання, і лайтбоксу в такому слайдері немає (як
+  з будь-яким Link). На відео кнопки немає, бо немає посилання.
+- `button.css` — лише там, де є кнопка (`enqueue_buttons()`), усі ефекти в
+  одному файлі. Свого JS на сайті немає: на повернутому кубі клік ловить
+  `cubeLinks()` (та сама адреса).
+- Нова Style міняє кольори тексту на читабельні над фото, якщо їх не
+  чіпали (`TEXT` в `admin-button.js`).
+- Рамка прев'ю має `<base target="_blank">`: посилання й кнопки слайдів
+  відкриваються поруч, а не замість прев'ю.
+- Код: `trait-wp-swiper-settings-button.php` (дані, розмітка),
+  `trait-wp-swiper-render-button.php` (файли), `settings-fields/button.php`.
+  Тести: `test-button.php`, `button.spec.js`, `admin-button.spec.js`.
+
 ## Стан
 
 - Останній реліз — у `CLAUDE.md` («Стан»); що в якому релізі — changelog у
@@ -1236,7 +1265,7 @@
     (`collage_manual` не ставиться): Shuffle працює і чистить їх (нова
     черга — нові розрізи), Reset прибирає. Тест — `admin-hand.spec.js`
     «Random mosaic: saved, the cuts the preview shows are kept».
-- Вікно Slide info — вкладки Caption / Description / Link (Link немає для
+- Вікно Slide info — вкладки Caption / Description / Label / Link / Button (Link і Button немає для
   відео-слайда), при відкритті завжди Caption, крапка на вкладці = там щось
   є; висота вікна стала (за Description). Редактор опису стартує при
   першому показі його вкладки (TinyMCE, запущений у прихованому блоці,
@@ -1310,6 +1339,7 @@
     `admin-layouts.js` — Layout кожного ефекту;
   - `admin-responsive.js` — поле зі значенням на пристрій, іконки Style;
     `admin-pages.js` — меню, картка ефекту, редактори, Caption і Description;
+    `admin-button.js` — вкладка й сторінка Button;
     `admin-devices.js` — `setDevice()`, `shareDevice()`; `admin-box.js` —
     блоки кутів і сторін;
   - `admin-frame-size.js` (поворот, свій розмір екрана), `admin-frame.js`
@@ -1486,7 +1516,7 @@
 
 **PHPUnit** — див. `tests/README.md`. Треба PHP 7.4+, Composer, WP-CLI і
 окрема база MySQL `wp_swiper_tests`, лише для тестів (тести стирають її
-таблиці). 595 тестів (2026-12-25), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
+таблиці). 605 тестів (2026-12-25), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
 `main` та на PR.
 
 Вдома (OSPanel): PHP у PATH немає, MySQL на `localhost` не слухає.
@@ -1513,9 +1543,9 @@ WP-CLI для тестів не потрібен: досить `WP_CORE_DIR` і 
 Адмінка (2026-11-05, рішення користувача — раніше лише сайт):
 `admin.spec.js`, `admin-preview.spec.js` (колонка прев'ю; розділено
 2026-11-10), `admin-hand.spec.js` (ручні правки в прев'ю),
-`admin-progress.spec.js`, `admin-video-frame.spec.js` і
+`admin-button.spec.js`, `admin-progress.spec.js`, `admin-video-frame.spec.js` і
 `admin-slides.spec.js` (слайди, постери, точка фокуса, SVG shape, градієнт),
-разом 53 тести редактора (2026-12-25, лише desktop); спільні
+разом 54 тести редактора (2026-12-25, лише desktop); спільні
 налаштування й помічники (`setup( test )`, `edit()`, `frame()`, `shown()`,
 `openPage()`) — `admin-kit.js` (не `*.spec.js`, сам не запускається).
 PHPUnit-тести прев'ю — `tests/test-admin-preview.php` (з `test-admin.php`). Вхід —

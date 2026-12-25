@@ -55,11 +55,14 @@ foreach ( $wp_swiper_ids as $wp_swiper_index => $wp_swiper_id ) {
 		'description_weight' => '',
 		'caption_color'      => '',
 		'description_color'  => '',
-		'link'               => '',
+		// Where a button leads (the photo too).
+		'link'               => ! empty( $wp_swiper_case['buttons'] ) ? '#button-' . ( $wp_swiper_index + 1 ) : '',
 		// A label on each but the second (Progress bars' number in its place).
 		'label'              => $wp_swiper_case['labels'] && 1 !== $wp_swiper_index ? 'Label ' . ( $wp_swiper_index + 1 ) : '',
 		// And the third its own color.
 		'label_color'        => $wp_swiper_case['labels'] && 2 === $wp_swiper_index ? '#ff0000' : '',
+		// A button on each but the second where the case asks for one.
+		'button_text'        => ! empty( $wp_swiper_case['buttons'] ) && 1 !== $wp_swiper_index ? 'Button ' . ( $wp_swiper_index + 1 ) : '',
 		'new_tab'            => false,
 		'poster'             => 0,
 		'position'           => '',

@@ -40,6 +40,19 @@ return array(
 		'settings' => $slider + array( 'effect' => 'slide' ),
 		'captions' => true,
 	),
+	// The slides' buttons (button.spec.js, no snapshots).
+	'button-slide'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'lightbox' => '1', 'button_shape' => 'round' ), 'captions' => true, 'buttons' => true ),
+	'button-alone'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'button_style' => 'bordered', 'button_size' => 'large', 'button_text_color' => '#ffffff' ), 'buttons' => true ),
+	'button-vertical'  => array( 'settings' => $slider + array( 'effect' => 'slide', 'caption_orientation' => 'up', 'button_style' => 'link', 'button_text_color' => '#ffffff' ), 'captions' => true, 'buttons' => true ),
+	'button-fade'      => array( 'settings' => $slider + array( 'effect' => 'fade', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
+	'button-cube'      => array( 'settings' => $slider + array( 'effect' => 'cube', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
+	'button-cards'     => array( 'settings' => $slider + array( 'effect' => 'cards', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
+	'button-expand'    => array( 'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
+	'button-collage'   => array( 'settings' => array( 'effect' => 'collage', 'collage_layout' => 'grid', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
+	'button-turned'    => array( 'settings' => array( 'effect' => 'collage', 'collage_layout' => 'grid', 'collage_rotate' => '20', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
+	'button-lanes'     => array( 'settings' => array( 'effect' => 'lanes', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
+	'button-drift'     => array( 'settings' => array( 'effect' => 'drift', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
+	'button-art'       => array( 'settings' => array( 'effect' => 'art', 'art_style' => 'ring', 'lightbox' => '1' ), 'captions' => true, 'buttons' => true ),
 	'expand'           => array( 'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5' ) ),
 	// Its loop, another number of slides on a phone (expand.spec.js, no snapshots).
 	'expand-loop'      => array(

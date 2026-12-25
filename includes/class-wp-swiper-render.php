@@ -8,6 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/trait-wp-swiper-render-assets.php';
+require_once __DIR__ . '/trait-wp-swiper-render-button.php';
 require_once __DIR__ . '/trait-wp-swiper-render-config.php';
 require_once __DIR__ . '/trait-wp-swiper-render-js.php';
 require_once __DIR__ . '/trait-wp-swiper-render-media.php';
@@ -26,6 +27,7 @@ require_once __DIR__ . '/trait-wp-swiper-render-arrows.php';
 class WP_Swiper_Render {
 
 	use WP_Swiper_Render_Assets;
+	use WP_Swiper_Render_Button;
 	use WP_Swiper_Render_Config;
 	use WP_Swiper_Render_Js;
 	use WP_Swiper_Render_Media;
@@ -183,6 +185,8 @@ class WP_Swiper_Render {
 				$slides
 			);
 		}
+
+		self::enqueue_buttons( $slides, $settings );
 
 		// A click opens either links or the lightbox, never a mix: any link turns the lightbox off.
 		if ( array_filter( wp_list_pluck( $slides, 'link' ) ) ) {

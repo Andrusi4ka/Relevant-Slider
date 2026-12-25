@@ -276,6 +276,13 @@ body.wp-swiper-modal-open {
 	margin: 0;
 }
 
+/* The Button tab's two fields, a label over each. */
+.wp-swiper-modal__button-field {
+	display: block;
+	margin: 12px 0 4px;
+	font-weight: 600;
+}
+
 /* Under a text's editor: its font size, weight and color side by side (one
    under another in a narrow window), each its label over its field. */
 .wp-swiper-modal__text-style {

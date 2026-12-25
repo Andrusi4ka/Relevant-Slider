@@ -1,0 +1,103 @@
+<?php
+/**
+ * A slide's button (its text: the Slide info window; it leads to the slide's link) in the look of
+ * the Button page: its data and its markup, for a slider's slide and an Art
+ * photo alike (button.css). Used by WP_Swiper_Settings, so `self::` is that
+ * class.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+trait WP_Swiper_Settings_Button {
+
+	/**
+	 * A slide's button; null without one (it takes a text, and the
+	 * slide's link to lead to: a video slide has none). Slides saved before
+	 * buttons existed have no such key.
+	 *
+	 * @param array $slide Slide data.
+	 * @return array|null [ 'text', 'link', 'new_tab' ]
+	 */
+	public static function slide_button( $slide ) {
+		$text = empty( $slide['button_text'] ) ? '' : self::sanitize_label( $slide['button_text'] );
+		$link = empty( $slide['link'] ) ? '' : esc_url( $slide['link'] );
+		if ( '' === $text || '' === $link ) {
+			return null;
+		}
+		return array(
+			'text'    => $text,
+			'link'    => $link,
+			'new_tab' => ! empty( $slide['new_tab'] ),
+		);
+	}
+
+	/**
+	 * Whether any of the slides has a button.
+	 *
+	 * @param array $slides Slides.
+	 * @return bool
+	 */
+	public static function has_buttons( $slides ) {
+		return (bool) array_filter( $slides, array( __CLASS__, 'slide_button' ) );
+	}
+
+	/**
+	 * A slide's button for its caption's block; '' without one.
+	 *
+	 * @param array  $slide    Slide data.
+	 * @param array  $settings Slider settings.
+	 * @param string $caption  The slide's caption (sanitized): the button is
+	 *                         aligned as its last line; '' for none.
+	 * @return string
+	 */
+	public static function button_markup( $slide, $settings, $caption ) {
+		$button = self::slide_button( $slide );
+		if ( ! $button ) {
+			return '';
+		}
+		$align = preg_match_all( '/<(?:p|h[1-6])\b([^>]*)>/i', $caption, $lines ) ? self::text_align( end( $lines[1] ) ) : '';
+		return sprintf(
+			'<div class="wp-swiper__button-row"%1$s><a class="%2$s" href="%3$s"%4$s style="%5$s" draggable="false">%6$s</a></div>',
+			'' !== $align ? ' style="text-align:' . $align . '"' : '',
+			esc_attr( implode( ' ', self::button_classes( $settings ) ) ),
+			$button['link'], // Escaped in slide_button().
+			$button['new_tab'] ? ' target="_blank" rel="noopener"' : '',
+			esc_attr( implode( ';', self::button_vars( $settings ) ) ),
+			esc_html( $button['text'] )
+		);
+	}
+
+	/**
+	 * The button's classes: its Style, Shape (the Link style has none) and Size.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return string[]
+	 */
+	private static function button_classes( $settings ) {
+		$classes = array( 'wp-swiper__button', 'wp-swiper__button--' . $settings['button_style'] );
+		if ( 'link' !== $settings['button_style'] && 'rectangle' !== $settings['button_shape'] ) {
+			$classes[] = 'wp-swiper__button--' . $settings['button_shape'];
+		}
+		if ( 'default' !== $settings['button_size'] ) {
+			$classes[] = 'wp-swiper__button--' . $settings['button_size'];
+		}
+		return $classes;
+	}
+
+	/**
+	 * The button's colors as CSS variables.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return string[] "--name:value" declarations.
+	 */
+	private static function button_vars( $settings ) {
+		return array(
+			'--wp-swiper-button-color:' . $settings['button_color'],
+			'--wp-swiper-button-color-hover:' . $settings['button_color_hover'],
+			'--wp-swiper-button-text:' . $settings['button_text_color'],
+			'--wp-swiper-button-text-hover:' . $settings['button_text_color_hover'],
+		);
+	}
+}

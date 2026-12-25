@@ -100,7 +100,7 @@ trait WP_Swiper_Render_Assets {
 		if ( null !== $key && isset( $map[ $key ] ) ) {
 			$handles = array_merge( $handles, (array) $map[ $key ] );
 		}
-		return array_values( array_intersect( array_unique( $handles ), array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-thumbs', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art' ) ) );
+		return array_values( array_intersect( array_unique( $handles ), array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-thumbs', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art', 'wp-swiper-button' ) ) );
 	}
 
 	public static function register_assets() {
@@ -142,6 +142,8 @@ trait WP_Swiper_Render_Assets {
 		wp_register_style( 'wp-swiper-lanes', WP_SWIPER_URL . 'assets/css/lanes.css', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/css/lanes.css' ) );
 		// The Drift effect's, after frontend's too (enqueue_drift()).
 		wp_register_style( 'wp-swiper-drift', WP_SWIPER_URL . 'assets/css/drift.css', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/css/drift.css' ) );
+		// The slides' buttons, a slider's or Art's (enqueue_buttons()).
+		wp_register_style( 'wp-swiper-button', WP_SWIPER_URL . 'assets/css/button.css', array(), wp_swiper_asset_version( 'assets/css/button.css' ) );
 	}
 
 	/**
@@ -205,6 +207,9 @@ trait WP_Swiper_Render_Assets {
 		if ( array_intersect( WP_Swiper_Art::EFFECTS, $effects ) ) {
 			wp_enqueue_style( 'wp-swiper-art' );
 		}
+		if ( self::content_has_buttons( $content ) ) {
+			wp_enqueue_style( 'wp-swiper-button' );
+		}
 	}
 
 	/**
@@ -224,6 +229,23 @@ trait WP_Swiper_Render_Assets {
 	}
 
 	/**
+	 * The slider IDs of some content's shortcodes; 0 for one that cannot be told.
+	 *
+	 * @param string $content Post content.
+	 * @return int[]
+	 */
+	private static function content_ids( $content ) {
+		preg_match_all( '/\[' . self::SHORTCODE . '\b([^\]]*)\]/', (string) $content, $matches );
+		return array_map(
+			function ( $attrs ) {
+				$atts = shortcode_parse_atts( $attrs );
+				return is_array( $atts ) && isset( $atts['id'] ) ? absint( $atts['id'] ) : 0;
+			},
+			$matches[1]
+		);
+	}
+
+	/**
 	 * The effects of the sliders in some content (its shortcodes), each once;
 	 * null for one whose ID cannot be told.
 	 *
@@ -231,13 +253,8 @@ trait WP_Swiper_Render_Assets {
 	 * @return array
 	 */
 	public static function content_effects( $content ) {
-		if ( ! preg_match_all( '/\[' . self::SHORTCODE . '\b([^\]]*)\]/', (string) $content, $matches ) ) {
-			return array();
-		}
 		$effects = array();
-		foreach ( $matches[1] as $attrs ) {
-			$atts      = shortcode_parse_atts( $attrs );
-			$id        = is_array( $atts ) && isset( $atts['id'] ) ? absint( $atts['id'] ) : 0;
+		foreach ( self::content_ids( $content ) as $id ) {
 			$effects[] = $id ? WP_Swiper_Settings::get( $id )['effect'] : null;
 		}
 		return array_values( array_unique( $effects, SORT_REGULAR ) );

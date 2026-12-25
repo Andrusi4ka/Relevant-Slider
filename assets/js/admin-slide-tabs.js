@@ -68,10 +68,10 @@
 		}
 
 		/*
-		 * The window's tabs (Caption, Description, Link): one part in view,
+		 * The window's tabs (Caption, Description, Label, Link, Button): one part in view,
 		 * Caption on opening. The description's editor starts the first time
 		 * its tab is shown (an editor started out of view is drawn wrong). A
-		 * video slide has no Link tab. A dot on a tab: that part has something
+		 * video slide has no Link or Button tab. A dot on a tab: that part has something
 		 * in it (checked on opening and on each switch, the link as it is typed).
 		 */
 		var $modalTabs = $modal.find( '.wp-swiper-modal__tab' );
@@ -82,6 +82,7 @@
 				caption: hasText( editorValue( CAPTION_EDITOR ) ),
 				description: hasText( editorValue( DESCRIPTION_EDITOR ) ),
 				label: $.trim( $( '#wp-swiper-label-input' ).val() ) !== '',
+				button: $.trim( $( '#wp-swiper-button-text-input' ).val() ) !== '',
 				link: $.trim( $( '#wp-swiper-link-input' ).val() ) !== ''
 			};
 			$modalTabs.each( function () {
@@ -111,10 +112,10 @@
 			markTabs();
 		}
 
-		// The Link tab, or none (a video slide): Caption instead if it was in view.
+		// The Link and Button tabs, or none (a video slide): Caption instead if it was in view.
 		function allowLink( on ) {
-			var $tab = $modalTabs.filter( '[data-tab="link"]' ).prop( 'hidden', ! on );
-			if ( ! on && $tab.attr( 'aria-selected' ) === 'true' ) {
+			var $tabs = $modalTabs.filter( '[data-tab="link"], [data-tab="button"]' ).prop( 'hidden', ! on );
+			if ( ! on && $tabs.is( '[aria-selected="true"]' ) ) {
 				showTab( 'caption' );
 			}
 		}
@@ -138,6 +139,6 @@
 			$shown.eq( to ).trigger( 'focus' );
 			showTab( $shown.eq( to ).data( 'tab' ) );
 		} );
-		$( '#wp-swiper-link-input, #wp-swiper-label-input' ).on( 'input', markTabs );
+		$( '#wp-swiper-link-input, #wp-swiper-label-input, #wp-swiper-button-text-input' ).on( 'input', markTabs );
 	};
 }( jQuery ) );
