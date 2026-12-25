@@ -174,7 +174,8 @@ test( 'an SVG shape: its file read, drawn at once, a wrong one refused, removed'
 	await box.locator( 'input[type="file"]' ).setInputFiles( path.resolve( __dirname, '../data/ex-3.svg' ) );
 	await expect( box.locator( '.wp-swiper-shape__summary' ) ).toContainText( 'ex-3.svg' );
 	expect( JSON.parse( await value.inputValue() ).name ).toBe( 'ex-3.svg' );
-	await expect.poll( () => windows.count(), { timeout: 15000 } ).not.toBe( before );
+	// The frame reloads meanwhile: a read while it does (or before its windows are there) is tried again.
+	await expect.poll( async () => ( await windows.count().catch( () => 0 ) ) || before ).not.toBe( before );
 	await box.locator( '.wp-swiper-shape__remove' ).click();
 	await expect( value ).toHaveValue( '' );
 	await expect( box.locator( '.wp-swiper-shape__remove' ) ).toBeHidden();

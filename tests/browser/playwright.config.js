@@ -8,7 +8,11 @@ module.exports = defineConfig( {
 	// The admin tests' session, made once before they run (admin-login.php).
 	globalSetup: require.resolve( './global-setup.js' ),
 	snapshotPathTemplate: '{testDir}/snapshots/{projectName}/{arg}{ext}',
-	timeout: 30000,
+	// How long a test and a check may wait: a page takes the local server 2-3 s
+	// (PHP without OPcache), and now and then it stands still for 10-15 s. A
+	// check passes as soon as it can, so this makes no passing test slower.
+	timeout: 90000,
+	expect: { timeout: 45000 },
 	fullyParallel: true,
 	workers: 4,
 	reporter: [ [ 'list' ] ],

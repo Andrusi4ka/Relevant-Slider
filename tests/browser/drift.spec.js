@@ -38,12 +38,19 @@ function photos( page ) {
 	} ) );
 }
 
-// How far each photo went in `ms` (one that came back in at the other end left out: null).
-async function steps( page, ms ) {
-	const before = await photos( page );
-	await page.waitForTimeout( ms );
-	const after = await photos( page );
-	return after.map( ( photo, i ) => ( photo.mark === before[ i ].mark ? photo.x - before[ i ].x : null ) );
+// How far each photo goes in `ms` (one that came back in at the other end left out: null).
+// Read and timed in the page: a busy computer makes a pause longer, not the photos faster.
+function steps( page, ms ) {
+	return page.evaluate( async ( wait ) => {
+		const nodes = () => [].slice.call( document.querySelectorAll( '.wp-swiper-drift__stage > .swiper-slide' ) );
+		const at = ( node ) => new DOMMatrix( getComputedStyle( node ).transform ).m41;
+		const frame = () => new Promise( requestAnimationFrame );
+		const start = await frame();
+		const before = nodes().map( ( node ) => ( { node, x: at( node ) } ) );
+		await new Promise( ( done ) => setTimeout( done, wait ) );
+		const share = wait / ( ( await frame() ) - start );
+		return nodes().map( ( node, i ) => ( before[ i ] && node === before[ i ].node ? ( at( node ) - before[ i ].x ) * share : null ) );
+	}, ms );
 }
 
 test.describe( 'drifting', () => {
@@ -75,7 +82,7 @@ test.describe( 'drifting', () => {
 
 	test( 'every photo in turn: one that drifts out comes back as the next', async ( { page } ) => {
 		await open( page, 'drift' );
-		await expect.poll( async () => ( await photos( page ) ).some( ( photo ) => photo.index >= 6 ), { timeout: 10000 } ).toBe( true );
+		await expect.poll( async () => ( await photos( page ) ).some( ( photo ) => photo.index >= 6 ) ).toBe( true );
 		// Still each once on the stage (10 photos, 6 in view).
 		const list = await photos( page );
 		expect( new Set( list.map( ( photo ) => photo.index ) ).size ).toBe( 6 );

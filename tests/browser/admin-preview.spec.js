@@ -40,7 +40,7 @@ test( 'the preview: devices, turned, dark screen, Developer mode', async ( { pag
 
 test( 'Art Grid shapes: its tools in the preview', async ( { page } ) => {
 	const errors = await edit( page, 'art-grid-shapes' );
-	await expect( frame( page ).locator( '.wp-swiper-art-tools__mode' ).first() ).toBeVisible( { timeout: 15000 } );
+	await expect( frame( page ).locator( '.wp-swiper-art-tools__mode' ).first() ).toBeVisible();
 	expect( errors ).toEqual( [] );
 } );
 

@@ -39,7 +39,7 @@ test( 'Slide info: a label written, kept in the slide, in the preview\'s bars', 
 	await expect( page.locator( '.wp-swiper-slide' ).first().locator( 'input[name="wp_swiper_slides[label_color][]"]' ) ).toHaveValue( '#ffffff' );
 	// The preview drawn again with its Update button (as for a caption).
 	await page.click( '.wp-swiper-preview__update' );
-	await expect( frame( page ).locator( '.wp-swiper-progress__item' ).first() ).toContainText( 'Havrafting', { timeout: 15000 } );
+	await expect( frame( page ).locator( '.wp-swiper-progress__item' ).first() ).toContainText( 'Havrafting' );
 	// Opened again: the label is there.
 	await page.locator( '.wp-swiper-slide__edit' ).first().click();
 	await page.click( '#wp-swiper-modal-tab-label' );
@@ -99,7 +99,7 @@ test( 'Sweep\'s fields only with Fade and Sweep', async ( { page } ) => {
 	await expect( page.locator( '[data-field="fade_sweep_from"]' ) ).toBeVisible();
 	await expect( page.locator( '[data-field="fade_sweep_soft"]' ) ).toBeVisible();
 	await page.click( '.wp-swiper-preview__update' );
-	await expect( frame( page ).locator( '.wp-swiper.wp-swiper--sweep' ) ).toBeAttached( { timeout: 15000 } );
+	await expect( frame( page ).locator( '.wp-swiper.wp-swiper--sweep' ) ).toBeAttached();
 
 	// Another effect: none of them.
 	await page.selectOption( '#wp-swiper-effect', 'slide' );
@@ -123,13 +123,13 @@ test( 'Pagination place per device: its fields by device, the preview on mobile'
 	await page.click( '.wp-swiper-preview__devices [data-device="mobile"]' );
 	await expect( page.locator( '[data-field="pagination_placement"] .wp-swiper-devices__btn[data-device="mobile"]' ) ).toHaveClass( /is-active/ );
 	await expect( page.locator( '#wp-swiper-pagination_placement_mobile' ) ).toBeVisible();
-	await expect.poll( () => frame( page ).locator( '.wp-swiper' ).first().evaluate( ( root ) => root.querySelector( '.swiper-pagination' ).parentNode === root ) ).toBe( true );
+	await expect.poll( () => frame( page ).locator( '.wp-swiper' ).first().evaluate( ( root ) => root.querySelector( '.swiper-pagination' ).parentNode === root ).catch( () => null ) ).toBe( true );
 	if ( process.env.WP_SWIPER_SHOTS ) {
 		await page.locator( '[data-field="pagination_position"]' ).locator( 'xpath=..' ).screenshot( { path: process.env.WP_SWIPER_SHOTS + '/pagination-place-fields.png' } );
 		await page.locator( '.wp-swiper-preview__frame' ).screenshot( { path: process.env.WP_SWIPER_SHOTS + '/pagination-place-mobile.png' } );
 	}
 	await page.click( '.wp-swiper-preview__devices [data-device="desktop"]' );
-	await expect.poll( () => frame( page ).locator( '.wp-swiper .swiper' ).first().evaluate( ( swiper ) => swiper.querySelector( ':scope > .swiper-pagination' ) !== null ) ).toBe( true );
+	await expect.poll( () => frame( page ).locator( '.wp-swiper .swiper' ).first().evaluate( ( swiper ) => swiper.querySelector( ':scope > .swiper-pagination' ) !== null ).catch( () => null ) ).toBe( true );
 	expect( errors ).toEqual( [] );
 } );
 

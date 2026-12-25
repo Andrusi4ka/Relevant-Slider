@@ -44,7 +44,7 @@ test.describe( 'desktop', () => {
 		expect( before.simulateTouch ).toBe( true );
 		expect( before.cursor ).toBe( 'grab' );
 		await drag( page );
-		expect( ( await state( page ) ).index ).not.toBe( before.index );
+		await expect.poll( async () => ( await state( page ) ).index ).not.toBe( before.index );
 		expect( errors ).toEqual( [] );
 	} );
 

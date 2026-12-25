@@ -13,7 +13,7 @@ function setup( test ) {
 
 	// The admin with the theme's and other plugins' scripts and the preview, a few
 	// tests at once on a local server: more time than the site's pages need.
-	test.describe.configure( { timeout: 90000 } );
+	test.describe.configure( { timeout: 180000 } );
 
 	test.afterEach( async ( { page, request } ) => {
 		const id = /[?&]post=(\d+)/.exec( page.url() );
@@ -48,13 +48,17 @@ async function edit( page, name ) {
 	return errors;
 }
 
-// The preview's frame, once it shows a slider (or Art, a collage).
+// The preview's frame.
 function frame( page ) {
 	return page.frameLocator( '.wp-swiper-preview__frame' );
 }
 
+// Once it shows a slider (or Art, a collage) and all its scripts have run:
+// a drag before the preview's own (preview-*.js, the last ones) moves nothing.
 async function shown( page ) {
-	await expect( frame( page ).locator( '.wp-swiper, .wp-swiper-art' ).first() ).toBeAttached( { timeout: 15000 } );
+	const slider = frame( page ).locator( '.wp-swiper, .wp-swiper-art' ).first();
+	await expect( slider ).toBeAttached();
+	await expect.poll( () => slider.evaluate( ( el ) => el.ownerDocument.readyState, null, { timeout: 5000 } ).catch( () => '' ) ).toBe( 'complete' );
 }
 
 async function openPage( page, name ) {

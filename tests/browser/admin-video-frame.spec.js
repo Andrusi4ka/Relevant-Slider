@@ -15,7 +15,7 @@ test( 'a video without a poster shows a frame of itself', async ( { page }, info
 
 	await expect( frame ).toHaveCount( 1 );
 	expect( await frame.getAttribute( 'src' ) ).toMatch( /video[^/]*\.mp4#t=1$/ );
-	await expect( frame ).toHaveClass( /is-loaded/, { timeout: 10000 } );
+	await expect( frame ).toHaveClass( /is-loaded/ );
 	// The picture of it shown, the icon not: a frame, not a black box.
 	await expect( frame ).toBeVisible();
 	await expect( slide.locator( '.wp-swiper-slide__video-icon' ) ).toBeHidden();
@@ -27,7 +27,7 @@ test( 'a video without a poster shows a frame of itself', async ( { page }, info
 	const id = await page.locator( '[data-field="video_autoplay"], [data-field="video_muted"]' ).first().evaluate( ( node ) => node.closest( '[id^="wp-swiper-page-"]' ).id );
 	await openPage( page, id.replace( 'wp-swiper-page-', '' ) );
 	const listed = page.locator( '.wp-swiper-posters__item' ).first().locator( '.wp-swiper-slide__frame' );
-	await expect( listed ).toHaveClass( /is-loaded/, { timeout: 10000 } );
+	await expect( listed ).toHaveClass( /is-loaded/ );
 	await expect( listed ).toBeVisible();
 	if ( process.env.WP_SWIPER_SHOTS ) {
 		await page.locator( '.wp-swiper-slides' ).first().screenshot( { path: process.env.WP_SWIPER_SHOTS + '/video-frame-slides.png' } );
@@ -37,12 +37,12 @@ test( 'a video without a poster shows a frame of itself', async ( { page }, info
 	// The slide's window: the frame too.
 	await slide.locator( '.wp-swiper-slide__edit' ).click();
 	const media = page.locator( '.wp-swiper-modal__thumb-media' ).first();
-	await expect( media.locator( '.wp-swiper-slide__frame' ) ).toHaveClass( /is-loaded/, { timeout: 10000 } );
+	await expect( media.locator( '.wp-swiper-slide__frame' ) ).toHaveClass( /is-loaded/ );
 	await page.click( '.wp-swiper-modal__cancel' );
 
 	// A clone of the slide: its own frame loaded again.
 	await slide.locator( '.wp-swiper-slide__clone' ).click( { force: true } );
-	await expect( page.locator( '.wp-swiper-slide--video .wp-swiper-slide__frame.is-loaded' ) ).toHaveCount( 2, { timeout: 10000 } );
+	await expect( page.locator( '.wp-swiper-slide--video .wp-swiper-slide__frame.is-loaded' ) ).toHaveCount( 2 );
 	// Chrome's note on the WordPress editor page (CLAUDE.md, Стан), not ours.
 	expect( errors.filter( ( text ) => ! /Permissions policy violation: unload/.test( text ) ) ).toEqual( [] );
 } );

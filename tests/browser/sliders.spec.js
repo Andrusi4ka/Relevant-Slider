@@ -149,7 +149,7 @@ for ( const name of CASES ) {
 					for ( let i = 0; i < 3; i++ ) {
 						await page.locator( '.swiper-button-next' ).first().click();
 						await page.waitForTimeout( 900 );
-						expect( await inRoom( page, /^marquee/.test( name ) ) ).toBe( 0 );
+						await expect.poll( () => inRoom( page, /^marquee/.test( name ) ) ).toBe( 0 );
 					}
 				} else {
 					await page.waitForTimeout( 1500 );

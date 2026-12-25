@@ -34,12 +34,12 @@ test( 'another effect: its fields and the preview drawn again', async ( { page }
 	await expect( page.locator( '[data-field="collage_layout"]' ) ).toBeHidden();
 	await page.selectOption( '#wp-swiper-effect', 'collage' );
 	await expect( page.locator( '[data-field="collage_layout"]' ) ).toBeVisible();
-	await expect( frame( page ).locator( '.wp-swiper-collage' ) ).toBeAttached( { timeout: 15000 } );
+	await expect( frame( page ).locator( '.wp-swiper-collage' ) ).toBeAttached();
 	// Art: its Style as icons; another Style drawn at once.
 	await page.selectOption( '#wp-swiper-effect', 'art' );
-	await expect( frame( page ).locator( '.wp-swiper-art--ring' ) ).toBeAttached( { timeout: 15000 } );
+	await expect( frame( page ).locator( '.wp-swiper-art--ring' ) ).toBeAttached();
 	await page.click( '[data-field="art_style"] .wp-swiper-tiles__tile[data-value="grid-circle"]' );
-	await expect( frame( page ).locator( '.wp-swiper-art--grid-circle' ) ).toBeAttached( { timeout: 15000 } );
+	await expect( frame( page ).locator( '.wp-swiper-art--grid-circle' ) ).toBeAttached();
 	expect( errors ).toEqual( [] );
 } );
 
@@ -282,7 +282,7 @@ test( 'Creative: its Style from icons, first in the Effect block, the preview dr
 	await expect( block.locator( '.wp-swiper-tiles__tile[data-value="carousel"]' ) ).toHaveAttribute( 'aria-checked', 'true' );
 	// The Carousel's own settings show; the preview drawn with it at once.
 	await expect( page.locator( '[data-field="creative_neighbours"]' ) ).toBeVisible();
-	await expect( frame( page ).locator( '.wp-swiper--carousel' ) ).toBeAttached( { timeout: 15000 } );
+	await expect( frame( page ).locator( '.wp-swiper--carousel' ) ).toBeAttached();
 	expect( errors ).toEqual( [] );
 } );
 

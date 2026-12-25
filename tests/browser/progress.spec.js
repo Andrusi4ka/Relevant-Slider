@@ -81,18 +81,31 @@ test.describe( 'progress bars', () => {
 	} );
 
 	test( 'title by default: the number in place of a missing title; filled by the autoplay', async ( { page } ) => {
+		// Each frame's first bar and the current one, kept in the page itself: a
+		// look from here after a pause comes too late on a busy computer.
+		await page.addInitScript( () => {
+			window.testFrames = [];
+			const look = () => {
+				const items = [].slice.call( document.querySelectorAll( '.wp-swiper-progress__item' ) );
+				const current = items.findIndex( ( item ) => item.classList.contains( 'is-current' ) );
+				if ( current >= 0 && window.testFrames.length < 5000 ) {
+					window.testFrames.push( { current, fill: Number( getComputedStyle( items[ 0 ] ).getPropertyValue( '--wp-swiper-progress' ) || 0 ) } );
+				}
+				requestAnimationFrame( look );
+			};
+			requestAnimationFrame( look );
+		} );
 		const errors = await open( page, 'progress-title' );
 		expect( errors ).toEqual( [] );
 		const list = await bars( page );
 		expect( list.map( ( bar ) => bar.label ) ).toEqual( [ 'Label 1', '02', 'Label 3', 'Label 4' ] );
 
 		// The current bar fills over the delay (2 s), then the next one starts.
-		await page.waitForTimeout( 900 );
-		const half = ( await bars( page ) )[ 0 ].fill;
-		expect( half ).toBeGreaterThan( 0.2 );
-		expect( half ).toBeLessThan( 0.9 );
-		await expect.poll( async () => ( await bars( page ) )[ 1 ].current, { timeout: 4000 } ).toBe( true );
-		expect( ( await bars( page ) )[ 0 ].fill ).toBe( 1 );
+		await expect.poll( () => page.evaluate( () => window.testFrames.some( ( one ) => 1 === one.current ) ) ).toBe( true );
+		const frames = await page.evaluate( () => window.testFrames );
+		const next = frames.findIndex( ( one ) => 1 === one.current );
+		expect( frames.slice( 0, next ).some( ( one ) => 0 === one.current && one.fill > 0.2 && one.fill < 0.9 ) ).toBe( true );
+		expect( frames[ next ].fill ).toBe( 1 );
 	} );
 
 	test( 'own colors: the others color with its opacity on the track, the labels solid', async ( { page } ) => {
@@ -148,16 +161,19 @@ test.describe( 'fade sweep', () => {
 		await expect( root ).toHaveClass( /wp-swiper--sweep-from-right/ );
 		expect( await root.evaluate( ( node ) => getComputedStyle( node ).getPropertyValue( '--wp-swiper-sweep-soft' ).trim() ) ).toBe( '40%' );
 
-		await page.locator( '.swiper-button-next' ).first().click();
-		// Half way: the last slide still shown under the new one, the new one masked.
-		await page.waitForTimeout( 400 );
-		const mid = await page.$$eval( '.swiper-slide', ( list ) => list.map( ( slide ) => ( {
-			from: slide.classList.contains( 'wp-swiper-sweep-from' ),
-			in: slide.classList.contains( 'wp-swiper-sweep-in' ),
-			opacity: getComputedStyle( slide ).opacity,
-			mask: getComputedStyle( slide ).maskImage || getComputedStyle( slide ).webkitMaskImage,
-			animation: getComputedStyle( slide ).animationName,
-		} ) ) );
+		// Half way (0.4 of 1.2 s, counted in the page): the last slide still shown
+		// under the new one, the new one masked.
+		const mid = await page.$$eval( '.swiper-slide', async ( list ) => {
+			document.querySelector( '.swiper-button-next' ).click();
+			await new Promise( ( done ) => setTimeout( done, 400 ) );
+			return list.map( ( slide ) => ( {
+				from: slide.classList.contains( 'wp-swiper-sweep-from' ),
+				in: slide.classList.contains( 'wp-swiper-sweep-in' ),
+				opacity: getComputedStyle( slide ).opacity,
+				mask: getComputedStyle( slide ).maskImage || getComputedStyle( slide ).webkitMaskImage,
+				animation: getComputedStyle( slide ).animationName,
+			} ) );
+		} );
 		expect( mid[ 0 ].from ).toBe( true );
 		expect( mid[ 0 ].opacity ).toBe( '1' );
 		expect( mid[ 1 ].in ).toBe( true );
@@ -167,7 +183,7 @@ test.describe( 'fade sweep', () => {
 		mid.slice( 2 ).forEach( ( slide ) => expect( slide.opacity ).toBe( '0' ) );
 
 		// After it: only the new one, no classes left.
-		await expect.poll( () => page.locator( '.wp-swiper-sweep-in, .wp-swiper-sweep-from' ).count(), { timeout: 3000 } ).toBe( 0 );
+		await expect.poll( () => page.locator( '.wp-swiper-sweep-in, .wp-swiper-sweep-from' ).count() ).toBe( 0 );
 		const after = await page.$$eval( '.swiper-slide', ( list ) => list.map( ( slide ) => getComputedStyle( slide ).opacity ) );
 		expect( after[ 1 ] ).toBe( '1' );
 		expect( after.filter( ( opacity ) => '1' === opacity ).length ).toBe( 1 );
@@ -178,8 +194,8 @@ test.describe( 'fade sweep', () => {
 	async function goesRound( page ) {
 		for ( const expected of [ 1, 2, 0, 1 ] ) {
 			await page.locator( '.swiper-button-next' ).first().click();
-			await expect.poll( () => page.$eval( '.swiper', ( node ) => node.swiper.realIndex ), { timeout: 3000 } ).toBe( expected );
-			await expect.poll( () => page.$eval( '.swiper', ( node ) => node.swiper.animating ), { timeout: 3000 } ).toBe( false );
+			await expect.poll( () => page.$eval( '.swiper', ( node ) => node.swiper.realIndex ) ).toBe( expected );
+			await expect.poll( () => page.$eval( '.swiper', ( node ) => node.swiper.animating ) ).toBe( false );
 		}
 	}
 

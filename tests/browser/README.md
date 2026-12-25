@@ -37,6 +37,15 @@ Smoke tests of the slider's edit screen (admin.js and its parts): it opens witho
 
 The user can be deleted in Users when the tests are not needed; it is made again on the next run.
 
+## Waiting
+
+No retries: a test that fails now and then has a cause. How long a check may wait is set once (`playwright.config.js`, `expect.timeout`), not in each test: a local server without OPcache takes 2–3 s a page and at times stands still for longer. In an editor test:
+
+- `edit()` and `shown()` (`admin-kit.js`) wait until the preview has loaded whole, its own scripts included: before that a drag in it moves nothing;
+- after Update, another effect or a Style the preview loads again: a read of it in `expect.poll()` ends with `.catch( () => null )` (tried again), and the value waited for is one that a preview still empty cannot give.
+
+About 71 tests are skipped, on purpose: the editor's on the phone size, and a few cases made for one size.
+
 ## Adding a case
 
 A new entry in `cases.php` (settings as the edit screen posts them: a checkbox left out is off) and its name in `CASES` in `sliders.spec.js` (and in `NAVIGATES` if its arrow moves the slides). Then record its snapshots.
