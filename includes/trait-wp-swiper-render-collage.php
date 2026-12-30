@@ -23,6 +23,7 @@ trait WP_Swiper_Render_Collage {
 	 * @return string
 	 */
 	private static function collage( $slides, $settings, $attrs ) {
+		self::enqueue_caption_cut( $settings );
 		$config = self::collage_config( $slides, $settings );
 		// Content in a place: its place per device (from 1, as the places are
 		// laid out; collage.js keeps it there) while there is any.

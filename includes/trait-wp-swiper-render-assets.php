@@ -156,6 +156,8 @@ trait WP_Swiper_Render_Assets {
 		// The collage's layouts (just the numbers) before the collage itself.
 		wp_register_script( 'wp-swiper-collage-layouts', WP_SWIPER_URL . 'assets/js/collage-layouts.js', array(), wp_swiper_asset_version( 'assets/js/collage-layouts.js' ), true );
 		wp_register_script( 'wp-swiper-collage', WP_SWIPER_URL . 'assets/js/collage.js', array( 'wp-swiper', 'wp-swiper-content', 'wp-swiper-collage-layouts' ), wp_swiper_asset_version( 'assets/js/collage.js' ), true );
+		// Only for a collage with opaque captions (enqueue_caption_cut()).
+		wp_register_script( 'wp-swiper-caption-cut', WP_SWIPER_URL . 'assets/js/caption-cut.js', array( 'wp-swiper-collage' ), wp_swiper_asset_version( 'assets/js/caption-cut.js' ), true );
 		wp_register_script( 'wp-swiper-lanes', WP_SWIPER_URL . 'assets/js/lanes.js', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/js/lanes.js' ), true );
 		wp_register_script( 'wp-swiper-drift', WP_SWIPER_URL . 'assets/js/drift.js', array( 'wp-swiper' ), wp_swiper_asset_version( 'assets/js/drift.js' ), true );
 		// The sliders themselves, after Swiper and frontend.js (enqueue()): a
@@ -309,6 +311,18 @@ trait WP_Swiper_Render_Assets {
 		self::enqueue( false );
 		self::style( 'wp-swiper-collage' );
 		wp_enqueue_script( 'wp-swiper-collage' );
+	}
+
+	/**
+	 * For a collage whose captions hide the photo behind them (a solid,
+	 * opaque background): caption-cut.js, which ends the photo there.
+	 *
+	 * @param array $settings Slider settings.
+	 */
+	private static function enqueue_caption_cut( $settings ) {
+		if ( $settings['caption_bg'] && 'solid' === $settings['caption_bg_style'] && ',1)' === substr( WP_Swiper_Settings::caption_bg_colors( $settings )[0], -3 ) ) {
+			wp_enqueue_script( 'wp-swiper-caption-cut' );
+		}
 	}
 
 	/**

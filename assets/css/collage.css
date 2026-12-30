@@ -192,6 +192,14 @@
 	border-radius: 0;
 }
 
+/* Behind a caption with an opaque background the photo (and its Gradient)
+   ends (caption-cut.js): in a tilted place it showed through at the
+   caption's edges, a thin line inside the border. */
+.wp-swiper .wp-swiper-collage__cell .wp-swiper__image,
+.wp-swiper .wp-swiper-collage__cell .wp-swiper__media::before {
+	clip-path: var(--wp-swiper-caption-cut, none);
+}
+
 /* A caption: upright in the middle of its place, no wider than fits in it
    (--wp-swiper-collage-cw), its background darkest there (unless none). */
 .wp-swiper .wp-swiper-collage--turned .wp-swiper__caption {

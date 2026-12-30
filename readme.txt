@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.3.0
+Stable tag: 4.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,9 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 4.3.1 =
+* Collage: no thin dark line between a caption with a solid, opaque background and the image border when the photos are tilted with Custom CSS.
 
 = 4.3.0 =
 * Direction per device (Layout): a slider can be horizontal on the desktop and vertical on the phone, or the other way round. For Slide, Cube, Coverflow, Flip, Cards, Creative and Thumbnails (not with the Fade transition). When a phone or tablet is turned, the slider changes direction at the slide it was at.

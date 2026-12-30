@@ -68,6 +68,7 @@ PHPUnit tests with the WordPress test suite, run by GitHub Actions on every push
 | `assets/js/frontend.js`, `assets/css/frontend.css` | What every slider, collage and Art shares: lightbox, videos, captions, descriptions, background |
 | `assets/js/direction.js` | A slider whose Direction differs between devices (only then loaded) |
 | `assets/js/slider.js`, `assets/css/slider.css`, `assets/css/thumbs.css` | The sliders (not Collage or Art); the Thumbnails effect's strip |
+| `assets/js/caption-cut.js` | A collage with opaque captions: no photo behind them (only then loaded) |
 | `assets/js/collage.js`, `assets/js/collage-layouts.js`, `assets/css/collage.css` | The Collage effect; its layouts (templates, Random mosaic, Scattered, Freeform) |
 | `assets/vendor/swiper` | Swiper 12 (MIT) |
 | `vendor/plugin-update-checker` | Plugin Update Checker 5 (MIT) |

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T08:48:12+01:00\n"
-"Project-Id-Version: Relevant Slider 4.3.0\n"
+"POT-Creation-Date: 2026-12-30T11:31:22+01:00\n"
+"Project-Id-Version: Relevant Slider 4.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-swiper-main\n"
 "X-Domain: wp-swiper\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -1067,7 +1067,7 @@ msgstr ""
 #: includes/class-wp-swiper-whats-new.php:219
 #: includes/trait-wp-swiper-admin-modals.php:36
 #: includes/trait-wp-swiper-admin-modals.php:142
-#: includes/trait-wp-swiper-render-assets.php:171
+#: includes/trait-wp-swiper-render-assets.php:173
 msgid "Close"
 msgstr ""
 
@@ -3698,15 +3698,15 @@ msgstr ""
 msgid "Next slide"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-assets.php:170
+#: includes/trait-wp-swiper-render-assets.php:172
 msgid "Image viewer"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-assets.php:172
+#: includes/trait-wp-swiper-render-assets.php:174
 msgid "Previous image"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-assets.php:173
+#: includes/trait-wp-swiper-render-assets.php:175
 msgid "Next image"
 msgstr ""
 
