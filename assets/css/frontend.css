@@ -588,6 +588,11 @@
 	}
 }
 
+/* Beside a vertical slider, on a device where it is one (direction.js). */
+.wp-swiper-descriptions[hidden] {
+	display: none;
+}
+
 /* Each description its own size (the slide's, render.php), else the block's. */
 .wp-swiper-descriptions__item {
 	font-size: var(--wp-swiper-description-size, 16px);

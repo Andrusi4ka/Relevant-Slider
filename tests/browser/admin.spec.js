@@ -265,6 +265,41 @@ test( 'a slide\'s image position: its window opens and closes', async ( { page }
 	expect( errors ).toEqual( [] );
 } );
 
+test( 'Direction per device: one list, the fields that depend on it follow the device', async ( { page } ) => {
+	const errors = await edit( page, 'turn-slide' );
+	await openPage( page, 'layout' );
+	const block = page.locator( '#wp-swiper-page-layout [data-field="direction"]' );
+	const device = ( name ) => block.locator( '.wp-swiper-devices__btn[data-device="' + name + '"]' );
+	const label = page.locator( '[data-field="height"] .wp-swiper-field__head label' );
+	// One list in view, no buttons in its place.
+	await expect( block.locator( 'select:visible' ) ).toHaveCount( 1 );
+	await expect( block.locator( '.wp-swiper-segmented' ) ).toHaveCount( 0 );
+	await device( 'desktop' ).click();
+	await expect( block.locator( 'select:visible' ) ).toHaveValue( 'horizontal' );
+	await expect( block.locator( 'select:visible option' ) ).toHaveText( [ 'Horizontal', 'Vertical' ] );
+	const level = await label.textContent();
+	await device( 'tablet' ).click();
+	await expect( block.locator( 'select:visible' ) ).toHaveValue( '' );
+	await expect( block.locator( 'select:visible option' ) ).toHaveText( [ 'Inherit', 'Horizontal', 'Vertical' ] );
+	expect( await label.textContent() ).toBe( level );
+	await device( 'mobile' ).click();
+	await expect( block.locator( 'select:visible' ) ).toHaveValue( 'vertical' );
+	expect( await label.textContent() ).not.toBe( level );
+	// The preview: vertical on the phone, horizontal on the desktop.
+	await expect( frame( page ).locator( '.wp-swiper--vertical.wp-swiper--ready' ) ).toBeAttached();
+	if ( process.env.WP_SWIPER_SHOTS ) {
+		await page.screenshot( { path: process.env.WP_SWIPER_SHOTS + '/direction-mobile.png' } );
+	}
+	await device( 'desktop' ).click();
+	await expect( frame( page ).locator( '.wp-swiper--horizontal.wp-swiper--ready' ) ).toBeAttached();
+	// Fade has none; back on Slide the phone's own is there again.
+	await page.selectOption( '#wp-swiper-effect', 'fade' );
+	await expect( block ).toBeHidden();
+	await page.selectOption( '#wp-swiper-effect', 'slide' );
+	await expect( page.locator( '#wp-swiper-direction_mobile' ) ).toHaveValue( 'vertical' );
+	expect( errors ).toEqual( [] );
+} );
+
 test( 'Creative: its Style from icons, first in the Effect block, the preview drawn again', async ( { page } ) => {
 	const errors = await edit( page, 'creative' );
 	await openPage( page, 'layout' );

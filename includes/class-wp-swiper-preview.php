@@ -292,7 +292,7 @@ class WP_Swiper_Preview {
 	<div class="wp-swiper-preview-page<?php echo WP_Swiper_Settings::is_background( $settings ) ? ' wp-swiper-preview-page--background' : ''; ?>">
 		<?php echo $slider; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the slider's markup, escaped where it is built. ?>
 	</div>
-	<?php wp_print_scripts( array_merge( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art', 'wp-swiper-art-cells', 'wp-swiper-art-text' ), array_keys( self::SCRIPTS ) ) ); ?>
+	<?php wp_print_scripts( array_merge( array( 'swiper', 'wp-swiper', 'wp-swiper-slider', 'wp-swiper-direction', 'wp-swiper-collage', 'wp-swiper-lanes', 'wp-swiper-drift', 'wp-swiper-art', 'wp-swiper-art-cells', 'wp-swiper-art-text' ), array_keys( self::SCRIPTS ) ) ); ?>
 </body>
 </html>
 		<?php

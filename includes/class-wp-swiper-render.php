@@ -23,6 +23,7 @@ require_once __DIR__ . '/trait-wp-swiper-render-progress.php';
 require_once __DIR__ . '/trait-wp-swiper-render-pagination.php';
 require_once __DIR__ . '/trait-wp-swiper-render-sweep.php';
 require_once __DIR__ . '/trait-wp-swiper-render-arrows.php';
+require_once __DIR__ . '/trait-wp-swiper-render-direction.php';
 
 class WP_Swiper_Render {
 
@@ -42,6 +43,7 @@ class WP_Swiper_Render {
 	use WP_Swiper_Render_Pagination;
 	use WP_Swiper_Render_Sweep;
 	use WP_Swiper_Render_Arrows;
+	use WP_Swiper_Render_Direction;
 
 	const SHORTCODE = 'wp_swiper';
 
@@ -205,17 +207,16 @@ class WP_Swiper_Render {
 
 	private static function markup( $post_id, $slides, $settings, $extra_class ) {
 		$background = WP_Swiper_Settings::is_background( $settings );
-		$percent    = self::percent_heights( $settings );
-		$classes    = self::root_classes( $settings, $post_id, $slides, $percent, $extra_class );
-		$style      = self::root_style( $settings, $slides, $percent );
+
+		list( $class, $style ) = self::root_look( $post_id, $slides, $settings, $extra_class );
 
 		// The outer block's own attributes (both markups): its id, if any (Custom),
 		// and with Background the class of the block it fills.
 		$attrs = sprintf(
 			'%1$s class="%2$s"%3$s%4$s',
 			'' !== $settings['css_id'] ? ' id="' . esc_attr( $settings['css_id'] ) . '"' : '',
-			esc_attr( implode( ' ', array_filter( $classes ) ) ),
-			$style ? ' style="' . esc_attr( implode( ';', $style ) ) . '"' : '',
+			esc_attr( $class ),
+			$style ? ' style="' . esc_attr( $style ) . '"' : '',
 			$background ? ' data-wp-swiper-bg="' . esc_attr( $settings['background_class'] ) . '"' : ''
 		);
 
@@ -228,7 +229,7 @@ class WP_Swiper_Render {
 		if ( WP_Swiper_Settings::is_drift( $settings ) ) {
 			return self::drift( $slides, $settings, $attrs );
 		}
-		return self::slider_markup( $post_id, $slides, $settings, $attrs );
+		return self::slider_markup( $post_id, $slides, $settings, $attrs, $extra_class );
 	}
 
 	/**
@@ -275,18 +276,25 @@ class WP_Swiper_Render {
 	 * @param array  $slides   Slides.
 	 * @param array  $settings Slider settings.
 	 * @param string $attrs    The outer block's attributes.
+	 * @param string $class    Classes set where it is placed.
 	 * @return string
 	 */
-	private static function slider_markup( $post_id, $slides, $settings, $attrs ) {
+	private static function slider_markup( $post_id, $slides, $settings, $attrs, $class ) {
 		$copies                        = self::copies( $settings, count( $slides ) );
 		list( $config, $descriptions ) = self::slider_config( $post_id, $slides, $settings, $copies );
+		// Another direction on some device: both, for direction.js to choose from.
+		$turn = self::direction_data( $post_id, $slides, $settings, $copies, $class );
+		if ( $turn ) {
+			$descriptions = $turn[1];
+			wp_enqueue_script( 'wp-swiper-direction' );
+		}
 		$pagination_inside             = 'inside' === $settings['pagination_placement'];
 		$separator                     = self::separator( $settings );
 
 		ob_start();
 		?>
 		<div<?php echo $attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built. ?>>
-			<div class="swiper" data-wp-swiper="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+			<div class="swiper" <?php echo $turn ? 'data-wp-swiper-turn' : 'data-wp-swiper'; ?>="<?php echo esc_attr( wp_json_encode( $turn ? $turn[0] : $config ) ); ?>">
 				<div class="swiper-wrapper">
 					<?php
 					// With few slides, loop mode needs the set repeated; data-wp-swiper-index

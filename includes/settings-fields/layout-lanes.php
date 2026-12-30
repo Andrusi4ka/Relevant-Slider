@@ -19,8 +19,7 @@ return array(
 		'effects'   => array( 'lanes' ),
 		'label'     => __( 'Lanes', 'wp-swiper' ),
 		'type'      => 'select',
-		// Shown as a row of buttons, like Direction (admin.js keeps the select behind them).
-		'segmented' => true,
+		'responsive' => true,
 		'default'   => 'rows',
 		'choices'   => array(
 			'rows'    => __( 'Rows', 'wp-swiper' ),

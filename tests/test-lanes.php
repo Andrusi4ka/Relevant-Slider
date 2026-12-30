@@ -227,7 +227,7 @@ class Test_WP_Swiper_Lanes extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( "var videos = hasVideo && ! s.lanes && ! s.drift;", $js );
 		$this->assertStringContainsString( "field( name ).toggle( videos );", $js );
 		// Its direction's words for columns.
-		$this->assertStringContainsString( "\$( '#wp-swiper-lanes_orientation' ).val() === 'columns' ? 'vertical' : 'horizontal'", $js );
+		$this->assertStringContainsString( "shared.valueOn( 'lanes_orientation' ) === 'columns' ? 'vertical' : 'horizontal'", $js );
 
 		// What it can do, under the menu.
 		$notes = WP_Swiper_Settings::effect_notes()['effects']['lanes'];

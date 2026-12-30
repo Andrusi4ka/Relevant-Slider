@@ -57,9 +57,16 @@ trait WP_Swiper_Render_Lanes {
 			);
 		};
 		$background = WP_Swiper_Settings::is_background( $settings );
+		$columns    = array_map(
+			function ( $lanes ) {
+				return 'columns' === $lanes;
+			},
+			WP_Swiper_Settings::responsive( $settings, 'lanes_orientation' )
+		);
 
 		return array(
-			'columns'   => 'columns' === $settings['lanes_orientation'],
+			// Rows (false) or columns; per device where they differ.
+			'columns'   => count( array_unique( $columns ) ) > 1 ? $columns : $columns['desktop'],
 			// Per device: how many share the block, the gap (px), the tilt (°).
 			'count'     => $per_device( 'lanes_count', 1, 8 ),
 			'gap'       => $per_device( 'lanes_gap', 0, 100 ),

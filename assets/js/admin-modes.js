@@ -52,6 +52,15 @@
 		var lockZoom = lockable( 'zoom' );
 		shared.lockZoom = lockZoom;
 
+		// Vertical on the device shown (the fields that depend on it follow the
+		// device); on every device: no descriptions under the slider.
+		function syncDirection( s ) {
+			s.vertical = shared.valueOn( 'direction' ) === 'vertical';
+			s.verticalEverywhere = [ 'desktop', 'tablet', 'mobile' ].every( function ( device ) {
+				return shared.valueOn( 'direction', device ) === 'vertical';
+			} );
+		}
+
 		// "Thumbnail height" on every device (empty tablet/mobile inherit; 0 = none).
 		function thumbsHeightEverywhere() {
 			var all = true;
@@ -136,7 +145,7 @@
 			// Fading slides: the Fade effect, or Thumbnails with the Fade transition.
 			s.fixedDirection = s.effect === 'fade' || s.collage || s.lanes || s.drift || s.effect === 'art' || s.effect === 'text-mask' || ( s.effect === 'thumbs' && $( '#wp-swiper-thumbs_transition' ).val() === 'fade' );
 			lockDirection( s.fixedDirection );
-			s.vertical = $( '#wp-swiper-direction' ).val() === 'vertical';
+			syncDirection( s );
 			s.cover = $( '#wp-swiper-image_fit' ).val() === 'cover';
 
 			// Height says what it measures: the slides, or the whole vertical slider.

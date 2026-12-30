@@ -90,7 +90,7 @@ trait WP_Swiper_Render_Prepare {
 		// Fading slides (the Fade effect, Thumbnails with the Fade transition) have no
 		// direction of their own: always horizontal (Direction is locked in the editor).
 		if ( WP_Swiper_Settings::is_fade( $settings ) ) {
-			$settings['direction'] = 'horizontal';
+			$settings = self::one_direction( $settings, 'horizontal' );
 		}
 
 		// Thumbnails: the strip switches the slides. Of Controls only the arrows
@@ -111,7 +111,7 @@ trait WP_Swiper_Render_Prepare {
 		// proportions, no controls (lanes.js moves them on its own). Drift the
 		// same (drift.js).
 		if ( WP_Swiper_Settings::is_collage( $settings ) || WP_Swiper_Settings::is_lanes( $settings ) || WP_Swiper_Settings::is_drift( $settings ) ) {
-			$settings['direction']  = 'horizontal';
+			$settings               = self::one_direction( $settings, 'horizontal' );
 			$settings['image_fit']  = 'cover';
 			$settings['navigation'] = false;
 			$settings['keyboard']   = false;

@@ -127,7 +127,7 @@
 			// Lanes: the first lane's way named for rows or columns (up or down);
 			// its Pause on hover not for a background (no pointer reaches it).
 			if ( i18n.marqueeDirections ) {
-				var laneNames = i18n.marqueeDirections[ $( '#wp-swiper-lanes_orientation' ).val() === 'columns' ? 'vertical' : 'horizontal' ];
+				var laneNames = i18n.marqueeDirections[ shared.valueOn( 'lanes_orientation' ) === 'columns' ? 'vertical' : 'horizontal' ];
 				$( '#wp-swiper-lanes_direction option' ).each( function () {
 					if ( laneNames[ this.value ] ) {
 						this.textContent = laneNames[ this.value ];

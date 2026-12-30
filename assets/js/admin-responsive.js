@@ -14,6 +14,16 @@
 		shared.showFieldDevice = showFieldDevice;
 		shared.syncTiles = syncTiles;
 
+		shared.valueOn = valueOn;
+
+		// A select's value on a device (the one shown unless given): its own or
+		// the larger screen's.
+		function valueOn( name, device ) {
+			var own = '#wp-swiper-' + name;
+			var shown = device || shared.currentDevice || 'desktop';
+			return ( shown === 'mobile' && $( own + '_mobile' ).val() ) || ( shown !== 'desktop' && $( own + '_tablet' ).val() ) || $( own ).val();
+		}
+
 		// Responsive fields: desktop / tablet / mobile switcher.
 		function syncResponsive( $field ) {
 			var $inputs = $field.find( '.wp-swiper-devices__input' );

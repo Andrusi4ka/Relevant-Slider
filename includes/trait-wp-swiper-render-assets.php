@@ -161,6 +161,8 @@ trait WP_Swiper_Render_Assets {
 		// The sliders themselves, after Swiper and frontend.js (enqueue()): a
 		// page with only a Collage or Art does without them.
 		wp_register_script( 'wp-swiper-slider', WP_SWIPER_URL . 'assets/js/slider.js', array( 'swiper', 'wp-swiper' ), wp_swiper_asset_version( 'assets/js/slider.js' ), true );
+		// Only for a slider whose Direction differs between devices (slider_markup()).
+		wp_register_script( 'wp-swiper-direction', WP_SWIPER_URL . 'assets/js/direction.js', array( 'wp-swiper-slider' ), wp_swiper_asset_version( 'assets/js/direction.js' ), true );
 		wp_localize_script(
 			'wp-swiper',
 			'wpSwiperI18n',

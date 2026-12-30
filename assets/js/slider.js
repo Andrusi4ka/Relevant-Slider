@@ -1881,9 +1881,10 @@
 			}
 		}
 
-		var described = config.descriptions ? descriptionsBox( el ) : null;
-		if ( described ) {
-			descriptions( described, controller, config );
+		// For direction.js.
+		el.wpSwiperController = controller;
+		if ( config.descriptions && descriptionsBox( el ) ) {
+			descriptions( descriptionsBox( el ), controller, config );
 		}
 
 		if ( config.lightbox ) {

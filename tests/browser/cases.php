@@ -30,6 +30,20 @@ $shadow = array(
 
 return array(
 	'slide'            => array( 'settings' => $slider + array( 'effect' => 'slide' ) ),
+	// Another direction on the phone (direction.spec.js, no snapshots).
+	'turn-slide'       => array( 'settings' => $slider + array( 'effect' => 'slide', 'direction_mobile' => 'vertical', 'pagination_position' => 'bottom-left' ), 'descriptions' => true ),
+	'turn-back'        => array( 'settings' => $slider + array( 'effect' => 'slide', 'direction' => 'vertical', 'direction_mobile' => 'horizontal', 'loop' => '1' ), 'descriptions' => true ),
+	'turn-expand'      => array( 'settings' => $slider + array( 'effect' => 'slide', 'direction_mobile' => 'vertical', 'expand_active' => '1', 'active_width' => '40', 'slides_per_view' => '3', 'loop' => '1', 'space_between' => '12' ), 'captions' => true ),
+	'turn-cube'        => array( 'settings' => $slider + array( 'effect' => 'cube', 'direction_mobile' => 'vertical' ) ),
+	'turn-coverflow'   => array( 'settings' => $slider + array( 'effect' => 'coverflow', 'direction_mobile' => 'vertical' ) ),
+	'turn-flip'        => array( 'settings' => $slider + array( 'effect' => 'flip', 'direction_mobile' => 'vertical' ) ),
+	'turn-cards'       => array( 'settings' => $slider + array( 'effect' => 'cards', 'direction_mobile' => 'vertical' ) ),
+	'turn-creative'    => array( 'settings' => $slider + array( 'effect' => 'creative', 'creative_style' => 'carousel', 'direction_mobile' => 'vertical' ) ),
+	'turn-thumbs'      => array( 'settings' => $slider + array( 'effect' => 'thumbs', 'direction_mobile' => 'vertical' ) ),
+	'turn-marquee'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'marquee' => '1', 'slides_per_view' => '3', 'direction_mobile' => 'vertical' ) ),
+	'turn-auto-height' => array( 'settings' => array( 'height' => '', 'height_unit' => 'auto' ) + $slider + array( 'effect' => 'slide', 'direction_mobile' => 'vertical' ) ),
+	'turn-background'  => array( 'settings' => $slider + array( 'effect' => 'slide', 'background' => '1', 'background_class' => 'fixture-bg', 'background_controls' => '1', 'direction_mobile' => 'vertical' ), 'block' => true ),
+	'turn-lanes'       => array( 'settings' => $slider + array( 'effect' => 'lanes', 'lanes_orientation_mobile' => 'columns' ) ),
 	// Drag with the mouse off (mouse-drag.spec.js, no snapshots).
 	'slide-no-mouse-drag' => array( 'settings' => array_diff_key( $slider, array( 'mouse_drag' => 1 ) ) + array( 'effect' => 'slide' ) ),
 	// Continuous scroll with an own image as the separator that turns (separator-spin.spec.js, no snapshots).

@@ -115,7 +115,7 @@
 			// On the slide (description_on_slide()): a vertical slider's too.
 			var placeable = ! art && ! s.background && ! s.marquee && ! s.collage && ! s.lanes && ! s.drift;
 			var onSlide = placeable && $( '#wp-swiper-description_place' ).val() === 'slide';
-			var describable = art || onSlide || ( placeable && ! s.vertical );
+			var describable = art || onSlide || ( placeable && ! s.verticalEverywhere );
 			var described = hasDescriptions();
 			shared.descriptionsOnSlides = onSlide && described;
 			field( 'description_place' ).toggle( placeable );

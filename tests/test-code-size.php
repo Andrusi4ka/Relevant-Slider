@@ -23,8 +23,8 @@ class Test_WP_Swiper_Code_Size extends WP_Swiper_TestCase {
 		'collage.js'         => array( 1349, 350, 59 ),
 		'drift.js'           => array( 428, 104, 97 ),
 		'frontend.js'        => array( 1025, 92, 260 ),
-		'lanes.js'           => array( 366, 104, 27 ),
-		'slider.js'          => array( 2293, 108, 388 ),
+		'lanes.js'           => array( 365, 104, 27 ),
+		'slider.js'          => array( 2292, 108, 388 ),
 	);
 
 	/**

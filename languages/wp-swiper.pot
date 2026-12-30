@@ -2,42 +2,42 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Relevant Slider 4.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-swiper-main\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T01:33:08+01:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"POT-Creation-Date: 2026-12-30T08:48:12+01:00\n"
+"Project-Id-Version: Relevant Slider 4.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-swiper-main\n"
 "X-Domain: wp-swiper\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: wp-swiper.php
-#: includes/class-wp-swiper-wpbakery.php:59
+#: wp-swiper.php:3
 #: wp-swiper.php:74
+#: includes/class-wp-swiper-wpbakery.php:59
 msgid "Relevant Slider"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: wp-swiper.php
+#: wp-swiper.php:4
 msgid "https://github.com/Andrusi4ka/Relevant-Slider"
 msgstr ""
 
 #. Description of the plugin
-#: wp-swiper.php
+#: wp-swiper.php:5
 msgid "Image sliders powered by Swiper. Build a slider from the media library, pick an effect and insert it with a shortcode or the WPBakery element."
 msgstr ""
 
 #. Author of the plugin
-#: wp-swiper.php
+#: wp-swiper.php:9
 msgid "Relevant AS"
 msgstr ""
 
 #. Author URI of the plugin
-#: wp-swiper.php
+#: wp-swiper.php:10
 msgid "https://relevant.no/"
 msgstr ""
 
@@ -313,7 +313,7 @@ msgstr ""
 #: includes/art-fields/content.php:302
 #: includes/settings-fields/layout-drift.php:51
 #: includes/settings-fields/layout-image.php:65
-#: includes/settings-fields/layout-lanes.php:67
+#: includes/settings-fields/layout-lanes.php:66
 #: includes/trait-wp-swiper-admin-assets.php:163
 msgid "Left to right"
 msgstr ""
@@ -348,7 +348,7 @@ msgstr ""
 #: includes/art-fields/content.php:337
 #: includes/settings-fields/general.php:117
 #: includes/settings-fields/layout-collage.php:372
-#: includes/settings-fields/layout-lanes.php:98
+#: includes/settings-fields/layout-lanes.php:97
 msgid "Pause on hover"
 msgstr ""
 
@@ -392,12 +392,12 @@ msgstr ""
 #: includes/art-fields/style.php:84
 #: includes/art-fields/style.php:186
 #: includes/settings-fields/layout-collage.php:147
-#: includes/settings-fields/layout-lanes.php:27
+#: includes/settings-fields/layout-lanes.php:26
 msgid "Columns"
 msgstr ""
 
 #: includes/art-fields/style.php:96
-#: includes/settings-fields/layout-lanes.php:26
+#: includes/settings-fields/layout-lanes.php:25
 msgid "Rows"
 msgstr ""
 
@@ -505,7 +505,7 @@ msgstr ""
 #: includes/art-fields/style.php:243
 #: includes/art-fields/text-mask.php:182
 #: includes/settings-fields/layout-collage.php:181
-#: includes/settings-fields/layout-lanes.php:108
+#: includes/settings-fields/layout-lanes.php:107
 #: includes/settings-fields/layout-look.php:66
 msgid "Gap (px)"
 msgstr ""
@@ -893,6 +893,7 @@ msgstr ""
 
 #. translators: 1: screen width in px, 2: a device's name (Tablet, Desktop).
 #: includes/class-wp-swiper-preview.php:165
+#, php-format
 msgid "Turned sideways the screen is %1$dpx wide: the slider takes the %2$s settings, as it does on the site."
 msgstr ""
 
@@ -908,24 +909,25 @@ msgstr ""
 msgid "The preview is not available any more: reload the page."
 msgstr ""
 
-#: includes/class-wp-swiper-render.php:131
+#: includes/class-wp-swiper-render.php:133
 msgid "Relevant Slider: slider not found or not published."
 msgstr ""
 
-#: includes/class-wp-swiper-render.php:154
+#: includes/class-wp-swiper-render.php:156
 msgid "Relevant Slider: this slider has no slides yet."
 msgstr ""
 
-#: includes/class-wp-swiper-render.php:168
+#: includes/class-wp-swiper-render.php:170
 msgid "Relevant Slider: Lanes show photos only, and this slider has none."
 msgstr ""
 
-#: includes/class-wp-swiper-render.php:169
+#: includes/class-wp-swiper-render.php:171
 msgid "Relevant Slider: Drift shows photos only, and this slider has none."
 msgstr ""
 
 #. translators: %d: slide number.
-#: includes/class-wp-swiper-render.php:345
+#: includes/class-wp-swiper-render.php:353
+#, php-format
 msgid "Go to slide %d"
 msgstr ""
 
@@ -989,6 +991,7 @@ msgstr ""
 
 #. translators: 1: an action (Edit sliders), 2: a role (Editor).
 #: includes/class-wp-swiper-roles.php:250
+#, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
@@ -1047,6 +1050,7 @@ msgstr ""
 
 #. translators: %s: plugin version.
 #: includes/class-wp-swiper-whats-new.php:198
+#, php-format
 msgid "Relevant Slider has been updated to %s."
 msgstr ""
 
@@ -1056,13 +1060,14 @@ msgstr ""
 
 #. translators: %s: plugin version.
 #: includes/class-wp-swiper-whats-new.php:216
+#, php-format
 msgid "What's new in Relevant Slider %s"
 msgstr ""
 
 #: includes/class-wp-swiper-whats-new.php:219
 #: includes/trait-wp-swiper-admin-modals.php:36
 #: includes/trait-wp-swiper-admin-modals.php:142
-#: includes/trait-wp-swiper-render-assets.php:169
+#: includes/trait-wp-swiper-render-assets.php:171
 msgid "Close"
 msgstr ""
 
@@ -1089,6 +1094,7 @@ msgstr ""
 
 #. translators: %s: link to the sliders screen
 #: includes/class-wp-swiper-wpbakery.php:76
+#, php-format
 msgid "Create and edit sliders under %s."
 msgstr ""
 
@@ -2417,7 +2423,7 @@ msgid "How many photos drift across the block at a time. With more photos than t
 msgstr ""
 
 #: includes/settings-fields/layout-drift.php:34
-#: includes/settings-fields/layout-lanes.php:49
+#: includes/settings-fields/layout-lanes.php:48
 msgid "Speed (px/s)"
 msgstr ""
 
@@ -2427,7 +2433,7 @@ msgstr ""
 
 #: includes/settings-fields/layout-drift.php:50
 #: includes/settings-fields/layout-image.php:64
-#: includes/settings-fields/layout-lanes.php:66
+#: includes/settings-fields/layout-lanes.php:65
 #: includes/trait-wp-swiper-admin-assets.php:162
 msgid "Right to left"
 msgstr ""
@@ -2466,17 +2472,17 @@ msgstr ""
 
 #: includes/settings-fields/layout-drift.php:101
 #: includes/settings-fields/layout-effects.php:37
-#: includes/settings-fields/layout-lanes.php:123
+#: includes/settings-fields/layout-lanes.php:122
 msgid "Image proportions"
 msgstr ""
 
 #: includes/settings-fields/layout-drift.php:106
-#: includes/settings-fields/layout-lanes.php:127
+#: includes/settings-fields/layout-lanes.php:126
 msgid "Original"
 msgstr ""
 
 #: includes/settings-fields/layout-drift.php:114
-#: includes/settings-fields/layout-lanes.php:135
+#: includes/settings-fields/layout-lanes.php:134
 msgid "Width to height of every photo, cropped to fit. Original: each photo as its own proportions make it."
 msgstr ""
 
@@ -2700,7 +2706,7 @@ msgid "Scroll speed (px/s)"
 msgstr ""
 
 #: includes/settings-fields/layout-image.php:60
-#: includes/settings-fields/layout-lanes.php:62
+#: includes/settings-fields/layout-lanes.php:61
 msgid "Scroll direction"
 msgstr ""
 
@@ -2831,39 +2837,39 @@ msgstr ""
 msgid "Auto (empty): as long as a slide is shown with Autoplay (its delay plus the transition speed); without Autoplay, 6000."
 msgstr ""
 
-#: includes/settings-fields/layout-lanes.php:36
+#: includes/settings-fields/layout-lanes.php:35
 msgid "Number of lanes"
 msgstr ""
 
-#: includes/settings-fields/layout-lanes.php:44
+#: includes/settings-fields/layout-lanes.php:43
 msgid "How many lanes share the block: rows its height, columns its width. With a tilt, more of them are drawn past the edges, so the corners are never empty."
 msgstr ""
 
-#: includes/settings-fields/layout-lanes.php:69
+#: includes/settings-fields/layout-lanes.php:68
 msgid "Of the first lane (the top row, the left column)."
 msgstr ""
 
-#: includes/settings-fields/layout-lanes.php:74
+#: includes/settings-fields/layout-lanes.php:73
 msgid "Neighbours the other way"
 msgstr ""
 
-#: includes/settings-fields/layout-lanes.php:77
+#: includes/settings-fields/layout-lanes.php:76
 msgid "Every other lane moves in the opposite direction. Off: all of them the same way."
 msgstr ""
 
-#: includes/settings-fields/layout-lanes.php:83
+#: includes/settings-fields/layout-lanes.php:82
 msgid "Tilt (°)"
 msgstr ""
 
-#: includes/settings-fields/layout-lanes.php:91
+#: includes/settings-fields/layout-lanes.php:90
 msgid "The lanes turned as a whole: + clockwise, 0 straight. They grow past the block's edges so that it stays filled."
 msgstr ""
 
-#: includes/settings-fields/layout-lanes.php:101
+#: includes/settings-fields/layout-lanes.php:100
 msgid "All the lanes stop where they are while the pointer is over them. Not for a background."
 msgstr ""
 
-#: includes/settings-fields/layout-lanes.php:116
+#: includes/settings-fields/layout-lanes.php:115
 msgid "Between the photos and between the lanes."
 msgstr ""
 
@@ -3109,6 +3115,7 @@ msgstr ""
 
 #. translators: %d: slide number.
 #: includes/trait-wp-swiper-admin-assets.php:66
+#, php-format
 msgid "Slide %d"
 msgstr ""
 
@@ -3130,6 +3137,7 @@ msgstr ""
 
 #. translators: 1: percent across the image, 2: percent down it.
 #: includes/trait-wp-swiper-admin-assets.php:73
+#, php-format
 msgid "Kept in view: %1$s%% across, %2$s%% down."
 msgstr ""
 
@@ -3139,6 +3147,7 @@ msgstr ""
 
 #. translators: %s: file name.
 #: includes/trait-wp-swiper-admin-assets.php:77
+#, php-format
 msgid "%s: read when the preview updates or the slider is saved."
 msgstr ""
 
@@ -3231,6 +3240,7 @@ msgstr ""
 
 #. translators: 1: screen width in px, 2: a device's name (Tablet, Desktop).
 #: includes/trait-wp-swiper-admin-assets.php:152
+#, php-format
 msgid "The screen is %1$spx wide: the slider takes the %2$s settings, as it does on the site."
 msgstr ""
 
@@ -3332,16 +3342,19 @@ msgstr ""
 
 #. translators: %s: a Style's name.
 #: includes/trait-wp-swiper-admin-fields.php:171
+#, php-format
 msgid "%s (coming soon)"
 msgstr ""
 
 #. translators: %s: title of the slider cloned.
 #: includes/trait-wp-swiper-admin-list.php:42
+#, php-format
 msgid "%s (copy)"
 msgstr ""
 
 #. translators: %s: slider title.
 #: includes/trait-wp-swiper-admin-list.php:93
+#, php-format
 msgid "Clone &#8220;%s&#8221;"
 msgstr ""
 
@@ -3514,6 +3527,7 @@ msgstr ""
 
 #. translators: %s: effect name, as in the Effect list (Slide, Collage…).
 #: includes/trait-wp-swiper-admin-settings.php:196
+#, php-format
 msgid "What %s can do"
 msgstr ""
 
@@ -3684,24 +3698,24 @@ msgstr ""
 msgid "Next slide"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-assets.php:168
+#: includes/trait-wp-swiper-render-assets.php:170
 msgid "Image viewer"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-assets.php:170
+#: includes/trait-wp-swiper-render-assets.php:172
 msgid "Previous image"
 msgstr ""
 
-#: includes/trait-wp-swiper-render-assets.php:171
+#: includes/trait-wp-swiper-render-assets.php:173
 msgid "Next image"
 msgstr ""
 
 #. translators: %s: video title.
 #: includes/trait-wp-swiper-render-media.php:73
+#, php-format
 msgid "Play video: %s"
 msgstr ""
 
-#. translators: %s: video title.
 #: includes/trait-wp-swiper-render-media.php:73
 msgid "Play video"
 msgstr ""
@@ -3710,13 +3724,14 @@ msgstr ""
 msgid "Relevant Slider: this slider is set to be a background, but has no parent block class (Background)."
 msgstr ""
 
-#. translators: %s: CSS class name(s).
 #: includes/trait-wp-swiper-render-prepare.php:208
+#, php-format
 msgid "Relevant Slider: no block with the class “%s” around this slider, so it is not a background. Give that class to its row or column."
 msgstr ""
 
 #. translators: %d: number of shapes.
 #: includes/trait-wp-swiper-svg-shape-windows.php:79
+#, php-format
 msgid "%d shape"
 msgid_plural "%d shapes"
 msgstr[0] ""
@@ -3724,6 +3739,7 @@ msgstr[1] ""
 
 #. translators: %d: number of objects left out.
 #: includes/trait-wp-swiper-svg-shape-windows.php:82
+#, php-format
 msgid "%d object left out (no fill, hidden or text)"
 msgid_plural "%d objects left out (no fill, hidden or text)"
 msgstr[0] ""
@@ -3731,6 +3747,7 @@ msgstr[1] ""
 
 #. translators: 1: number of shapes left out, 2: the most shapes kept.
 #: includes/trait-wp-swiper-svg-shape-windows.php:86
+#, php-format
 msgid "%1$d more left out: at most %2$d shapes"
 msgid_plural "%1$d more left out: at most %2$d shapes"
 msgstr[0] ""

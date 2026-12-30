@@ -25,7 +25,7 @@
 
 	/**
 	 * @param {Element} el     The .wp-swiper-lanes block.
-	 * @param {Object}  config { columns, count, gap, tilt (per device), speed,
+	 * @param {Object}  config { columns (true, or per device), count, gap, tilt (per device), speed,
 	 *                         reverse, alternate, pause, ratio (0: each photo's
 	 *                         own), fill (false or per device), lightbox (false
 	 *                         or { radius }) }.
@@ -45,7 +45,7 @@
 		// A background: moved into its block before it is measured.
 		shared.background( root );
 
-		var columns = !! config.columns;
+		var columns = false; // Of the device in view (layout()).
 		var speed = Math.max( 5, Number( config.speed ) || 40 );
 		// Each lane: { animation, duration } (no animation with reduced motion).
 		var moves = [];
@@ -145,11 +145,7 @@
 				if ( ! move.animation ) {
 					return;
 				}
-				if ( stopped() ) {
-					move.animation.pause();
-				} else {
-					move.animation.play();
-				}
+				move.animation[ stopped() ? 'pause' : 'play' ]();
 			} );
 		}
 
@@ -212,6 +208,9 @@
 				return;
 			}
 			last = key;
+			columns = typeof config.columns === 'object' ? config.columns[ device ] : !! config.columns;
+			root.classList.toggle( 'wp-swiper--lanes-columns', columns );
+			root.classList.toggle( 'wp-swiper--lanes-rows', ! columns );
 
 			var count = Math.max( 1, Number( config.count[ device ] ) || 1 );
 			var gap = Math.max( 0, Number( config.gap[ device ] ) || 0 );

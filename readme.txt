@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.2.0
+Stable tag: 4.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,12 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 4.3.0 =
+* Direction per device (Layout): a slider can be horizontal on the desktop and vertical on the phone, or the other way round. For Slide, Cube, Coverflow, Flip, Cards, Creative and Thumbnails (not with the Fade transition). When a phone or tablet is turned, the slider changes direction at the slide it was at.
+* Lanes: rows or columns per device too.
+* The settings that depend on the direction (the height, the pagination's position, the image alignment) follow the device you are editing. Descriptions under the slider show on the devices where it is horizontal.
+* Sliders made before look and work as they did: tablet and mobile inherit the direction until you choose another.
 
 = 4.2.0 =
 * A new pagination, Scrollbar: a line with a handle to drag. The slides follow the handle, a click on the line goes there, and the handle follows the slides. Its height, colors, width, position and offset are those of the Progress bars, and each device can have it or another type. For the Slide effect, without Make the active slide wider. Infinite loop is off with it, as a scrollbar has a start and an end; the saved choice comes back with another pagination.

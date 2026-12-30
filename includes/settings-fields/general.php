@@ -51,8 +51,8 @@ return array(
 		'effects'   => array( 'slide', 'cube', 'coverflow', 'flip', 'cards', 'creative', 'thumbs' ),
 		'label'     => __( 'Direction', 'wp-swiper' ),
 		'type'      => 'select',
-		// Shown as a row of buttons (admin.js keeps the select behind them).
-		'segmented' => true,
+		// Where devices differ: direction.js.
+		'responsive' => true,
 		'default'   => 'horizontal',
 		'choices' => array(
 			'horizontal' => __( 'Horizontal', 'wp-swiper' ),
