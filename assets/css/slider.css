@@ -943,6 +943,58 @@
 	}
 }
 
+/* Scrollbar pagination (slider.js scrollbar()): a line with a handle to drag,
+   in the bars' height and the pagination's colors; its padding is there to
+   catch the pointer. Beside a vertical slider as long as the slides. */
+.wp-swiper-scroll__track {
+	position: relative;
+	box-sizing: content-box;
+	height: var(--wp-swiper-progress-h);
+	padding: 8px 0;
+	touch-action: none;
+	cursor: pointer;
+}
+
+.wp-swiper-scroll__track::before {
+	content: "";
+	position: absolute;
+	inset: 8px 0;
+	border-radius: 999px;
+	background: var(--swiper-pagination-bullet-inactive-color, #fff);
+	opacity: var(--swiper-pagination-bullet-inactive-opacity, 0.5);
+}
+
+.wp-swiper-scroll__handle {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--swiper-pagination-color, #fff);
+	cursor: grab;
+}
+
+.wp-swiper-scroll__handle:active {
+	cursor: grabbing;
+}
+
+.wp-swiper .swiper-pagination.wp-swiper-scroll.swiper-pagination-vertical {
+	top: 16px;
+	bottom: 16px;
+	align-self: stretch;
+	transform: none;
+}
+
+.wp-swiper-scroll.swiper-pagination-vertical .wp-swiper-scroll__track {
+	box-sizing: border-box;
+	width: calc(var(--wp-swiper-progress-h) + 16px);
+	height: 100%;
+	padding: 0 8px;
+}
+
+.wp-swiper-scroll.swiper-pagination-vertical .wp-swiper-scroll__track::before {
+	inset: 0 8px;
+}
+
 .wp-swiper .swiper-pagination.wp-swiper-progress {
 	display: flex;
 	gap: var(--wp-swiper-progress-g);

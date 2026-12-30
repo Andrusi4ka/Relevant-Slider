@@ -48,6 +48,26 @@ class Test_WP_Swiper_Pagination_Devices extends WP_Swiper_TestCase {
 		$this->assertFalse( $config['progress'] );
 	}
 
+	public function test_a_scrollbar_has_no_loop() {
+		$scroll = array( 'effect' => 'slide', 'loop' => '1', 'pagination' => 'scrollbar', 'pagination_progress_height' => '6' );
+		$html   = $this->render( $scroll );
+		$config = $this->config( $html );
+		$this->assertSame( 'scrollbar', $config['pagination'] );
+		$this->assertFalse( $config['loop'] );
+		$this->assertStringContainsString( '--wp-swiper-progress-height:6px', $this->root_style( $html ) );
+		$this->assertStringNotContainsString( '--wp-swiper-progress-gap', $this->root_style( $html ) );
+		// On one device: no loop there either (one slider for them all).
+		$this->assertFalse( $this->config( $this->render( array( 'effect' => 'slide', 'loop' => '1', 'pagination_mobile' => 'scrollbar' ) ) )['loop'] );
+	}
+
+	public function test_bullets_where_a_scrollbar_cannot_be() {
+		foreach ( array( array( 'effect' => 'fade' ), array( 'effect' => 'cube' ), array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '4' ) ) as $settings ) {
+			$config = $this->config( $this->render( array( 'pagination' => 'scrollbar', 'loop' => '1' ) + $settings ) );
+			$this->assertSame( 'bullets', $config['pagination'], wp_json_encode( $settings ) );
+			$this->assertTrue( $config['loop'], wp_json_encode( $settings ) );
+		}
+	}
+
 	public function test_none_anywhere_is_none() {
 		$html = $this->render( array( 'pagination' => 'none' ) );
 		$this->assertFalse( $this->config( $html )['pagination'] );
@@ -75,7 +95,7 @@ class Test_WP_Swiper_Pagination_Devices extends WP_Swiper_TestCase {
 		$js = file_get_contents( WP_SWIPER_DIR . 'assets/js/slider.js' );
 		$this->assertStringContainsString( 'function paginate( pager, controller, config, swiper )', $js );
 		// Swiper's own pagination only with one type everywhere.
-		$this->assertStringContainsString( "config.pagination !== 'progress' && ! config.paginationTypes", $js );
+		$this->assertStringContainsString( "[ 'bullets', 'fraction' ].indexOf( config.pagination ) !== -1 && config.copies === 1 && ! config.paginationTypes", $js );
 		$this->assertStringContainsString( '.wp-swiper .swiper-pagination[hidden]', file_get_contents( WP_SWIPER_DIR . 'assets/css/slider.css' ) );
 		// The editor: the fields of every type some device uses.
 		$this->assertStringContainsString( "$( '#wp-swiper-pagination_mobile' ).val() || tabletType", $this->admin_js() );

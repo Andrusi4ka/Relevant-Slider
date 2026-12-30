@@ -167,3 +167,24 @@ test( 'Background: "Show arrows and pagination" unlocks them; Pagination by devi
 	}
 	expect( errors.filter( ( text ) => ! /Permissions policy violation: unload/.test( text ) ) ).toEqual( [] );
 } );
+
+test( 'Scrollbar: its fields, no loop with it, for a slider that moves as a strip', async ( { page } ) => {
+	const errors = await edit( page, 'scrollbar' );
+	await openFieldPage( page, 'pagination' );
+	const option = page.locator( '#wp-swiper-pagination option[value="scrollbar"]' );
+	const loop = page.locator( '#wp-swiper-loop' );
+	await expect( page.locator( '#wp-swiper-pagination' ) ).toHaveValue( 'scrollbar' );
+	await expect( page.locator( '[data-field="pagination_progress_height"]' ) ).toBeVisible();
+	await expect( page.locator( '[data-field="pagination_progress_gap"]' ) ).toBeHidden();
+	await expect( loop ).toBeDisabled();
+	await expect( loop ).not.toBeChecked();
+	await expect( frame( page ).locator( '.wp-swiper-scroll__handle' ) ).toHaveCount( 1 );
+	// Another type: the loop as it was.
+	await page.selectOption( '#wp-swiper-pagination', 'bullets' );
+	await expect( loop ).toBeEnabled();
+	await expect( loop ).toBeChecked();
+	expect( await option.evaluate( ( node ) => node.hidden ) ).toBe( false );
+	await page.selectOption( '#wp-swiper-effect', 'fade' );
+	expect( await option.evaluate( ( node ) => node.hidden ) ).toBe( true );
+	expect( errors ).toEqual( [] );
+} );

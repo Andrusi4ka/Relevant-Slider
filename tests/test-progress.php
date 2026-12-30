@@ -147,7 +147,7 @@ class Test_WP_Swiper_Progress extends WP_Swiper_TestCase {
 		$slider = file_get_contents( WP_SWIPER_DIR . 'assets/js/slider.js' );
 		$this->assertStringContainsString( 'function progressBars( pager, controller, config, swiper )', $slider );
 		// Never Swiper's own pagination for it.
-		$this->assertStringContainsString( "config.pagination !== 'progress'", $slider );
+		$this->assertStringContainsString( "[ 'bullets', 'fraction' ].indexOf( config.pagination ) !== -1", $slider );
 		$this->assertStringContainsString( "'pagination_progress_labels'", $this->admin_js() );
 		$this->assertStringContainsString( "'--wp-swiper-progress-label-color'", $slider );
 		$this->assertStringContainsString( "'caption_color', 'description_color', 'label_color'", file_get_contents( WP_SWIPER_DIR . 'assets/js/admin-colors.js' ) );

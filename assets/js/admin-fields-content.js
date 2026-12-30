@@ -155,10 +155,25 @@
 			var desktopType = $( '#wp-swiper-pagination' ).val();
 			var tabletType = $( '#wp-swiper-pagination_tablet' ).val() || desktopType;
 			var types = [ desktopType, tabletType, $( '#wp-swiper-pagination_mobile' ).val() || tabletType ];
+			// Scrollbar (WP_Swiper_Settings::can_scrollbar()): offered where it can be,
+			// bullets in its place elsewhere; no loop with it.
+			var canScroll = s.slide && ! s.background && ! s.expand && ! s.marquee;
+			field( 'pagination' ).find( 'option[value="scrollbar"]' ).each( function () {
+				this.hidden = ! canScroll && ! this.selected;
+			} );
+			if ( ! canScroll ) {
+				types = types.map( function ( type ) {
+					return 'scrollbar' === type ? 'bullets' : type;
+				} );
+			}
 			var uses = function ( type ) {
 				return types.indexOf( type ) !== -1;
 			};
-			var paginated = uses( 'bullets' ) || uses( 'fraction' ) || uses( 'progress' );
+			var scrolls = uses( 'scrollbar' );
+			if ( scrolls ) {
+				shared.lockLoop( true, false );
+			}
+			var paginated = uses( 'bullets' ) || uses( 'fraction' ) || uses( 'progress' ) || scrolls;
 			field( 'pagination_position' ).toggle( paginated && ! s.vertical );
 			field( 'pagination_position_vertical' ).toggle( paginated && s.vertical );
 			field( 'pagination_placement' ).toggle( paginated );
@@ -173,15 +188,16 @@
 			} );
 			field( 'pagination_fraction_size' ).toggle( uses( 'fraction' ) );
 			// Progress bars: their sizes and labels.
-			[ 'pagination_progress_labels', 'pagination_progress_height', 'pagination_progress_gap', 'pagination_progress_width' ].forEach( function ( name ) {
+			[ 'pagination_progress_labels', 'pagination_progress_gap', 'pagination_progress_width' ].forEach( function ( name ) {
 				field( name ).toggle( progress );
 			} );
+			field( 'pagination_progress_height' ).toggle( progress || scrolls );
 			field( 'pagination_progress_font_size' ).toggle( progress && $( '#wp-swiper-pagination_progress_labels' ).val() !== 'none' );
 			field( 'pagination_colors' ).toggle( paginated );
 			var ownColors = paginated && $( '#wp-swiper-pagination_colors' ).is( ':checked' );
 			field( 'pagination_color' ).toggle( ownColors );
 			// The others' colour: the bullets' and the bars' (their track and labels).
-			field( 'pagination_inactive_color' ).toggle( ownColors && ( bullets || progress ) );
+			field( 'pagination_inactive_color' ).toggle( ownColors && ( bullets || progress || scrolls ) );
 		}
 	};
 }( jQuery ) );

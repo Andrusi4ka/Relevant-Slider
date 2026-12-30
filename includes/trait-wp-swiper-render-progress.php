@@ -14,22 +14,23 @@ trait WP_Swiper_Render_Progress {
 
 	/**
 	 * The bars' height, gap, width and label size per device, where set
-	 * ("--wp-swiper-progress-height-tablet:4px"...); none without the bars.
+	 * ("--wp-swiper-progress-height-tablet:4px"...); a Scrollbar's height alone;
+	 * none without either.
 	 *
 	 * @param array $settings Slider settings.
 	 * @return array
 	 */
 	private static function progress_style( $settings ) {
 		$style = array();
-		if ( ! WP_Swiper_Settings::has_pagination( $settings, 'progress' ) ) {
-			return $style;
+		$sizes = array();
+		if ( WP_Swiper_Settings::has_pagination( $settings, 'progress' ) || WP_Swiper_Settings::has_pagination( $settings, 'scrollbar' ) ) {
+			$sizes['progress-height'] = 'pagination_progress_height';
 		}
-		$sizes = array(
-			'progress-height' => 'pagination_progress_height',
-			'progress-gap'    => 'pagination_progress_gap',
-			'progress-width'  => 'pagination_progress_width',
-			'progress-font'   => 'pagination_progress_font_size',
-		);
+		if ( WP_Swiper_Settings::has_pagination( $settings, 'progress' ) ) {
+			$sizes['progress-gap']   = 'pagination_progress_gap';
+			$sizes['progress-width'] = 'pagination_progress_width';
+			$sizes['progress-font']  = 'pagination_progress_font_size';
+		}
 		foreach ( $sizes as $name => $key ) {
 			foreach ( WP_Swiper_Settings::responsive( $settings, $key ) as $device => $value ) {
 				if ( '' !== $value ) {

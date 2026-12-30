@@ -162,7 +162,7 @@ trait WP_Swiper_Settings_Layout {
 	 * tablet or mobile value takes the larger screen's).
 	 *
 	 * @param array $settings Slider settings.
-	 * @return array device => none|bullets|fraction|progress
+	 * @return array device => none|bullets|fraction|progress|scrollbar
 	 */
 	public static function pagination_types( $settings ) {
 		return self::responsive( $settings, 'pagination' );
@@ -172,7 +172,7 @@ trait WP_Swiper_Settings_Layout {
 	 * A pagination on some device; of this type, if one is given.
 	 *
 	 * @param array  $settings Slider settings.
-	 * @param string $type     bullets|fraction|progress, or '' for any.
+	 * @param string $type     bullets|fraction|progress|scrollbar, or '' for any.
 	 * @return bool
 	 */
 	public static function has_pagination( $settings, $type = '' ) {
@@ -182,6 +182,18 @@ trait WP_Swiper_Settings_Layout {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Whether a Scrollbar can move the slides: a strip with a start and an
+	 * end, so the Slide effect, not a background (it plays on its own) nor
+	 * the wider active slide (it changes by steps).
+	 *
+	 * @param array $settings Slider settings.
+	 * @return bool
+	 */
+	public static function can_scrollbar( $settings ) {
+		return 'slide' === $settings['effect'] && ! self::is_background( $settings ) && ! self::is_expand( $settings );
 	}
 
 	/**

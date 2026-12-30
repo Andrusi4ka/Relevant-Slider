@@ -57,8 +57,10 @@ return array(
 			'fraction' => __( 'Fraction (1 / 5)', 'wp-swiper' ),
 			// Not "progressbar": that value, from an old version, becomes Bullets (upgrade_*()).
 			'progress' => __( 'Progress bars', 'wp-swiper' ),
+			// Slide only (can_scrollbar()); no loop with it (scrollbar_settings()).
+			'scrollbar' => __( 'Scrollbar', 'wp-swiper' ),
 		),
-		'help'       => __( 'Tablet and mobile can have their own, or None: no pagination there.', 'wp-swiper' ),
+		'help'       => __( 'Tablet and mobile can have their own, or None: no pagination there. Scrollbar: a line with a handle to drag, for the Slide effect. It has a start and an end, so Infinite loop is off with it; with the wider active slide bullets show instead.', 'wp-swiper' ),
 	),
 	'pagination_position'   => array(
 		'section'    => 'advanced',

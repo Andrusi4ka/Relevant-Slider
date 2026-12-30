@@ -69,6 +69,7 @@
 		var lockSpeed = lockableValue( 'speed' );
 		var lockDelay = lockableValue( 'autoplay_delay' );
 		var lockLoop = lockable( 'loop', true ); // Both always loop.
+		shared.lockLoop = lockLoop;
 		var lockAutoplay = lockable( 'autoplay' );
 		var lockNavigation = lockable( 'navigation' );
 		var lockPagination = lockableValue( 'pagination', 'none' );

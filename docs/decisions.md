@@ -418,6 +418,21 @@
   - Тести: `test-pagination-place.php`; браузер — `pagination-place.spec.js`
     (випадки `pagination-place`, `pagination-place-progress`, без знімків).
 
+- **Pagination: Scrollbar** (2026-12-30, рішення користувача — «щоб прогрес
+  бар працював як скрол»): лінія з повзунком, який тягнуть; клік по лінії
+  веде туди; гортання слайдів рухає повзунок. Власний модуль Swiper
+  (`scrollbar`), бібліотек не додано.
+  - Лише ефект Slide, не фон і не «Make the active slide wider»
+    (`WP_Swiper_Settings::can_scrollbar()`); деінде — bullets.
+  - Скрол має початок і кінець, тож Infinite loop з ним вимкнено, навіть
+    коли Scrollbar лише на одному пристрої (слайдер один на всіх):
+    `scrollbar_settings()` на сайті, замок поля в редакторі. Збережене
+    значення loop не чіпаємо.
+  - Висота, кольори, ширина, місце й відступ — ті самі поля, що в
+    Progress bars.
+  - Тести: `test-pagination-devices.php`; браузер — `scrollbar.spec.js`,
+    `admin-progress.spec.js`.
+
 - **Layout однаковий для всіх ефектів** (2026-11-05): головний блок ефекту
   (Effect / Arrangement / Art чи Text mask) → **Size** → власні блоки
   ефекту (Content…, Slides, Letters, Strips) → Look → Zoom → Background.

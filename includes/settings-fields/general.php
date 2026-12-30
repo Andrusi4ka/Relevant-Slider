@@ -79,6 +79,7 @@ return array(
 		'label'   => __( 'Infinite loop', 'wp-swiper' ),
 		'type'    => 'checkbox',
 		'default' => true,
+		'help'    => __( 'Off with the Scrollbar pagination, which has a start and an end.', 'wp-swiper' ),
 	),
 	// Swiper's simulateTouch (slider.js): the mouse drags the slides as a
 	// finger does. Off: a finger still swipes them on a touch screen.

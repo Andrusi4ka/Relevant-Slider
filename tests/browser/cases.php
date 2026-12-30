@@ -214,6 +214,13 @@ return array(
 		'photos'   => 4,
 		'block'    => true,
 	),
+	// Scrollbar pagination (scrollbar.spec.js, no snapshots).
+	'scrollbar'        => array( 'settings' => array( 'pagination' => 'scrollbar', 'lightbox' => '' ) + $slider + array( 'effect' => 'slide', 'loop' => '1', 'slides_per_view' => '3.3', 'slides_per_view_mobile' => '1.3', 'space_between' => '12', 'pagination_placement' => 'outside', 'pagination_offset' => '40', 'pagination_width' => '80', 'pagination_progress_height' => '6', 'pagination_colors' => '1', 'pagination_color' => '#112233', 'pagination_inactive_color' => 'rgba(245,118,98,0.3)' ) ),
+	'scrollbar-inside' => array( 'settings' => array( 'pagination' => 'scrollbar' ) + $slider + array( 'effect' => 'slide' ) ),
+	'scrollbar-vertical' => array( 'settings' => array( 'pagination' => 'scrollbar' ) + $slider + array( 'effect' => 'slide', 'direction' => 'vertical', 'slides_per_view' => '2', 'pagination_placement' => 'outside' ) ),
+	'scrollbar-vertical-inside' => array( 'settings' => array( 'pagination' => 'scrollbar' ) + $slider + array( 'effect' => 'slide', 'direction' => 'vertical', 'slides_per_view' => '2' ) ),
+	'scrollbar-devices' => array( 'settings' => array( 'pagination' => 'bullets', 'pagination_mobile' => 'scrollbar' ) + $slider + array( 'effect' => 'slide' ) ),
+	'scrollbar-expand' => array( 'settings' => array( 'pagination' => 'scrollbar' ) + $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5', 'loop' => '1' ) ),
 	// Pagination per device (pagination-devices.spec.js, no snapshots): bullets,
 	// Progress bars on tablet, none on mobile.
 	'pagination-devices' => array(

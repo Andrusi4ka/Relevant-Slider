@@ -117,6 +117,27 @@ trait WP_Swiper_Render_Prepare {
 			$settings['keyboard']   = false;
 			$settings               = self::no_pagination( $settings );
 		}
+		return self::scrollbar_settings( $settings );
+	}
+
+	/**
+	 * With a Scrollbar on some device no loop, which has no end; bullets in its
+	 * place where it cannot be (can_scrollbar()).
+	 *
+	 * @param array $settings Slider settings.
+	 * @return array
+	 */
+	private static function scrollbar_settings( $settings ) {
+		if ( ! WP_Swiper_Settings::has_pagination( $settings, 'scrollbar' ) ) {
+			return $settings;
+		}
+		if ( WP_Swiper_Settings::can_scrollbar( $settings ) ) {
+			$settings['loop'] = false;
+			return $settings;
+		}
+		foreach ( array( 'pagination', 'pagination_tablet', 'pagination_mobile' ) as $key ) {
+			$settings[ $key ] = 'scrollbar' === $settings[ $key ] ? 'bullets' : $settings[ $key ];
+		}
 		return $settings;
 	}
 

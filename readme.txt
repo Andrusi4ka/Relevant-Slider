@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.1.0
+Stable tag: 4.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,9 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 4.2.0 =
+* A new pagination, Scrollbar: a line with a handle to drag. The slides follow the handle, a click on the line goes there, and the handle follows the slides. Its height, colors, width, position and offset are those of the Progress bars, and each device can have it or another type. For the Slide effect, without Make the active slide wider. Infinite loop is off with it, as a scrollbar has a start and an end; the saved choice comes back with another pagination.
 
 = 4.1.0 =
 * Descriptions on the slides can always show while the button keeps to hover: a new option, Always show the description (Description → Placement and transition), for sliders whose button and description show on hover. Off by default. Beside a wider active slide the description shows on the active one only, as before.
