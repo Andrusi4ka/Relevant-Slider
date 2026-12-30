@@ -225,7 +225,7 @@ trait WP_Swiper_Render_Slide {
 		$caption = empty( $slide['caption'] ) || ! $shown ? '' : WP_Swiper_Settings::sanitize_caption( $slide['caption'] );
 		$text    = $shown ? self::slide_description( $slide, $settings ) : '';
 		$button  = $shown ? WP_Swiper_Settings::button_markup( $slide, $settings, $caption . $text ) : '';
-		$more    = WP_Swiper_Settings::reveal_markup( $text . $button, $settings );
+		$more    = WP_Swiper_Settings::under_caption( $text, $button, $settings );
 		if ( '' === $caption ) {
 			// The button alone: no background behind it (button.css).
 			$class = '' === $text ? 'wp-swiper__caption--bare' : 'wp-swiper__caption--described';

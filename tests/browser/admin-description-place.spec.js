@@ -1,5 +1,5 @@
 // Where a slide's texts show, in the editor: the descriptions' Placement
-// (Description page), the captions on narrow slides (Layout page).
+// (Description page), the captions on narrow slides (Caption page).
 const { test, expect } = require( '@playwright/test' );
 const { setup, edit, openPage, frame } = require( './admin-kit.js' );
 
@@ -29,13 +29,38 @@ test( 'Placement: on the slide, its fields, the Caption page and a vertical slid
 
 test( 'Caption on narrow slides: with a wider active one only, and in the preview', async ( { page } ) => {
 	const errors = await edit( page, 'narrow-vertical' );
-	await openPage( page, 'layout' );
-	const row = page.locator( '[data-field="narrow_caption"]' );
+	await openPage( page, 'caption' );
+	const row = page.locator( '#wp-swiper-page-caption [data-field="narrow_caption"]' );
 	await expect( row ).toBeVisible();
 	await page.selectOption( '#wp-swiper-narrow_caption', 'normal' );
 	await page.click( '.wp-swiper-preview__update' );
 	await expect( frame( page ).locator( '.wp-swiper--narrow-normal' ) ).toHaveCount( 1 );
+	// Not without it, nor with another effect.
+	await page.selectOption( '#wp-swiper-effect', 'fade' );
+	await expect( row ).toBeHidden();
+	await page.selectOption( '#wp-swiper-effect', 'slide' );
+	await expect( row ).toBeVisible();
+	await openPage( page, 'layout' );
 	await page.locator( '[data-field="expand_active"] input[type="checkbox"]' ).uncheck();
+	await openPage( page, 'caption' );
+	await expect( row ).toBeHidden();
+	expect( errors ).toEqual( [] );
+} );
+
+test( 'Always show the description: while things show on hover, and in the preview', async ( { page } ) => {
+	const errors = await edit( page, 'reveal-slide' );
+	await openPage( page, 'description' );
+	const row = page.locator( '#wp-swiper-page-description [data-field="description_always"]' );
+	await expect( row ).toBeVisible();
+	await row.locator( 'input[type="checkbox"]' ).check( { force: true } );
+	await page.click( '.wp-swiper-preview__update' );
+	await expect( frame( page ).locator( '.wp-swiper__caption-text + .wp-swiper__description' ).first() ).toBeAttached();
+	await page.selectOption( '#wp-swiper-description_place', 'under' );
+	await expect( row ).toBeHidden();
+	await page.selectOption( '#wp-swiper-description_place', 'slide' );
+	await openPage( page, 'button' );
+	await page.selectOption( '#wp-swiper-button_reveal', 'always' );
+	await openPage( page, 'description' );
 	await expect( row ).toBeHidden();
 	expect( errors ).toEqual( [] );
 } );

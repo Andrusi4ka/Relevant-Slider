@@ -51,6 +51,22 @@ class Test_Description_Place extends WP_Swiper_TestCase {
 		$this->assertStringNotContainsString( 'wp-swiper__reveal', $html );
 	}
 
+	public function test_always_shown_apart_from_the_button() {
+		$button = array( 'button_text' => 'Go', 'link' => 'https://example.com/go' );
+		$hover  = array( 'button_reveal' => 'hover' );
+		$box    = '<div class="wp-swiper__reveal wp-swiper__reveal--hover"><div class="wp-swiper__reveal-inner">';
+		$this->assertStringContainsString( $box . '<div class="wp-swiper__description">', $this->html( $hover, $button ) );
+		$html = $this->html( $hover + array( 'description_always' => '1' ), $button );
+		$this->assertStringContainsString( $box . '<div class="wp-swiper__button-row"', $html );
+		$this->assertMatchesRegularExpression( '#Title.*</div><div class="wp-swiper__description">.*</div>' . $box . '#s', $html );
+		// Beside a wider active slide: in a box of its own, opened by its slide.
+		$html = $this->html( $hover + array( 'description_always' => '1', 'expand_active' => '1', 'slides_per_view' => '4', 'narrow_caption' => 'normal' ), $button );
+		$this->assertStringContainsString( '<div class="wp-swiper__reveal"><div class="wp-swiper__reveal-inner"><div class="wp-swiper__description">', $html );
+		$this->assertStringContainsString( $box . '<div class="wp-swiper__button-row"', $html );
+		// Nothing to change without a hover.
+		$this->assertStringNotContainsString( 'wp-swiper__reveal', $this->html( array( 'description_always' => '1' ), $button ) );
+	}
+
 	public function test_where_it_goes() {
 		// A vertical slider has them this way only.
 		$this->assertStringContainsString( 'wp-swiper__description', $this->html( array( 'direction' => 'vertical' ) ) );

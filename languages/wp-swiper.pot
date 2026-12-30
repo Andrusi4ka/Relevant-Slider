@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Relevant Slider 4.0.0\n"
+"Project-Id-Version: Relevant Slider 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-swiper-main\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T22:36:08+01:00\n"
+"POT-Creation-Date: 2026-12-30T01:10:35+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wp-swiper\n"
@@ -112,11 +112,11 @@ msgstr ""
 #: includes/art-fields/content.php:113
 #: includes/art-fields/text-mask.php:59
 #: includes/art-fields/text-mask.php:79
-#: includes/settings-fields/content.php:76
+#: includes/settings-fields/content.php:91
 #: includes/settings-fields/layout-collage.php:309
 #: includes/settings-fields/layout-effects.php:330
 #: includes/settings-fields/layout-image.php:17
-#: includes/settings-fields/layout-image.php:189
+#: includes/settings-fields/layout-image.php:175
 #: includes/trait-wp-swiper-admin-controls.php:140
 msgid "Top"
 msgstr ""
@@ -125,11 +125,11 @@ msgstr ""
 #: includes/art-fields/style.php:148
 #: includes/art-fields/text-mask.php:80
 #: includes/art-fields/text-mask.php:95
-#: includes/settings-fields/content.php:65
+#: includes/settings-fields/content.php:80
 #: includes/settings-fields/layout-collage.php:310
 #: includes/settings-fields/layout-image.php:15
-#: includes/settings-fields/layout-image.php:190
-#: includes/settings-fields/layout-image.php:201
+#: includes/settings-fields/layout-image.php:176
+#: includes/settings-fields/layout-image.php:187
 #: includes/settings-fields/layout-thumbs.php:42
 #: includes/trait-wp-swiper-admin-controls.php:158
 #: includes/trait-wp-swiper-admin-controls.php:163
@@ -138,11 +138,11 @@ msgstr ""
 
 #: includes/art-fields/content.php:115
 #: includes/art-fields/text-mask.php:60
-#: includes/settings-fields/content.php:78
+#: includes/settings-fields/content.php:93
 #: includes/settings-fields/layout-collage.php:311
 #: includes/settings-fields/layout-effects.php:331
 #: includes/settings-fields/layout-image.php:22
-#: includes/settings-fields/layout-image.php:191
+#: includes/settings-fields/layout-image.php:177
 #: includes/trait-wp-swiper-admin-controls.php:141
 msgid "Bottom"
 msgstr ""
@@ -150,7 +150,7 @@ msgstr ""
 #: includes/art-fields/content.php:123
 #: includes/settings-blocks.php:130
 #: includes/settings-blocks.php:174
-#: includes/settings-fields/content.php:83
+#: includes/settings-fields/content.php:98
 #: includes/settings-fields/layout-collage.php:317
 msgid "Background"
 msgstr ""
@@ -426,7 +426,7 @@ msgstr ""
 #: includes/settings-fields/controls.php:201
 #: includes/settings-fields/controls.php:229
 #: includes/settings-fields/layout-effects.php:92
-#: includes/settings-fields/layout-image.php:259
+#: includes/settings-fields/layout-image.php:245
 #: includes/settings-fields/layout-thumbs.php:87
 msgid "Auto"
 msgstr ""
@@ -438,10 +438,10 @@ msgstr ""
 #: includes/art-fields/style.php:147
 #: includes/art-fields/text-mask.php:61
 #: includes/art-fields/text-mask.php:94
-#: includes/settings-fields/content.php:64
+#: includes/settings-fields/content.php:79
 #: includes/settings-fields/layout-effects.php:328
 #: includes/settings-fields/layout-image.php:19
-#: includes/settings-fields/layout-image.php:200
+#: includes/settings-fields/layout-image.php:186
 #: includes/trait-wp-swiper-admin-controls.php:138
 msgid "Left"
 msgstr ""
@@ -449,10 +449,10 @@ msgstr ""
 #: includes/art-fields/style.php:149
 #: includes/art-fields/text-mask.php:62
 #: includes/art-fields/text-mask.php:96
-#: includes/settings-fields/content.php:66
+#: includes/settings-fields/content.php:81
 #: includes/settings-fields/layout-effects.php:329
 #: includes/settings-fields/layout-image.php:20
-#: includes/settings-fields/layout-image.php:202
+#: includes/settings-fields/layout-image.php:188
 #: includes/trait-wp-swiper-admin-controls.php:139
 msgid "Right"
 msgstr ""
@@ -540,7 +540,7 @@ msgstr ""
 #: includes/art-fields/style.php:301
 #: includes/settings-fields/button.php:107
 #: includes/settings-fields/content.php:39
-#: includes/settings-fields/content.php:183
+#: includes/settings-fields/content.php:207
 #: includes/settings-fields/layout-effects.php:258
 #: includes/settings-fields/layout-look.php:223
 #: includes/settings-fields/layout-look.php:317
@@ -1383,7 +1383,7 @@ msgid "Zoom"
 msgstr ""
 
 #: includes/settings-blocks.php:136
-#: includes/settings-fields/content.php:138
+#: includes/settings-fields/content.php:153
 msgid "Placement"
 msgstr ""
 
@@ -1470,7 +1470,7 @@ msgid "Small"
 msgstr ""
 
 #: includes/settings-fields/button.php:49
-#: includes/settings-fields/layout-image.php:164
+#: includes/settings-fields/content.php:65
 #: includes/trait-wp-swiper-admin-assets.php:112
 #: includes/trait-wp-swiper-admin-controls.php:47
 #: includes/trait-wp-swiper-admin-controls.php:230
@@ -1490,7 +1490,7 @@ msgid "Large and Extra large are for desktop: on tablet and mobile the button is
 msgstr ""
 
 #: includes/settings-fields/button.php:66
-#: includes/settings-fields/content.php:157
+#: includes/settings-fields/content.php:181
 #: includes/settings-fields/controls.php:55
 #: includes/settings-fields/controls.php:240
 #: includes/settings-fields/layout-image.php:76
@@ -1618,244 +1618,268 @@ msgstr ""
 msgid "Vertical text runs along the left edge of the image."
 msgstr ""
 
-#: includes/settings-fields/content.php:59
-msgid "Content horizontal alignment"
+#: includes/settings-fields/content.php:60
+msgid "Caption on narrow slides"
 msgstr ""
 
-#: includes/settings-fields/content.php:63
-msgid "Default (full width)"
+#: includes/settings-fields/content.php:64
+msgid "Hidden"
+msgstr ""
+
+#: includes/settings-fields/content.php:66
+msgid "Vertical, one line"
 msgstr ""
 
 #: includes/settings-fields/content.php:68
+msgid "The slides beside the active one. Default: shown as on the active slide, best with wide enough slides or a small font. Vertical: bottom to top, cut with “…” where it does not fit. The description and the button show on the active slide only."
+msgstr ""
+
+#: includes/settings-fields/content.php:74
+msgid "Content horizontal alignment"
+msgstr ""
+
+#: includes/settings-fields/content.php:78
+msgid "Default (full width)"
+msgstr ""
+
+#: includes/settings-fields/content.php:83
 msgid "The caption, the description on the slide and the button together. Left, Center, Right: up to 60% of the slide, its full width on a phone. A paragraph aligned in the text editor keeps its own alignment."
 msgstr ""
 
-#: includes/settings-fields/content.php:72
+#: includes/settings-fields/content.php:87
 msgid "Content vertical alignment"
 msgstr ""
 
-#: includes/settings-fields/content.php:77
+#: includes/settings-fields/content.php:92
 msgid "Middle"
 msgstr ""
 
-#: includes/settings-fields/content.php:92
+#: includes/settings-fields/content.php:107
 msgid "Background style"
 msgstr ""
 
-#: includes/settings-fields/content.php:96
+#: includes/settings-fields/content.php:111
 msgid "Gradient (fades out)"
 msgstr ""
 
-#: includes/settings-fields/content.php:97
+#: includes/settings-fields/content.php:112
 #: includes/settings-fields/layout-look.php:214
 msgid "Solid"
 msgstr ""
 
-#: includes/settings-fields/content.php:98
+#: includes/settings-fields/content.php:113
 msgid "Custom gradient"
 msgstr ""
 
-#: includes/settings-fields/content.php:100
+#: includes/settings-fields/content.php:115
 msgid "Gradient: from the image edge where the text is, fading out. Custom gradient: your own colors and direction (below)."
 msgstr ""
 
-#: includes/settings-fields/content.php:105
+#: includes/settings-fields/content.php:120
 msgid "Background color"
 msgstr ""
 
-#: includes/settings-fields/content.php:115
+#: includes/settings-fields/content.php:130
 #: includes/settings-fields/layout-look.php:245
 #: includes/trait-wp-swiper-admin-controls.php:170
 msgid "Gradient colors"
 msgstr ""
 
-#: includes/settings-fields/content.php:118
+#: includes/settings-fields/content.php:133
 #: includes/settings-fields/layout-look.php:248
 msgid "Click the bar to add a color, drag a color along it, pick one to change or delete it."
 msgstr ""
 
-#: includes/settings-fields/content.php:122
+#: includes/settings-fields/content.php:137
 msgid "Text shadow"
 msgstr ""
 
-#: includes/settings-fields/content.php:125
+#: includes/settings-fields/content.php:140
 msgid "Keeps the text readable on light images, e.g. without a background."
 msgstr ""
 
-#: includes/settings-fields/content.php:142
+#: includes/settings-fields/content.php:157
 msgid "Under the slider"
 msgstr ""
 
-#: includes/settings-fields/content.php:143
+#: includes/settings-fields/content.php:158
 msgid "On the slide"
 msgstr ""
 
-#: includes/settings-fields/content.php:145
+#: includes/settings-fields/content.php:160
 msgid "On the slide: under its caption, over its button, on the caption's background (Caption page). Best for a short text: a long one can cover the photo on a phone."
 msgstr ""
 
-#: includes/settings-fields/content.php:150
+#: includes/settings-fields/content.php:166
+msgid "Always show the description"
+msgstr ""
+
+#: includes/settings-fields/content.php:169
+msgid "On: it shows without hovering; beside a wider active slide, on the active one only. The button still shows on hover (Button page). Off: both show on hover."
+msgstr ""
+
+#: includes/settings-fields/content.php:174
 msgid "Text transition"
 msgstr ""
 
-#: includes/settings-fields/content.php:154
+#: includes/settings-fields/content.php:178
 msgid "As the slider"
 msgstr ""
 
-#: includes/settings-fields/content.php:155
+#: includes/settings-fields/content.php:179
 #: includes/settings-fields/general.php:20
 #: includes/settings-fields/layout-look.php:28
 msgid "Fade"
 msgstr ""
 
-#: includes/settings-fields/content.php:156
+#: includes/settings-fields/content.php:180
 #: includes/settings-fields/general.php:19
 #: includes/settings-fields/layout-look.php:27
 msgid "Slide"
 msgstr ""
 
-#: includes/settings-fields/content.php:159
+#: includes/settings-fields/content.php:183
 msgid "As the slider: the text moves the way the slides do (slides, turns with a cube, flips...), at the same speed, once a slide is let go."
 msgstr ""
 
-#: includes/settings-fields/content.php:164
+#: includes/settings-fields/content.php:188
 #: includes/settings-fields/layout-thumbs.php:51
 msgid "Gap to the slider (px)"
 msgstr ""
 
-#: includes/settings-fields/content.php:172
+#: includes/settings-fields/content.php:196
 msgid "Under the slider and its pagination, if that is outside."
 msgstr ""
 
-#: includes/settings-fields/content.php:176
+#: includes/settings-fields/content.php:200
 msgid "Own text color"
 msgstr ""
 
-#: includes/settings-fields/content.php:179
+#: includes/settings-fields/content.php:203
 msgid "Off: the colour of the page’s text; on the slide, the caption’s."
 msgstr ""
 
-#: includes/settings-fields/content.php:194
+#: includes/settings-fields/content.php:218
 msgid "Play automatically"
 msgstr ""
 
-#: includes/settings-fields/content.php:197
+#: includes/settings-fields/content.php:221
 msgid "When its slide is shown. Browsers only start a video by themselves without sound, so a video with sound starts muted."
 msgstr ""
 
-#: includes/settings-fields/content.php:202
+#: includes/settings-fields/content.php:226
 msgid "Muted"
 msgstr ""
 
-#: includes/settings-fields/content.php:205
+#: includes/settings-fields/content.php:229
 msgid "Without sound at first; with Show controls the visitor can turn it on."
 msgstr ""
 
-#: includes/settings-fields/content.php:210
+#: includes/settings-fields/content.php:234
 msgid "Loop"
 msgstr ""
 
-#: includes/settings-fields/content.php:213
+#: includes/settings-fields/content.php:237
 msgid "Starts over at the end while its slide is shown."
 msgstr ""
 
-#: includes/settings-fields/content.php:218
+#: includes/settings-fields/content.php:242
 msgid "Show controls"
 msgstr ""
 
-#: includes/settings-fields/content.php:221
+#: includes/settings-fields/content.php:245
 msgid "Play, sound and progress. Always on without Play automatically: the visitor starts the video."
 msgstr ""
 
-#: includes/settings-fields/content.php:226
+#: includes/settings-fields/content.php:250
 msgid "Pause when the slide is left"
 msgstr ""
 
-#: includes/settings-fields/content.php:229
+#: includes/settings-fields/content.php:253
 msgid "Off: it plays on unseen (sound too) and carries on from there when its slide is back."
 msgstr ""
 
-#: includes/settings-fields/content.php:234
+#: includes/settings-fields/content.php:258
 msgid "Next slide when the video ends"
 msgstr ""
 
-#: includes/settings-fields/content.php:237
+#: includes/settings-fields/content.php:261
 msgid "With Autoplay (Controls) and Play automatically: on a video slide the slider waits for the end of the video instead of the delay. The video then plays once."
 msgstr ""
 
-#: includes/settings-fields/content.php:242
+#: includes/settings-fields/content.php:266
 msgid "Preload the next video"
 msgstr ""
 
-#: includes/settings-fields/content.php:246
+#: includes/settings-fields/content.php:270
 msgid "No: only when it plays"
 msgstr ""
 
-#: includes/settings-fields/content.php:247
+#: includes/settings-fields/content.php:271
 msgid "Its first frame (light)"
 msgstr ""
 
-#: includes/settings-fields/content.php:248
+#: includes/settings-fields/content.php:272
 msgid "The video itself (heavy)"
 msgstr ""
 
-#: includes/settings-fields/content.php:250
+#: includes/settings-fields/content.php:274
 msgid "For the video of the next slide only; the others load when their slide comes up."
 msgstr ""
 
-#: includes/settings-fields/content.php:257
+#: includes/settings-fields/content.php:281
 msgid "CSS class"
 msgstr ""
 
-#: includes/settings-fields/content.php:261
+#: includes/settings-fields/content.php:285
 msgid "One or more, separated by spaces. Added to the slider’s outer block, with those given where it is placed."
 msgstr ""
 
-#: includes/settings-fields/content.php:266
+#: includes/settings-fields/content.php:290
 msgid "ID"
 msgstr ""
 
-#: includes/settings-fields/content.php:270
+#: includes/settings-fields/content.php:294
 msgid "The id of the slider’s outer block: letters, digits, - and _. An id must be unique on a page, so do not place this slider twice on one page."
 msgstr ""
 
-#: includes/settings-fields/content.php:279
+#: includes/settings-fields/content.php:303
 msgid "Custom CSS"
 msgstr ""
 
-#: includes/settings-fields/content.php:283
+#: includes/settings-fields/content.php:307
 msgid "{{slider}} stands for this slider’s outer block, so the rules touch this slider only. In the effects with slides (not Collage, Lanes, Art) each slide has the class wp-swiper-slide--odd or wp-swiper-slide--even, counted from 1 by its place in the list of slides; the loop keeps it. Rules without {{slider}} apply to the whole page. Only users who may post any HTML (administrators) can change it."
 msgstr ""
 
-#: includes/settings-fields/content.php:292
+#: includes/settings-fields/content.php:316
 msgid "Use as background"
 msgstr ""
 
-#: includes/settings-fields/content.php:295
+#: includes/settings-fields/content.php:319
 msgid "The slider fills the block with the class below, behind its content, and plays on its own: Autoplay and Infinite loop are on; arrows, pagination and keyboard only with Show arrows and pagination (Slide, Fade); slide links, captions, descriptions, the lightbox and Height are not used, the images are cropped to fill."
 msgstr ""
 
-#: includes/settings-fields/content.php:301
+#: includes/settings-fields/content.php:325
 msgid "Parent block class"
 msgstr ""
 
-#: includes/settings-fields/content.php:305
+#: includes/settings-fields/content.php:329
 msgid "Give this class to the row or column the slider is in (WPBakery: “Extra class name”) and enter it here. The nearest block around the slider with it is used; without one, the slider shows as usual."
 msgstr ""
 
-#: includes/settings-fields/content.php:315
+#: includes/settings-fields/content.php:339
 msgid "Show arrows and pagination"
 msgstr ""
 
-#: includes/settings-fields/content.php:318
+#: includes/settings-fields/content.php:342
 msgid "The arrows, pagination and keyboard set under Controls, over the block's content; the pagination over the slides. Off: the background has no controls. Dragging the slides stays off: the content is over them."
 msgstr ""
 
-#: includes/settings-fields/content.php:326
+#: includes/settings-fields/content.php:350
 msgid "Overlay color"
 msgstr ""
 
-#: includes/settings-fields/content.php:329
+#: includes/settings-fields/content.php:353
 msgid "A color over the slides, so that the content on them reads well. Its opacity says how much; at Opacity 0 there is none."
 msgstr ""
 
@@ -2740,78 +2764,62 @@ msgstr ""
 msgid "% of the slider width (vertical sliders: of its height)."
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:159
-msgid "Caption on narrow slides"
-msgstr ""
-
-#: includes/settings-fields/layout-image.php:163
-msgid "Hidden"
-msgstr ""
-
-#: includes/settings-fields/layout-image.php:165
-msgid "Vertical, one line"
-msgstr ""
-
-#: includes/settings-fields/layout-image.php:167
-msgid "The slides beside the active one. Default: shown as on the active slide, best with wide enough slides or a small font (Caption page). Vertical: bottom to top, cut with “…” where it does not fit. The description and the button show on the active slide only."
-msgstr ""
-
-#: includes/settings-fields/layout-image.php:174
+#: includes/settings-fields/layout-image.php:160
 #: includes/trait-wp-swiper-admin-modals.php:141
 #: includes/trait-wp-swiper-admin-slides.php:116
 msgid "Image position"
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:179
+#: includes/settings-fields/layout-image.php:165
 msgid "The part of the image kept in view where it is cropped to fill its slide. Not for YouTube / Vimeo videos."
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:185
-#: includes/settings-fields/layout-image.php:196
+#: includes/settings-fields/layout-image.php:171
+#: includes/settings-fields/layout-image.php:182
 msgid "Image alignment"
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:210
+#: includes/settings-fields/layout-image.php:196
 msgid "Zoom the main image"
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:213
+#: includes/settings-fields/layout-image.php:199
 msgid "The image of the slide in view slowly zooms in or out while it is shown. Slide effect: with one slide in view (Slides per view 1 on every device) or the wider active slide. Not for video slides."
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:218
+#: includes/settings-fields/layout-image.php:204
 msgid "Zoom direction"
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:223
+#: includes/settings-fields/layout-image.php:209
 msgid "Zoom in"
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:224
+#: includes/settings-fields/layout-image.php:210
 msgid "Zoom out"
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:230
+#: includes/settings-fields/layout-image.php:216
 msgid "Zoom (%)"
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:237
+#: includes/settings-fields/layout-image.php:223
 msgid "How much larger the image gets: 15 = 115% of its size."
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:242
+#: includes/settings-fields/layout-image.php:228
 msgid "Zoom towards"
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:246
+#: includes/settings-fields/layout-image.php:232
 msgid "The point of the image that stays in place: the rest grows away from it (zoom in) or towards it (zoom out)."
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:252
+#: includes/settings-fields/layout-image.php:238
 msgid "Zoom duration (ms)"
 msgstr ""
 
-#: includes/settings-fields/layout-image.php:260
+#: includes/settings-fields/layout-image.php:246
 msgid "Auto (empty): as long as a slide is shown with Autoplay (its delay plus the transition speed); without Autoplay, 6000."
 msgstr ""
 

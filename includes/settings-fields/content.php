@@ -52,6 +52,21 @@ return array(
 		),
 		'help'    => __( 'Vertical text runs along the left edge of the image.', 'wp-swiper' ),
 	),
+	// What the slides that are not current show of their caption (narrow_caption()):
+	// with Layout → Make the active slide wider only (admin-fields.js).
+	'narrow_caption'        => array(
+		'section' => 'caption',
+		'effects' => array( 'slide' ),
+		'label'   => __( 'Caption on narrow slides', 'wp-swiper' ),
+		'type'    => 'select',
+		'default' => 'hidden',
+		'choices' => array(
+			'hidden'   => __( 'Hidden', 'wp-swiper' ),
+			'normal'   => __( 'Default', 'wp-swiper' ),
+			'vertical' => __( 'Vertical, one line', 'wp-swiper' ),
+		),
+		'help'    => __( 'The slides beside the active one. Default: shown as on the active slide, best with wide enough slides or a small font. Vertical: bottom to top, cut with “…” where it does not fit. The description and the button show on the active slide only.', 'wp-swiper' ),
+	),
 	// Where the caption, the description on the slide and the button are, as
 	// one block (content_classes()): named as WoodMart's banner names them.
 	'content_align'         => array(
@@ -143,6 +158,15 @@ return array(
 			'slide' => __( 'On the slide', 'wp-swiper' ),
 		),
 		'help'    => __( 'On the slide: under its caption, over its button, on the caption\'s background (Caption page). Best for a short text: a long one can cover the photo on a phone.', 'wp-swiper' ),
+	),
+	// Apart from the button, which keeps to its page (is_description_always());
+	// the field shows while that is On hover (admin-fields-content.js).
+	'description_always'     => array(
+		'section' => 'description',
+		'label'   => __( 'Always show the description', 'wp-swiper' ),
+		'type'    => 'checkbox',
+		'default' => false,
+		'help'    => __( 'On: it shows without hovering; beside a wider active slide, on the active one only. The button still shows on hover (Button page). Off: both show on hover.', 'wp-swiper' ),
 	),
 	// How the text changes with the slide (see description_motion()).
 	'description_transition' => array(

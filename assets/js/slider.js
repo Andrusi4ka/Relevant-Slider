@@ -397,6 +397,7 @@
 		var listeners = [];
 		var offset = 0;
 		var lastReal = null;
+		var settling = 0;
 		var centered = !! config.expand.centered;
 		var total = config.slideCount * config.copies;
 
@@ -433,6 +434,17 @@
 			render();
 		}
 
+		// While the new current slide widens (slider.css: as long as Speed), its
+		// description and button wait: their lines would wrap anew all the way.
+		function settle() {
+			var block = el.parentNode;
+			block.classList.add( 'wp-swiper--settling' );
+			clearTimeout( settling );
+			settling = setTimeout( function () {
+				block.classList.remove( 'wp-swiper--settling' );
+			}, config.speed );
+		}
+
 		function render() {
 			if ( alwaysCentered() ) {
 				offset = middle();
@@ -447,6 +459,9 @@
 
 			var real = current ? realIndexOf( current ) : 0;
 			if ( real !== lastReal ) {
+				if ( lastReal !== null ) {
+					settle();
+				}
 				lastReal = real;
 				listeners.forEach( function ( fn ) {
 					fn( real );
@@ -467,22 +482,11 @@
 				return ! swiper.params.loop && swiper.activeIndex + offset >= swiper.slides.length - 1;
 			},
 
+			// Across the visible slides, then the strip scrolls (centred: from the
+			// middle on, and past it again near the first and last slides).
 			next: function () {
-				if ( centered ) {
-					if ( alwaysCentered() ) {
-						swiper.slideNext();
-					} else if ( offset < middle() && slideAt( offset + 1 ) ) {
-						offset++; // Near the first slide: move towards the middle.
-						render();
-					} else if ( ! swiper.isEnd ) {
-						swiper.slideNext();
-					} else if ( offset < visible() - 1 && slideAt( offset + 1 ) ) {
-						offset++; // Near the last slide: move past the middle.
-						render();
-					}
-					return;
-				}
-				if ( offset < visible() - 1 && slideAt( offset + 1 ) ) {
+				var edge = centered && ! swiper.isEnd ? middle() : visible() - 1;
+				if ( ! alwaysCentered() && offset < edge && slideAt( offset + 1 ) ) {
 					offset++;
 					render();
 				} else if ( swiper.params.loop || ! swiper.isEnd ) {
@@ -491,21 +495,8 @@
 			},
 
 			prev: function () {
-				if ( centered ) {
-					if ( alwaysCentered() ) {
-						swiper.slidePrev();
-					} else if ( offset > middle() ) {
-						offset--;
-						render();
-					} else if ( ! swiper.isBeginning ) {
-						swiper.slidePrev();
-					} else if ( offset > 0 ) {
-						offset--;
-						render();
-					}
-					return;
-				}
-				if ( offset > 0 ) {
+				var edge = centered && ! swiper.isBeginning ? middle() : 0;
+				if ( ! alwaysCentered() && offset > edge ) {
 					offset--;
 					render();
 				} else if ( swiper.params.loop || ! swiper.isBeginning ) {

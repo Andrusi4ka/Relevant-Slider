@@ -63,6 +63,10 @@ return array(
 	'reveal-alone'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'button_reveal' => 'hover' ), 'buttons' => true ),
 	'reveal-flip'      => array( 'settings' => $slider + array( 'effect' => 'flip', 'button_reveal' => 'hover' ), 'captions' => true, 'buttons' => true ),
 	'reveal-expand'    => array( 'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '5', 'description_place' => 'slide', 'button_reveal' => 'hover' ), 'descriptions' => true, 'buttons' => true ),
+	// The description always, the button on hover (description-always.spec.js, no snapshots).
+	'always-slide'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'description_place' => 'slide', 'description_always' => '1', 'button_reveal' => 'hover' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
+	'always-alone'     => array( 'settings' => $slider + array( 'effect' => 'slide', 'description_place' => 'slide', 'description_always' => '1', 'button_reveal' => 'hover' ), 'descriptions' => true, 'buttons' => true ),
+	'always-narrow'    => array( 'settings' => $slider + array( 'effect' => 'slide', 'expand_active' => '1', 'slides_per_view' => '3', 'space_between' => '12', 'narrow_caption' => 'normal', 'description_place' => 'slide', 'description_always' => '1', 'button_reveal' => 'hover' ), 'captions' => true, 'descriptions' => true, 'buttons' => true ),
 	'reveal-turned'    => array( 'settings' => array( 'effect' => 'collage', 'collage_layout' => 'grid', 'collage_rotate' => '20', 'button_reveal' => 'hover' ), 'captions' => true, 'buttons' => true ),
 	'reveal-lanes'     => array( 'settings' => array( 'effect' => 'lanes', 'button_reveal' => 'hover' ), 'captions' => true, 'buttons' => true ),
 	'reveal-art'       => array( 'settings' => array( 'effect' => 'art', 'art_style' => 'ring', 'button_reveal' => 'hover' ), 'captions' => true, 'buttons' => true ),

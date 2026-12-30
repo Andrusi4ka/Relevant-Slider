@@ -124,6 +124,8 @@
 			var movable = placeable && $( '#wp-swiper-caption_orientation' ).val() === 'horizontal';
 			field( 'content_align' ).toggle( movable );
 			field( 'content_valign' ).toggle( movable );
+			// With what shows on hover (is_reveal()): not a Cube.
+			field( 'description_always' ).toggle( onSlide && s.effect !== 'cube' && $( '#wp-swiper-button_reveal' ).val() === 'hover' );
 			field( 'description_offset' ).toggle( ! onSlide );
 			field( 'description_transition' ).toggle( ! onSlide );
 			// Captions: none as a background either (WP_Swiper_Settings::can_caption());

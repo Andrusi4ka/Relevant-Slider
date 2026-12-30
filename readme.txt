@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.0
+Stable tag: 4.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,11 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 4.1.0 =
+* Descriptions on the slides can always show while the button keeps to hover: a new option, Always show the description (Description → Placement and transition), for sliders whose button and description show on hover. Off by default. Beside a wider active slide the description shows on the active one only, as before.
+* Make the active slide wider: the description and the button now open once the slide has its full width, so their lines no longer jump while it widens.
+* Caption on narrow slides moved from Layout to the Caption page, under Text direction. It shows with Make the active slide wider only; sliders keep the choice they were saved with.
 
 = 4.0.0 =
 * A button on the slides: give a slide a link and a text for the button (its Edit window, Link and Button), and the button shows under the caption. One look for the whole slider on the new Button page: Flat, Bordered or Link, three shapes, five sizes, an icon on the left or right of the text, and the colors, on hover too. A slide's link opens from its button and its photo alike; as before, a slider whose slides have links opens no lightbox.

@@ -154,9 +154,22 @@
 	overflow-wrap: break-word;
 }
 
+/* While the slide becoming active still widens (.wp-swiper--settling, slider.js
+   settle()), its lines would wrap anew all the way: what the narrow slides do
+   not show opens once it has its width. */
+.wp-swiper--narrow-normal.wp-swiper--settling .wp-swiper-slide-current .wp-swiper__reveal {
+	grid-template-rows: 0fr;
+	opacity: 0;
+}
+
+.wp-swiper--expand.wp-swiper--settling:not(.wp-swiper--narrow-normal) .wp-swiper-slide-current .wp-swiper__caption,
+.wp-swiper--expand.wp-swiper--settling .wp-swiper-slide-current .wp-swiper__caption--alone {
+	opacity: 0;
+}
+
 /* Vertical: the caption alone, bottom to top along the slide's left edge, one
-   line cut with "…"; on a vertical slider's low slides level. Faded in as its slide narrows, and the
-   usual one as it widens (the text turns: no way between the two). */
+   line cut with "…"; on a vertical slider's low slides level. Faded in as its slide narrows, the
+   usual one once it is wide (the text turns: no way between the two). */
 .wp-swiper--narrow-vertical .swiper-slide:not(.wp-swiper-slide-current) :is(.wp-swiper__description, .wp-swiper__button-row, .wp-swiper__reveal) {
 	display: none;
 }
@@ -205,18 +218,8 @@
 	transform: rotate(180deg);
 }
 
-.wp-swiper--expand.wp-swiper--narrow-vertical.wp-swiper--ready .wp-swiper__caption-text {
-	animation: wp-swiper-caption-wide 0.3s ease 0.2s backwards;
-}
-
 .wp-swiper--expand.wp-swiper--narrow-vertical.wp-swiper--ready .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption-text {
-	animation-name: wp-swiper-caption-narrow;
-}
-
-@keyframes wp-swiper-caption-wide {
-	from {
-		opacity: 0;
-	}
+	animation: wp-swiper-caption-narrow 0.3s ease 0.2s backwards;
 }
 
 @keyframes wp-swiper-caption-narrow {
@@ -232,7 +235,20 @@
 }
 
 .wp-swiper--expand .wp-swiper__caption {
-	transition: opacity var(--wp-swiper-speed, 600ms) ease;
+	transition: opacity 0.3s ease;
+}
+
+/* Gone before the narrowing slide wraps it. */
+.wp-swiper--expand .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__caption {
+	transition-duration: 0.15s;
+}
+
+.wp-swiper--narrow-normal .swiper-slide:not(.wp-swiper-slide-current) .wp-swiper__reveal {
+	transition: grid-template-rows 0.3s ease, opacity 0.15s ease;
+}
+
+.wp-swiper--narrow-vertical.wp-swiper--settling .wp-swiper-slide-current .wp-swiper__caption {
+	transition: none;
 }
 
 /* Slide: the slider shows past its edges for the shadow, where a neighbour

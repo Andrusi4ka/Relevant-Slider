@@ -201,6 +201,11 @@
 	margin-top: 12px;
 }
 
+/* The button apart from a description that always shows. */
+:is(.wp-swiper__description, .wp-swiper__reveal) + .wp-swiper__reveal > .wp-swiper__reveal-inner > :first-child {
+	margin-top: 12px;
+}
+
 .wp-swiper .wp-swiper-collage--turned .wp-swiper__reveal {
 	max-width: var(--wp-swiper-collage-cw, 100%);
 }
@@ -224,12 +229,13 @@
 		transform: translateY(16px);
 	}
 
-	/* Alone: in its place, only faded (its background with it). */
-	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone:has(> .wp-swiper__reveal--hover) {
+	/* Alone: in its place, only faded (its background with it); not under a
+	   description that always shows. */
+	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone:has(> .wp-swiper__reveal--hover:first-child) {
 		opacity: 0;
 	}
 
-	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone > .wp-swiper__reveal--hover {
+	.swiper-slide:not(:hover, :has(:focus-visible)) .wp-swiper__caption--alone > .wp-swiper__reveal--hover:first-child {
 		grid-template-rows: 1fr;
 	}
 }

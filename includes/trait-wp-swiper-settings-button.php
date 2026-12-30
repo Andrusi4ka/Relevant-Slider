@@ -141,6 +141,33 @@ trait WP_Swiper_Settings_Button {
 	}
 
 	/**
+	 * Whether the description on the slide shows without hovering, the button
+	 * alone on hover (Description page).
+	 *
+	 * @param array $settings Slider settings.
+	 * @return bool
+	 */
+	public static function is_description_always( $settings ) {
+		return $settings['description_always'] && self::is_reveal( $settings ) && self::description_on_slide( $settings );
+	}
+
+	/**
+	 * The description and the button under a caption: in one box that opens
+	 * and closes, or each in its own.
+	 *
+	 * @param string $text     The description; '' for none.
+	 * @param string $button   The button; '' for none.
+	 * @param array  $settings Slider settings.
+	 * @return string
+	 */
+	public static function under_caption( $text, $button, $settings ) {
+		if ( ! self::is_description_always( $settings ) ) {
+			return self::reveal_markup( $text . $button, $settings );
+		}
+		return self::reveal_markup( $text, array( 'button_reveal' => 'always' ) + $settings ) . self::reveal_markup( $button, $settings );
+	}
+
+	/**
 	 * What comes under a caption, in the box that opens and closes
 	 * (button.css), if it does.
 	 *

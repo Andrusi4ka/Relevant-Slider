@@ -105,7 +105,7 @@ return array(
 		),
 		'slides'      => array(
 			'title'  => __( 'Slides', 'wp-swiper' ),
-			'fields' => array( 'slides_per_view', 'slides_per_group', 'auto_width', 'centered_slides', 'expand_active', 'active_width', 'narrow_caption', 'marquee', 'marquee_speed', 'marquee_direction', 'marquee_separator', 'marquee_separator_image', 'marquee_separator_size', 'marquee_separator_spin', 'marquee_separator_color' ),
+			'fields' => array( 'slides_per_view', 'slides_per_group', 'auto_width', 'centered_slides', 'expand_active', 'active_width', 'marquee', 'marquee_speed', 'marquee_direction', 'marquee_separator', 'marquee_separator_image', 'marquee_separator_size', 'marquee_separator_spin', 'marquee_separator_color' ),
 		),
 		// Collage: a place with an image and text instead of a photo.
 		'collage_content' => array(
@@ -164,7 +164,7 @@ return array(
 	'caption'     => array(
 		'caption_text'       => array(
 			'title'  => __( 'Text', 'wp-swiper' ),
-			'fields' => array( 'caption_size', 'caption_color', 'art_caption_middle', 'caption_orientation', 'caption_shadow' ),
+			'fields' => array( 'caption_size', 'caption_color', 'art_caption_middle', 'caption_orientation', 'narrow_caption', 'caption_shadow' ),
 		),
 		'content_place'      => array(
 			'title'  => __( 'Position on the slide', 'wp-swiper' ),
@@ -200,7 +200,7 @@ return array(
 		),
 		'description_place' => array(
 			'title'  => __( 'Placement and transition', 'wp-swiper' ),
-			'fields' => array( 'description_place', 'description_offset', 'description_transition' ),
+			'fields' => array( 'description_place', 'description_always', 'description_offset', 'description_transition' ),
 		),
 	),
 	// After the Posters block (the video slides' list, class-wp-swiper-admin.php).
